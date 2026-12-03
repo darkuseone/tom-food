@@ -9,7 +9,7 @@
   EV.hk_mahon = wtw('h1', 'Маона»!');
   EV.hk_city = wtw('h1', 'город:');
   EV.hk_battle = wtw('h1', 'битва.');
-  EV.hk_q = wtw('h1', 'соус?');
+  EV.hk_q = wtw('h1', 'чём');
   EV.hk_bite = wtw('h2', 'Откусим');
   SHAKES.push([EV.hk_battle + 0.1, 0.2, 7], [EV.hk_bite + 0.05, 0.12, 4]);
   KEYW.push('«соус', 'Маона»!');
@@ -26,7 +26,7 @@
     push(1060, 300, 0.9); ell(0, 0, 70, 70, { wash: '#f8f0dc', washA: 1, w: 4, col: '#4a3a2a' }); for (let i = 0; i < 12; i++) { const a = i * 0.524; pencil([[Math.cos(a) * 56, Math.sin(a) * 56], [Math.cos(a) * 64, Math.sin(a) * 64]], { w: 3, col: '#4a3a2a', pass2: false }); } pencil([[0, 0], [0, -46]], { w: 5, col: '#2a1a0a', pass2: false }); pencil([[0, 0], [Math.cos(t * 0.5) * 36, Math.sin(t * 0.5) * 36]], { w: 3, col: '#c8201a', pass2: false }); pop();
   }
   function mapWall(t) {                                                   // старая карта Средиземноморья: берега, Менорка, корабли и пушки на «битва», булавка на «город»
-    push(560, 520, 1, -0.02); const m = rect(-320, -220, 640, 440, { wash: '#e8d4a4', washA: 1, w: 4, col: '#6a4a24', key: 30210 }); shadeG(m.path, 320, 220, -100, -100, '#b89a64', 0.5); hudBox('карта', -320, -220, 320, 220);
+    push(560, 640, 1, -0.02); const m = rect(-320, -220, 640, 440, { wash: '#e8d4a4', washA: 1, w: 4, col: '#6a4a24', key: 30210 }); shadeG(m.path, 320, 220, -100, -100, '#b89a64', 0.5); if (t > 1.5) hudBox('карта', -320, -220, 320, 220);
     ctx.save(); ctx.clip(m.path); rect(-320, -220, 640, 440, { wash: '#a8c8c8', washA: 0.55, line: false });
     blob([[-320, -220], [-100, -220], [-40, -170], [-120, -120], [-200, -150], [-320, -100]], { wash: '#d8c08a', washA: 1, w: 2, col: '#6a4a24' }); blob([[120, -220], [320, -220], [320, -60], [220, -110], [160, -170]], { wash: '#d8c08a', washA: 1, w: 2, col: '#6a4a24' });
     blob([[-320, 140], [-60, 120], [100, 150], [320, 120], [320, 220], [-320, 220]], { wash: '#d8c08a', washA: 1, w: 2, col: '#6a4a24' }); blob([[-150, -20], [-90, -40], [-60, 0], [-120, 20]], { wash: '#d8c08a', washA: 1, w: 1.8, col: '#6a4a24' });
@@ -47,18 +47,18 @@
   }
   function lamp(t) {                                                      // абажур над столом — главный свет, качается после «битва»
     const sw = t > EV.hk_battle ? Math.sin((t - EV.hk_battle) * 5) * 0.12 * Math.exp(-(t - EV.hk_battle) * 0.8) : Math.sin(t) * 0.01;
-    push(600, -200, 1, sw); pencil([[0, 0], [0, 640]], { w: 3, col: '#1a1a1a', pass2: false }); blob([[-120, 760], [-70, 640], [70, 640], [120, 760]], { wash: '#c8783a', washA: 1, w: 3, col: '#4a2a10', key: 30230 }); ell(0, 770, 26, 16, { wash: '#fff4c0', washA: 1, w: 1.4 }); glow(0, 760, 140, 'rgba(255,200,120,1)', 0.33); pop();
+    push(600, -560, 1, sw); pencil([[0, 0], [0, 640]], { w: 3, col: '#1a1a1a', pass2: false }); blob([[-120, 760], [-70, 640], [70, 640], [120, 760]], { wash: '#c8783a', washA: 1, w: 3, col: '#4a2a10', key: 30230 }); ell(0, 770, 26, 16, { wash: '#fff4c0', washA: 1, w: 1.4 }); glow(0, 760, 140, 'rgba(255,200,120,1)', 0.33); pop();
   }
   function table(t) {                                                     // стол: клетчатая скатерть, банка-герой, хлеб, нож, бутерброды, горчица, чеснок, лимон, крошки
     const tb = rect(-500, 1440, 2200, 600, { wash: '#c8402a', washA: 1, w: 3, col: '#4a1408', key: 30240 }); for (let i = 0; i < 24; i++) { pencil([[-500 + i * 92, 1440], [-500 + i * 92, 2000]], { w: 18, col: '#f8f0e0', a: 0.45, pass2: false }); } for (let j = 0; j < 6; j++) pencil([[-500, 1470 + j * 92], [1700, 1470 + j * 92]], { w: 18, col: '#f8f0e0', a: 0.45, pass2: false });
     shadeG(tb.path, 0, 1440, 0, 1900, '#4a1408', 0.4);
-    const lid = t < EV.hk_mayo ? 0 : t < EV.hk_mayo + 0.6 ? null : 'off'; mayoJar(360, 1470, 1.3, t, { key: 30241, lid: lid === null ? 'off' : lid, label: t > EV.hk_mahon ? 'MAHONNAISE' : 'MAYONNAISE', sub: t > EV.hk_mahon ? '«из Маона»' : 'домашний' });
+    const lid = t < EV.hk_mayo ? 0 : t < EV.hk_mayo + 0.6 ? null : 'off'; mayoJar(340, 1460, 1.0, t, { key: 30241, lid: lid === null ? 'off' : lid, label: t > EV.hk_mahon ? 'MAHONNAISE' : 'MAYONNAISE', sub: t > EV.hk_mahon ? '«из Маона»' : 'домашний' });
     if (t > EV.hk_mayo && t < EV.hk_mayo + 1.2) { const q = (t - EV.hk_mayo) / 1.2; push(360 - q * 260, 1190 - Math.sin(q * 3.1) * 300, 1.3, q * 9); rect(-82, -34, 164, 34, { wash: '#2a4a9a', washA: 1, w: 2.4, col: '#0a1a3a' }); pop(); }
-    if (t > EV.hk_mahon) { const k = popK(t, EV.hk_mahon, 0.3); ell(360, 1310, 120 * k, 40 * k, { wash: '#d8201a', washA: 0, w: 5, col: '#d8201a' }); }
+    if (t > EV.hk_mahon) { const k = popK(t, EV.hk_mahon, 0.3); ell(340, 1340, 100 * k, 34 * k, { wash: '#d8201a', washA: 0, w: 5, col: '#d8201a' }); }
     push(-60, 1500, 1); blob([[-120, 0], [-110, -60], [0, -80], [110, -60], [120, 0]], { wash: '#c8883a', washA: 1, w: 2.4, col: '#5a3010' }); for (let i = 0; i < 4; i++) pencil([[-70 + i * 46, -60], [-50 + i * 46, -20]], { w: 3, col: '#8a5a20', pass2: false }); pop();
     push(80, 1560, 1, -0.2); rect(-100, -6, 140, 12, { wash: '#c8ccd4', washA: 1, w: 1.6 }); rect(40, -9, 80, 18, { wash: '#4a2a10', washA: 1, w: 1.6 }); pop();
     mustardJar(560, 1480, 0.9); garlicBulb(640, 1500, 0.8); lemonSlice(200, 1580, 40, 0.4, {}); crumbs(0, 1600, t, 0, 16, 30242);
-    if (t > EV.hk_q - 0.1 && t < EV.hk_bite + 0.3) { const k = clamp((t - EV.hk_q + 0.1) / 0.6); push(560, 1150, 1.3); const P = spline([[-30, -60], [0, -100], [40, -70], [10, -20], [0, 20]], false, 10); pencil(P.slice(0, Math.max(2, Math.floor(P.length * k))), { w: 24, col: MY.mayo, pass2: false }); pencil(P.slice(0, Math.max(2, Math.floor(P.length * k))).map(([x, y]) => [x - 5, y - 5]), { w: 6, col: '#ffffff', a: 0.8, pass2: false }); if (k > 0.9) ell(0, 50, 14, 12, { wash: MY.mayo, washA: 1, w: 1.4, col: MY.mayoS }); pop(); }
+    if (t > EV.hk_q - 0.1 && t < EV.hk_bite + 0.3) { const k = clamp((t - EV.hk_q + 0.1) / 0.6); push(330, 1120, 1.2); const P = spline([[-30, -60], [0, -100], [40, -70], [10, -20], [0, 20]], false, 10); pencil(P.slice(0, Math.max(2, Math.floor(P.length * k))), { w: 24, col: MY.mayo, pass2: false }); pencil(P.slice(0, Math.max(2, Math.floor(P.length * k))).map(([x, y]) => [x - 5, y - 5]), { w: 6, col: '#ffffff', a: 0.8, pass2: false }); if (k > 0.9) ell(0, 50, 14, 12, { wash: MY.mayo, washA: 1, w: 1.4, col: MY.mayoS }); pop(); }
     castShadow(720, 1450, 280, 120, 0.5, 0.25);
   }
   function macro(t) {                                                     // ВАУ: майонез сверху во весь экран, ложка закручивает вихрь, камера ныряет в центр, корона брызг
