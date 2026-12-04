@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/034-donut/vf/s3.wav",
+    "duration": 5.54
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.38, "value": "B" },
+    { "start": 0.38, "end": 0.52, "value": "F" },
+    { "start": 0.52, "end": 0.66, "value": "B" },
+    { "start": 0.66, "end": 0.73, "value": "C" },
+    { "start": 0.73, "end": 0.80, "value": "B" },
+    { "start": 0.80, "end": 0.87, "value": "C" },
+    { "start": 0.87, "end": 1.01, "value": "B" },
+    { "start": 1.01, "end": 1.15, "value": "F" },
+    { "start": 1.15, "end": 1.36, "value": "B" },
+    { "start": 1.36, "end": 1.44, "value": "A" },
+    { "start": 1.44, "end": 1.56, "value": "E" },
+    { "start": 1.56, "end": 1.70, "value": "A" },
+    { "start": 1.70, "end": 1.85, "value": "F" },
+    { "start": 1.85, "end": 1.89, "value": "E" },
+    { "start": 1.89, "end": 2.29, "value": "C" },
+    { "start": 2.29, "end": 2.71, "value": "B" },
+    { "start": 2.71, "end": 2.78, "value": "C" },
+    { "start": 2.78, "end": 3.06, "value": "B" },
+    { "start": 3.06, "end": 3.13, "value": "G" },
+    { "start": 3.13, "end": 3.27, "value": "F" },
+    { "start": 3.27, "end": 4.04, "value": "B" },
+    { "start": 4.04, "end": 4.11, "value": "E" },
+    { "start": 4.11, "end": 4.18, "value": "F" },
+    { "start": 4.18, "end": 4.31, "value": "B" },
+    { "start": 4.31, "end": 4.64, "value": "F" },
+    { "start": 4.64, "end": 4.78, "value": "C" },
+    { "start": 4.78, "end": 4.85, "value": "B" },
+    { "start": 4.85, "end": 4.93, "value": "A" },
+    { "start": 4.93, "end": 5.11, "value": "C" },
+    { "start": 5.11, "end": 5.53, "value": "B" },
+    { "start": 5.53, "end": 5.54, "value": "X" }
+  ]
+}
