@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/033-popcorn/vf/s1.wav",
+    "duration": 5.15
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.08, "value": "A" },
+    { "start": 0.08, "end": 0.12, "value": "C" },
+    { "start": 0.12, "end": 0.20, "value": "A" },
+    { "start": 0.20, "end": 0.45, "value": "F" },
+    { "start": 0.45, "end": 0.53, "value": "A" },
+    { "start": 0.53, "end": 1.14, "value": "B" },
+    { "start": 1.14, "end": 1.27, "value": "X" },
+    { "start": 1.27, "end": 1.67, "value": "B" },
+    { "start": 1.67, "end": 1.75, "value": "A" },
+    { "start": 1.75, "end": 1.81, "value": "C" },
+    { "start": 1.81, "end": 2.00, "value": "B" },
+    { "start": 2.00, "end": 2.07, "value": "C" },
+    { "start": 2.07, "end": 2.21, "value": "B" },
+    { "start": 2.21, "end": 2.29, "value": "A" },
+    { "start": 2.29, "end": 2.41, "value": "E" },
+    { "start": 2.41, "end": 2.55, "value": "B" },
+    { "start": 2.55, "end": 2.62, "value": "C" },
+    { "start": 2.62, "end": 3.53, "value": "B" },
+    { "start": 3.53, "end": 3.60, "value": "C" },
+    { "start": 3.60, "end": 4.23, "value": "B" },
+    { "start": 4.23, "end": 4.31, "value": "A" },
+    { "start": 4.31, "end": 4.46, "value": "B" },
+    { "start": 4.46, "end": 4.53, "value": "H" },
+    { "start": 4.53, "end": 4.67, "value": "C" },
+    { "start": 4.67, "end": 4.75, "value": "A" },
+    { "start": 4.75, "end": 4.89, "value": "B" },
+    { "start": 4.89, "end": 5.10, "value": "A" },
+    { "start": 5.10, "end": 5.15, "value": "X" }
+  ]
+}
