@@ -1,4 +1,4 @@
-/* 036 — `boom`: «В 1970-х о нём писали женские журналы — и пошёл бум!»
+/* 036 — `boom`: «В 1970-х о нём писали журналы — и пошёл бум!»
    Слой 1970-х (журналы запускают моду): Том (оранжевый свитер 70-х, фартук) в токийской кофейне-кондитерской 1970-х: обои с психоделическими кругами, деревянные панели, шарообразные лампы, стойка с журналами, телевизор на тумбе,
    оранжевый диван, плакат с растущей стрелкой. «В 1970-х» — табличка эпохи; «писали» — Том листает журнал, на развороте картинка чизкейка (дрожит), посетительницы в клёшах листают такие же,
    «женские журналы» — над стопкой журналов вспыхивают сердечки; «и пошёл бум!» — Том подбрасывает журнал, из-за прилавка вырастает очередь (пять человек по одному), коробки с тортами летят вверх, на стене бьёт «БУМ!» звездой и конфетти.
@@ -6,7 +6,7 @@
 (() => {
   EV.bm_year = wtw('s5', '1970-х');
   EV.bm_wrote = wtw('s5', 'писали');
-  EV.bm_fem = wtw('s5', 'женские');
+  EV.bm_fem = wtw('s5', 'журналы');
   EV.bm_mags = wtw('s5', 'журналы');
   EV.bm_went = wtw('s5', 'пошёл');
   EV.bm_boom = wtw('s5', 'бум!');
@@ -51,8 +51,8 @@
   }
   function burst(t) {                                                     // звезда «БУМ!» + конфетти на пике
     const q = t - EV.bm_boom; if (q < 0 || q > 1.6) return; const k = popK(t, EV.bm_boom, 0.3), a = 1 - clamp((q - 1.0) / 0.5);
-    push(560, 850, k * 1.2, -0.08); ctx.globalAlpha = a; const pts = []; for (let i = 0; i < 18; i++) { const an = i / 18 * 6.283, r = i % 2 ? 150 : 250; pts.push([Math.cos(an) * r, Math.sin(an) * r * 0.8]); } poly(pts, { wash: '#ffd22a', washA: 1, w: 5, col: '#5a2a04', key: 37440 }); txt('БУМ!', 0, 36, 130, { font: 'Osw', col: '#d9282b', align: 'center' }); ctx.globalAlpha = 1; hudBox('boom', -250, -200, 250, 200); pop();
-    for (let i = 0; i < 40; i++) { const r = rng(37450 + i), kk = clamp(q / 1.5), ang = -r() * 3.14, d = kk * (200 + r() * 700); push(560 + Math.cos(ang) * d, 850 + Math.sin(ang) * d * 0.9 + kk * kk * 300, 1, r() * 6 + q * 4); rect(-6, -3, 12, 6, { wash: ['#e8438a', '#ffd22a', '#4aa0d8', '#6ac08a'][i % 4], washA: 1 - kk, line: false }); pop(); }
+    push(690, 1080, k * 0.55, -0.08); ctx.globalAlpha = a; const pts = []; for (let i = 0; i < 18; i++) { const an = i / 18 * 6.283, r = i % 2 ? 150 : 250; pts.push([Math.cos(an) * r, Math.sin(an) * r * 0.8]); } poly(pts, { wash: '#ffd22a', washA: 1, w: 5, col: '#5a2a04', key: 37440 }); txt('БУМ!', 0, 36, 130, { font: 'Osw', col: '#d9282b', align: 'center' }); ctx.globalAlpha = 1; hudBox('boom', -250, -200, 250, 200); pop();
+    for (let i = 0; i < 40; i++) { const r = rng(37450 + i), kk = clamp(q / 1.5), ang = -r() * 3.14, d = kk * (200 + r() * 700); push(690 + Math.cos(ang) * d, 1080 + Math.sin(ang) * d * 0.9 + kk * kk * 300, 1, r() * 6 + q * 4); rect(-6, -3, 12, 6, { wash: ['#e8438a', '#ffd22a', '#4aa0d8', '#6ac08a'][i % 4], washA: 1 - kk, line: false }); pop(); }
   }
   WORLD.boom = (t, u, cat) => {
     lay(16, () => { rect(-300, 360, 1900, 1100, { wash: '#e8b050', washA: 1, line: false }); });

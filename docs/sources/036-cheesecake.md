@@ -2,5 +2,13 @@
 
 | факт | источники (2+) |
 |---|---|
+| Суфле-чизкейк придумал Томотаро Кузуно (Morozoff) под впечатлением от немецкого кезекухена, который попробовал в Берлине; чаще всего называют 1969 г. (часть источников — «1960-е») | Wikipedia «Japanese cheesecake»; Tasting Table «The German Inspiration Behind Japan's Famous Soufflé Cheesecake»; Metropolis Japan «A Short History of Japanese Cheesecake»; CNN Travel (сайт Morozoff: май 1969, Берлин) |
+| Немецкий кезекухен — на твороге (кварк), с взбитыми белками; Кузуно заменил творог на сливочный сыр | Tasting Table; Wikiwand «Japanese cheesecake»; Wikipedia «Japanese cheesecake» |
+| Лёгкость — от белков, взбитых отдельно от желтков, выпекание на водяной бане (bain-marie) | Wikipedia «Japanese cheesecake» («whipping egg white and egg yolk separately», «traditionally made in a bain-marie»); Tasting Table; Broadsheet «Forensic Look at the Silky Japanese Cheesecake» |
+| Сливочный сыр: 1872 г., Уильям Лоуренс, Честер (штат Нью-Йорк), пытался повторить французский невшатель; «Philadelphia» — название от дистрибьютора (1880), не город | Wikipedia «Cream cheese»; Wikipedia «Philadelphia Cream Cheese»; Forward «The Origins of Cream Cheese»; HMDB «Chester, Orange County NY» |
+| Самое раннее упоминание в Японии — японская поваренная книга 1873 г. (мэйдзи): рецепт «сыр с рисом», не прижился — ВТОРИЧНЫЕ источники, саму книгу не нашли → в ролике как «первый рецепт» без названия книги | Metropolis Japan; Stripes Japan «A short history of Japanese cheesecake»; Cadbury Desserts Corner; Voyapon |
+| 1970-е: о чизкейке пишут журналы, начинается бум — по версии истории самой Morozoff (независимого подтверждения нет; слово «женские» из ролика убрано) | Morozoff (сайт, «An Encounter with Cheese Cake»); Cadbury Desserts Corner |
+| «Дядя Тэцу» (Uncle Tetsu): лавка открылась в 1990 в районе Хаката, Фукуока (основатель Тэцуси Мидзоками); первая точка за пределами Азии — Торонто, 2015 | Wikipedia «Uncle Tetsu»; BlogTo «Uncle Tetsu Japanese Cheesecake opens in Toronto» (2015-03); Uncle Tetsu Canada (uncletetsu-ca.com) |
+| Январь 2026: вирусный «японский чизкейк» в соцсетях — на деле йогурт + печенье (Greek yogurt, Biscoff), не чизкейк; продажи Biscoff подскочили в неделю пика | The Grocer «Japanese cheesecake trend leads to 30% uptick in Biscoff sales»; Falstaff «Japanese Yogurt Cheesecake: Viral Two-ingredient Trend»; Kitchen Stories «“Japanese Cheesecake” – What’s Behind the Dessert Trend»; Daily Dot |
 
-Отброшено: …
+Отброшено: имя Кузуно в озвучке (ударение не подтверждено — «кондитер из Кобе»); год основания Uncle Tetsu: Wikipedia «Japanese cheesecake» пишет 1947, Westfield/Visit Mississauga — 1985, остальные — 1990 → берём 1990 (Wikipedia «Uncle Tetsu» + BlogTo); число «30 %» по Biscoff в ролик не берём (из заголовка, без проверки методики).

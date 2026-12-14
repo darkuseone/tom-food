@@ -38,7 +38,7 @@
     haze('#5a4a70', 0.08);
   }
   function phone(t) {                                                                                     // смартфон справа вверху, выезжает сверху на «2026-м»
-    const k = sm(pk(t, EV.td_year - 0.15, 0.55)); if (k <= 0) return; push(770, 200 + k * 500 + Math.sin(t * 1.4) * 4, 0.88, 0.04); hudBox('phone', -125, -250, 125, 250);
+    const k = sm(pk(t, EV.td_year - 0.15, 0.55)) * (1 - sm(pk(t, EV.td_not - 0.35, 0.45))); if (k <= 0) return; push(770, 700 + Math.sin(t * 1.4) * 4, 0.88 * k, 0.04); hudBox('phone', -125, -250, 125, 250);
     rect(-125, -250, 250, 500, { wash: '#16161e', washA: 1, w: 5, col: '#c8c8d4', key: 38300 }); rect(-110, -232, 220, 464, { wash: '#1c2238', washA: 1, w: 1.6, col: '#0a0a14' });
     const sc = pk(t, EV.td_name - 0.1, 0.4); rect(-110, -232, 220, 464, { wash: lerpC('#1c2238', '#f6eee0', sc), washA: 1, line: false });
     if (sc > 0) { ell(0, -20, 70, 60, { wash: '#ffffff', washA: sc, w: 3, col: '#8a8ab0' }); rect(-46, -70, 92, 90, { wash: '#f4f6f8', washA: sc, w: 3, col: '#6a7a90' });                         // стаканчик-йогурт
