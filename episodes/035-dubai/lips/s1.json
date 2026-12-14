@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/035-dubai/vf/s1.wav",
+    "duration": 5.75
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.16, "value": "F" },
+    { "start": 0.16, "end": 0.44, "value": "E" },
+    { "start": 0.44, "end": 0.63, "value": "B" },
+    { "start": 0.63, "end": 0.75, "value": "A" },
+    { "start": 0.75, "end": 0.81, "value": "E" },
+    { "start": 0.81, "end": 0.93, "value": "F" },
+    { "start": 0.93, "end": 1.77, "value": "B" },
+    { "start": 1.77, "end": 1.89, "value": "X" },
+    { "start": 1.89, "end": 1.95, "value": "B" },
+    { "start": 1.95, "end": 2.15, "value": "F" },
+    { "start": 2.15, "end": 2.57, "value": "B" },
+    { "start": 2.57, "end": 2.64, "value": "F" },
+    { "start": 2.64, "end": 2.78, "value": "B" },
+    { "start": 2.78, "end": 2.99, "value": "F" },
+    { "start": 2.99, "end": 3.06, "value": "G" },
+    { "start": 3.06, "end": 3.48, "value": "B" },
+    { "start": 3.48, "end": 3.62, "value": "C" },
+    { "start": 3.62, "end": 3.71, "value": "A" },
+    { "start": 3.71, "end": 3.79, "value": "B" },
+    { "start": 3.79, "end": 3.90, "value": "A" },
+    { "start": 3.90, "end": 4.15, "value": "B" },
+    { "start": 4.15, "end": 4.23, "value": "A" },
+    { "start": 4.23, "end": 4.62, "value": "B" },
+    { "start": 4.62, "end": 4.69, "value": "C" },
+    { "start": 4.69, "end": 5.04, "value": "B" },
+    { "start": 5.04, "end": 5.32, "value": "C" },
+    { "start": 5.32, "end": 5.60, "value": "B" },
+    { "start": 5.60, "end": 5.74, "value": "E" },
+    { "start": 5.74, "end": 5.75, "value": "X" }
+  ]
+}
