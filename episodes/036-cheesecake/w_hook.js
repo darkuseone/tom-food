@@ -58,7 +58,7 @@
   }
   function macro(t) {                                                     // ВАУ: гигантский корж на весь экран; ложка бьёт — корж дрожит, кольца ряби, крошки
     const fo = sm(clamp((t - EV.hk_out) / 0.45)); if (fo >= 1) return; const a = 1 - fo, q = t - EV.hk_poke;
-    const spy = q < 0 ? lerp(-120, 640, sm(clamp(t / EV.hk_poke))) : 640 - 520 * sm(clamp((q - 0.12) / 0.55));
+    const spy = q < 0 ? lerp(-120, 640, sm(clamp(t / EV.hk_poke))) : 640 - 1000 * sm(clamp((q - 0.12) / 0.5));
     const shx = q > 0 ? Math.sin(t * 70) * 9 * Math.exp(-q * 3.4) : 0, shy = q > 0 ? Math.cos(t * 61) * 8 * Math.exp(-q * 3.4) : 0, sc = 3.15 + 0.08 * Math.exp(-Math.max(0, q) * 5) - 0.25 * fo;
     scr(() => { ctx.globalAlpha = a; const g = ctx.createRadialGradient(540, 1000, 80, 540, 1000, 1300); g.addColorStop(0, '#8a4a22'); g.addColorStop(0.55, '#3a1a0a'); g.addColorStop(1, '#0a0503'); ctx.fillStyle = g; ctx.fillRect(-100, -100, 1300, 2200);
       for (let i = 0; i < 16; i++) { const r = rng(36200 + i), ang = r() * 6.283; pencil([[540 + Math.cos(ang) * (260 + r() * 100), 1000 + Math.sin(ang) * (260 + r() * 100)], [540 + Math.cos(ang) * (700 + r() * 300), 1000 + Math.sin(ang) * (700 + r() * 300)]], { w: 3, col: '#ffe8b0', a: 0.1, pass2: false }); }
@@ -88,6 +88,6 @@
       if (t > EV.hk_bite && t < EV.hk_bite + 1) { const q = t - EV.hk_bite; for (let i = 0; i < 8; i++) { const r = rng(36250 + i); push(P.x - (70 + r() * 80) * P.s, P.y - (340 - q * 300 * r() - 400 * q * q) * P.s, P.s, q * 6 + i); rect(-6, -2, 12, 5, { wash: [CK.sp, CK.crust, CK.spL][i % 3], washA: 1 - clamp(q - 0.5), line: false }); pop(); } } },
     hud: t => { const k = popK(t, EV.hk_none + 0.15, 0.35) * (1 - sm(clamp((t - EV.hk_bite + 0.2) / 0.3))); if (k <= 0) return; hudBox('zero gelatin', 330, 1250, 790, 1330);
       push(560, 1290, k); rect(-230, -40, 460, 80, { wash: '#fff4e0', washA: 0.96, w: 3.4, col: '#2a1a0a', key: 36260 }); txt('ЖЕЛАТИН: 0 г', 0, 18, 56, { font: 'Osw', col: '#d9282b', align: 'center' }); pop(); },
-    cam: () => [[0, 540, 1330, 0.6], [EV.hk_out, 540, 1320, 0.6], [EV.hk_out + 0.9, 650, 1230, 0.4], [EV.hk_bite, 640, 1130, 0.3], [S1.hook, 670, 1150, 0.32]]
+    cam: () => [[0, 650, 1330, 0.5], [EV.hk_out, 650, 1330, 0.5], [EV.hk_out + 0.9, 650, 1230, 0.38], [EV.hk_bite, 640, 1130, 0.3], [S1.hook, 670, 1150, 0.32]]
   };
 })();
