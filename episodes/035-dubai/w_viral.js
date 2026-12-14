@@ -64,7 +64,7 @@
     outfit: 'hoodDub', light: { side: 1, rim: '#ffb878' }, grade: ['#c070ff', 0.06],
     act: () => [[S0.viral, 'awe'], [EV.vr_15, 'suspicious'], [EV.vr_crunch, 'shock'], [EV.vr_100, 'scared'], [EV.vr_views, 'laugh']],
     pose: (t, u, b) => Object.assign(b, { x: 430, y: 1800, s: 1.12, flip: false, look: [0.7, -0.3], hand: [110, -250], handF: [-90, -200] }),
-    hud: t => { const v = V(t), k = popK(t, EV.vr_15 - 0.3, 0.3); if (k > 0) { push(650, 1400, k); hudBox('счётчик', -215, -58, 215, 58); rect(-215, -58, 430, 116, { wash: '#0e0618', washA: 0.92, w: 4, col: '#ffb878', key: 35850 }); txt(v > 1 ? fmt(v) : '0', 0, 20, 62, { font: 'Osw', col: v >= 1e8 ? '#ffd86a' : '#ffffff', align: 'center' }); txt('просмотров', 0, 46, 22, { font: 'Hand', col: '#e8e0d0', align: 'center' }); pop(); }
+    hud: t => { const v = V(t), k = popK(t, EV.vr_15 - 0.3, 0.3); if (k > 0) { push(620, 1400, k); hudBox('счётчик', -215, -58, 215, 58); rect(-215, -58, 430, 116, { wash: '#0e0618', washA: 0.92, w: 4, col: '#ffb878', key: 35850 }); txt(v > 1 ? fmt(v) : '0', 0, 20, 62, { font: 'Osw', col: v >= 1e8 ? '#ffd86a' : '#ffffff', align: 'center' }); txt('просмотров', 0, 46, 22, { font: 'Hand', col: '#e8e0d0', align: 'center' }); pop(); }
       infoPlate(t, EV.vr_100 + 0.9, S1.viral - 0.05, { kind: 'num', title: 'ЛЕНТА, ДЕК. 2023', big: '100 МЛН+', sub: 'просмотров у «хруста»', y: 540 }); },
     cam: () => [[S0.viral, 580, 1150, 0.2], [EV.vr_15, 590, 1150, 0.22], [EV.vr_crunch, 600, 1160, 0.25], [EV.vr_100, 595, 1155, 0.23], [S1.viral, 590, 1150, 0.22]]
   };

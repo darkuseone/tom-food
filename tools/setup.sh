@@ -10,6 +10,8 @@ if [ ! -x tools/bin/rhubarb/rhubarb ]; then
   curl -sSL -o "$tmp/rh.zip" https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.13.0/Rhubarb-Lip-Sync-1.13.0-Linux.zip
   (cd "$tmp" && unzip -q rh.zip) && rm -rf tools/bin/rhubarb && mv "$tmp"/Rhubarb-Lip-Sync-1.13.0-Linux tools/bin/rhubarb && rm -rf "$tmp"
 fi
+# акцентуатор для tools/stresscheck.py (ударения; владелец 14.12.2026)
+[ -x tools/.ra/bin/python ] || { python3 -m venv tools/.ra && tools/.ra/bin/pip install -q ruaccent 2>&1 | grep -v notice; }
 CHROME=${CHROME:-/opt/pw-browsers/chromium}
 [ -e "$CHROME" ] || echo "внимание: нет Chromium по пути $CHROME (задай CHROME=...)"
 [ -n "${ELEVENLABS_API_KEY:-}" ] && echo "ELEVENLABS_API_KEY: есть" || echo "ELEVENLABS_API_KEY: НЕТ (нужен для озвучки)"

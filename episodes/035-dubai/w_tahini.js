@@ -71,7 +71,7 @@
   DIR.tahini = {
     outfit: 'sumerA', light: { side: 1, rim: '#ff9a50' }, grade: ['#ff9a58', 0.07],
     act: () => [[S0.tahini, 'awe'], [EV.th_tah, 'talk'], [EV.th_ses, 'smug'], [EV.th_cun, 'proud'], [EV.th_4000, 'shock'], [EV.th_ago, 'grin']],
-    pose: (t, u, b) => { const wr = t > EV.th_cun && t < EV.th_4000, ta = t > EV.th_ago; return Object.assign(b, { x: 900, y: 1690, s: 1.16, flip: true, look: [-0.4, 0.3], hand: wr ? [170 + Math.sin(t * 12) * 20, -190] : ta ? [200, -120] : [150, -260], handF: [-100, -230], tailUp: ta }); },
+    pose: (t, u, b) => { const wr = t > EV.th_cun && t < EV.th_4000, ta = t > EV.th_ago; return Object.assign(b, { x: 900, y: 1690, s: 1.16, flip: true, look: [-0.4, 0.3], hand: wr ? [170 + Math.sin(t * 12) * 20, -190] : ta ? [178, -135] : [150, -260], handF: [-100, -230], tailUp: ta }); },
     afterCat: (t, u, P) => { if (t > EV.th_cun && t < EV.th_4000) { const hx = P.x - 170 * P.s, hy = P.y - 190 * P.s; pencil([[hx, hy - 80], [hx + 6, hy + 14]], { w: 6, col: '#6a4a1a', pass2: false }); ell(hx + 6, hy + 18, 5, 5, { wash: '#4a2a08', washA: 1, line: false }); } },
     hud: t => infoPlate(t, EV.th_4000 - 0.1, S1.tahini - 0.05, { kind: 'num', title: 'КЛИНОПИСЬ', big: '4000 ЛЕТ', sub: 'кунжут в записях Междуречья', y: 560 }),
     cam: () => [[S0.tahini, 640, 1110, 0.22], [EV.th_tah, 640, 1130, 0.24], [EV.th_cun, 690, 1100, 0.26], [EV.th_4000, 690, 1100, 0.26], [S1.tahini, 680, 1100, 0.27]]

@@ -97,7 +97,7 @@
     outfit: 'hoodDub', light: { side: -1, rim: '#ffd0a0' }, grade: ['#ff9a60', 0.05],
     act: () => [[S0.today, 'shock'], [EV.td_up, 'awe'], [EV.td_court, 'sideeye'], [EV.td_ban, 'shock'], [EV.td_verdict, 'proud'], [EV.td_crunch, 'laugh'], [EV.td_send, 'smug'], [EV.td_dubai, 'suspicious'], [EV.td_ab, 'grin']],
     pose: (t, u, b) => { const prop = t > P2 + 0.2 ? 'halfBarP' : null, raise = prop ? sm(clamp((t - EV.td_verdict) / 0.4)) : 0, eat = bite(t) && t < EV.td_crunch + 0.5 ? Math.sin((t - EV.td_crunch) / 0.5 * 3.14) : 0;
-      return Object.assign(b, { x: 800, y: 1700, s: 1.14, flip: true, look: t > P2 ? [-0.3, 0.1] : [-0.9, -0.1], hand: [120 + raise * 30 - eat * 40, -280 - raise * 110 + eat * 90], handF: [-90, -230], prop, tailUp: eat > 0 }); },
+      return Object.assign(b, { x: 800, y: 1700, s: 1.14, flip: true, look: t > P2 ? [-0.3, 0.1] : [-0.9, -0.1], hand: [120 + raise * 30 - eat * 40, -280 - raise * 62 + eat * 70], handF: [-96, -190], prop, tailUp: eat > 0 }); },
     afterCat: (t, u, P) => { if (t > EV.td_crunch && t < EV.td_crunch + 0.9) { const q = (t - EV.td_crunch) / 0.9; for (let i = 0; i < 8; i++) { const a = -2.4 + i * 0.35; ell(P.x - 120 * P.s + Math.cos(a) * q * 150, P.y - 330 * P.s + Math.sin(a) * q * 120 + q * q * 100, 6, 4, { wash: DC.kat, washA: 1 - q, line: false }); } } },
     hud: t => { infoPlate(t, EV.td_up + 0.35, EV.td_court + 0.15, { kind: 'num', title: 'ФИСТАШКИ ЗА ГОД', big: '+⅓', sub: 'к цене', y: 540 });
       infoPlate(t, EV.td_ban + 0.2, P2 + 0.1, { kind: 'num', title: 'СУД В КЁЛЬНЕ, 2025', big: 'ЗАПРЕТ', sub: '«дубайский» шоколад из Турции', y: 540 });

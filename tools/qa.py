@@ -57,6 +57,10 @@ def main(ep):
         hc = subprocess.run(['node', str(ROOT / 'tools/hudcheck.cjs'), ep], capture_output=True, text=True, cwd=ROOT, timeout=900).stdout.strip().splitlines()
         hw = [l for l in hc if l.startswith('⚠') or l.startswith('ERR')]
         chk(not hw and any('hudcheck: OK' in l for l in hc), "плашки: не наслаиваются, в кадре, текст влезает (tools/hudcheck.cjs)" + (' — ' + '; '.join(w[2:] for w in hw[:6]) if hw else ''))
+    if (ROOT / 'build' / ep / 'film' / 'index.html').exists():   # 14.12.2026: анатомия Тома — руки не удлиняются/не схлопываются (tools/anatomycheck.cjs)
+        ac = subprocess.run(['node', str(ROOT / 'tools/anatomycheck.cjs'), ep], capture_output=True, text=True, cwd=ROOT, timeout=600).stdout.strip().splitlines()
+        aw = [l for l in ac if l.startswith('⚠') or l.startswith('ERR')]
+        chk(not aw and any('anatomy: OK' in l for l in ac), "анатомия Тома: руки не вытянуты и не схлопнуты (tools/anatomycheck.cjs)" + (' — ' + '; '.join(w[2:] for w in aw[:6]) if aw else ''))
     sc = (d / 'scenes.js').read_text() if (d / 'scenes.js').exists() else ''
     chk(re.search(r'const ENDCARD = true', sc) is not None, "плашка «ПОДПИШИСЬ» (ENDCARD = true, владелец 03.11.2026)")
     snd = (d / 'sound.py').read_text() if (d / 'sound.py').exists() else ''; ev = d / 'ev.json'

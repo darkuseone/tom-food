@@ -25,6 +25,15 @@ const puppeteer = require('puppeteer-core'); const path = require('path');
         if (!tr && u > 0.45 && vPrev != null && (v - vPrev > 22 || v > 45)) out.push(`⚠ РЫВОК камеры ${name} ${t.toFixed(2)} с (${vPrev | 0} → ${v | 0} px/кадр)`); vPrev = v; }
     }
     // 'x'-ключи с 14.11.2026 плавные (easeInOutCubic) — их скорость проверяет РЫВОК
+    // ДЁРГАНИЕ (владелец, 14.12.2026: «быстрое приближение — хоп — отдаление — приближение за секунду: выглядит как баг»):
+    // по каждому каналу (z / экранные x, y) ищем развороты направления с гистерезисом; два разворота ближе 1.6 с — ⚠ (осознанный наезд — одно направление за сцену, ключи реже 1.2 с)
+    for (let si = 0; si < SC.length; si++) { const name = SC[si][0], a = SC[si][1], b = si + 1 < SC.length ? SC[si + 1][1] : DUR;
+      for (const [ch, TH] of [['z', 0.035], ['x', 110], ['y', 110]]) { let dir = 0, hi = null, lo = null, lastT = -9, n = 0;
+        for (let t = a + 0.3; t < Math.min(b, DUR) - 0.1; t += dt) { if (inTr(t)) { dir = 0; hi = lo = null; continue; } const c = camFor(name, t), d = Math.max(0.05, 1 - c.z), v = ch === 'z' ? c.z : ch === 'x' ? c.x / d : c.y / d;
+          if (hi === null) { hi = lo = v; continue; } hi = Math.max(hi, v); lo = Math.min(lo, v);
+          if (dir >= 0 && hi - v > TH) { if (t - lastT < 1.6) n++; lastT = t; dir = -1; hi = lo = v; }
+          else if (dir <= 0 && v - lo > TH) { if (t - lastT < 1.6) n++; lastT = t; dir = 1; hi = lo = v; } }
+        if (n) out.push(`⚠ ДЁРГАНИЕ камеры ${name} (${ch}): ${n} разворот(а) ближе 1.6 с — наезд/отъезд вперемешку выглядит как баг; оставь одно направление`); } }
     const merged = []; for (const l of out) { const m = l.match(/^⚠ РЫВОК камеры (\S+) ([\d.]+)/); const pm = merged.length && merged[merged.length - 1].match(/^⚠ РЫВОК камеры (\S+) ([\d.]+)/); if (m && pm && m[1] === pm[1] && +m[2] - +pm[2] < 0.5) continue; merged.push(l); }
     return merged;
   });

@@ -6,3 +6,4 @@ __pycache__/
 *.mbtree
 .DS_Store
 package-lock.json
+tools/.ra/
