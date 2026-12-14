@@ -7,7 +7,7 @@ def sound(T):
     e = lambda k, d=0.0: E[k] + d
     sfx = [
         # хук: макро-слом плитки (ASMR-хруст), вырастают 4 слоя в разрезе, «ноль Дубая» — буззер и штамп, укус-переход
-        ('bar_snap_asmr', e('hk_snap', -0.02), -2), ('crunch_crouton', e('hk_broke', 0.05), -12), ('shimmer', e('hk_four'), -14), ('tiny_tuk', e('hk_four', 0.35), -12),
+        ('bar_snap_asmr', e('hk_snap', -0.02), -2), ('crunch_crouton', e('hk_broke', 0.05), -12), ('shimmer', e('hk_n1', -0.05), -14), ('tiny_tuk', e('hk_n1'), -12), ('tiny_tuk', e('hk_n2'), -12), ('tiny_tuk', e('hk_n3'), -12), ('tiny_tuk', e('hk_n4'), -11), ('whip_whoosh', e('hk_out', 0.05), -12),
         ('quiz_buzz', e('hk_none'), -12), ('stamp_thud', e('hk_dub'), -8), ('jaw_chomp', e('hk_bite'), -6),
         # корка: шоколадная волна (переход), корка трескается, молоко льётся в чан, год, лампочка-идея, Петер входит
         ('molten_pour', S0['shell'] - 0.3, -10), ('chocolate_snap', e('sh_crust'), -6), ('cocoa_froth', e('sh_milk'), -10), ('stamp_thud', e('sh_year'), -12),
