@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/037-matcha/vf/s3.wav",
+    "duration": 4.68
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.10, "value": "A" },
+    { "start": 0.10, "end": 0.15, "value": "C" },
+    { "start": 0.15, "end": 0.19, "value": "A" },
+    { "start": 0.19, "end": 0.29, "value": "F" },
+    { "start": 0.29, "end": 0.57, "value": "B" },
+    { "start": 0.57, "end": 0.71, "value": "C" },
+    { "start": 0.71, "end": 0.78, "value": "H" },
+    { "start": 0.78, "end": 0.86, "value": "A" },
+    { "start": 0.86, "end": 1.15, "value": "B" },
+    { "start": 1.15, "end": 1.29, "value": "H" },
+    { "start": 1.29, "end": 1.36, "value": "C" },
+    { "start": 1.36, "end": 1.44, "value": "A" },
+    { "start": 1.44, "end": 2.42, "value": "B" },
+    { "start": 2.42, "end": 2.56, "value": "E" },
+    { "start": 2.56, "end": 2.64, "value": "A" },
+    { "start": 2.64, "end": 2.75, "value": "D" },
+    { "start": 2.75, "end": 2.89, "value": "B" },
+    { "start": 2.89, "end": 3.05, "value": "X" },
+    { "start": 3.05, "end": 3.22, "value": "B" },
+    { "start": 3.22, "end": 3.29, "value": "C" },
+    { "start": 3.29, "end": 3.43, "value": "B" },
+    { "start": 3.43, "end": 3.57, "value": "H" },
+    { "start": 3.57, "end": 3.64, "value": "C" },
+    { "start": 3.64, "end": 3.78, "value": "B" },
+    { "start": 3.78, "end": 3.85, "value": "E" },
+    { "start": 3.85, "end": 3.92, "value": "F" },
+    { "start": 3.92, "end": 4.25, "value": "B" },
+    { "start": 4.25, "end": 4.32, "value": "C" },
+    { "start": 4.32, "end": 4.46, "value": "E" },
+    { "start": 4.46, "end": 4.55, "value": "A" },
+    { "start": 4.55, "end": 4.61, "value": "C" },
+    { "start": 4.61, "end": 4.67, "value": "B" },
+    { "start": 4.67, "end": 4.68, "value": "X" }
+  ]
+}
