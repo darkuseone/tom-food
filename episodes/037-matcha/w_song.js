@@ -1,34 +1,93 @@
-/* ВЫПУСК — `song`: «TODO реплика s2». Что видно: 3–4 плана (фон lay 14–30, середина 3–5 с людьми через human(), стол/пол lay 1.2–1.6, Том lay 1, передний план 0.5–0.9).
-   По словам: TODO (событие на каждое ключевое слово). Переход В сцену: TODO (физический, кухонный, не повторять в ролике и не брать из прошлого выпуска — docs/dishes.md).
-   Раскладка кадра (SAFE): карточка рецепта x 96–470, y 336–700 — туда ничего важного; субтитры y≈1580; важное — в x 96–880 ниже y 900; Том ≈ x 560–800, y 1700–1780, s 1.1–1.2. */
+/* 037 — `song`: «Через триста лет порошок уже взбивают венчиком — и устраивают битвы пены. / Но побеждала белая пена, а не зелёная! Чаши для этого — чёрные.»
+   Сунский павильон днём: за ним туманные горы в духе сунского свитка, водопад, слива в цвету, ручей с камнями. «Битва чая» (доуча): два соперника взбивают чай в чёрных чашах,
+   судья на помосте с кистью и гонгом, слуга с длинноносым кувшином у жаровни. Том — сунский мастер (сине-бирюзовый халат, футоу): на «порошок» сыплет порошок в чашу, на «взбивают»
+   взбивает — пена светлеет до белой; «битвы» — удар гонга, соперники взбивают быстрее; «белая» — у Тома и соперника слева пена белая, судья поднимает белый флажок;
+   «зелёная» — у соперника справа пена зеленоватая, он роняет венчик; «чёрные» — Том поднимает чёрную чашу с «заячьей шерстью» на глазури — белое на чёрном.
+   Главный свет — дневной, слева сверху (луч сквозь навес), всё от него. Переход В сцену: вихрь венчика — старый кадр закручивается в воронку, новый раскручивается. */
 (() => {
-  EV.song_a = wtw('s2', 'TODO');                                  // время слова (wtw — точнее, WT — начало фрагмента субтитра)
-  SHAKES.push([EV.song_a + 0.1, 0.2, 8]);
-  KEYW.push('TODO');                                                // ровно как в субтитре, с пунктуацией: 'курицу!'
+  EV.sg_powder = wtw('s2', 'порошок');
+  EV.sg_whisk = wtw('s2', 'взбивают');
+  EV.sg_battle = wtw('s2', 'битвы');
+  EV.sg_white = wtw('s3', 'белая');
+  EV.sg_green = wtw('s3', 'зелёная!');
+  EV.sg_black = wtw('s3', 'чёрные.');
+  SHAKES.push([EV.sg_battle + 0.05, 0.16, 6], [EV.sg_green + 0.2, 0.1, 3]);
+  KEYW.push('битвы', 'белая', 'чёрные.');
+  const whiteK = t => sm(clamp((t - EV.sg_whisk - 0.4) / (EV.sg_white - EV.sg_whisk - 0.4)));   // пена Тома светлеет по мере взбивания
 
-  function back(t) {                                                // дальний план: небо/стена, окна, вывески
-    vgrad(-600, 1600, ['#2a1a10', '#6a4a30', '#8a6a48']);
+  function back(t) {                                                // туманные горы-свиток, водопад, птицы, слива, ручей
+    vgrad(-600, 1500, ['#d8dcd0', '#eef0e4', '#f4ecd6']);
+    const peaks = [[-200, 860, 520, '#8a9a94'], [180, 900, 760, '#6a7a78'], [520, 880, 600, '#7a8a86'], [900, 900, 820, '#5a6a6a'], [1260, 880, 560, '#8a9a94']];
+    for (const [px, py, ph, pc] of peaks) { const m = blob([[px - 260, py + 200], [px - 140, py - ph * 0.5], [px - 60, py - ph * 0.8], [px, py - ph], [px + 70, py - ph * 0.75], [px + 160, py - ph * 0.45], [px + 280, py + 200]], { wash: pc, washA: 0.85, w: 2, col: '#3a4a48', key: 37600 + px });
+      shadeG(m.path, px - 200, 0, px + 200, 0, '#2a3a38', 0.35); hatch(m.path, m.bb, { gap: 9, a: 0.14, col: '#2a3a38', ang: 1.3, key: 37601 + px, w: 1.2 }); for (let k = 0; k < 4; k++) { const tx = px - 80 + k * 50, ty = py - ph * (0.3 + k * 0.1); pencil([[tx, ty], [tx, ty - 30]], { w: 2, col: '#2a3a2a', pass2: false }); ell(tx, ty - 34, 14, 8, { wash: '#3a5a3a', washA: 0.8, line: false }); } }
+    for (let i = 0; i < 4; i++) { const fy = ((t * 260 + i * 140) % 560); pencil([[905 + i * 6, 260 + fy * 0.2], [908 + i * 6, 820]], { w: 4, col: '#ffffff', a: 0.55, pass2: false }); } ell(910, 830, 70, 16, { wash: '#ffffff', washA: 0.5, line: false });
+    for (let i = 0; i < 4; i++) { const by = 420 - i * 40, bx = 200 + ((t * 30 + i * 160) % 900); pencil([[bx - 10, by], [bx, by + 5 + Math.sin(t * 9 + i) * 3], [bx + 10, by]], { w: 2, col: '#2a2a2a', pass2: false }); }
+    haze('#f4f0e0', 0.25);
+    for (let i = 0; i < 3; i++) { const my = 700 + i * 90; blob([[-300, my], [200, my - 40], [700, my + 10], [1300, my - 30], [1300, my + 70], [-300, my + 70]], { wash: '#ffffff', washA: 0.35, line: false }); }
+    const st = blob([[-300, 1080], [300, 1020], [700, 1060], [1300, 1000], [1300, 1120], [-300, 1140]], { wash: '#8ab0b8', washA: 0.9, w: 2, col: '#3a5a60', key: 37620 }); for (let i = 0; i < 8; i++) pencil([[-200 + i * 180 + ((t * 40) % 180), 1060 + (i % 2) * 20], [-140 + i * 180 + ((t * 40) % 180), 1060 + (i % 2) * 20]], { w: 2, col: '#ffffff', a: 0.6, pass2: false });
+    for (const [rx, ry, rr] of [[40, 1100, 60], [640, 1090, 44], [1020, 1110, 70]]) { const r = blob([[rx - rr, ry + 20], [rx - rr * 0.6, ry - rr * 0.6], [rx + rr * 0.4, ry - rr * 0.7], [rx + rr, ry + 20]], { wash: '#7a7a72', washA: 1, w: 2, col: '#2a2a24', key: 37630 + rx }); shadeG(r.path, rx - rr, 0, rx + rr, 0, '#2a2a24', 0.45); }
   }
-  function mid(t) {                                                 // люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'down|up|point|hips|hold|wave|swing', prop, seed, flip: -1, look, beard, hat });
+  function pavilion(t) {                                            // навес павильона, колонны, слива в цвету, судья на помосте с гонгом
+    for (const cx of [-40, 1120]) { const c = rect(cx - 36, -300, 72, 1500, { wash: '#7a3a24', washA: 1, w: 2.6, col: '#2a0e04', key: 37640 + cx }); shadeG(c.path, cx - 36, 0, cx + 36, 0, '#2a0e04', 0.5); }
+    const roof = poly([[-500, 120], [1600, 120], [1400, -60], [-300, -60]], { wash: '#3a3a40', washA: 1, w: 3, col: '#0a0a10', key: 37650 }); shadeG(roof.path, 0, -60, 0, 120, '#000000', 0.4); for (let i = 0; i < 30; i++) pencil([[-460 + i * 70, 118], [-280 + i * 60, -58]], { w: 2, col: '#5a5a62', a: 0.6, pass2: false });
+    rect(-500, 110, 2100, 30, { wash: '#a8482a', washA: 1, w: 2, col: '#2a0e04' }); for (let i = 0; i < 20; i++) rect(-480 + i * 110, 140, 40, 24, { wash: '#2a6a5a', washA: 1, w: 1.2, col: '#0a2a1a' });
+    push(1060, 380, 1); for (let b = 0; b < 5; b++) { const a = 2.3 + b * 0.35; pencil(spline([[0, 0], [Math.cos(a) * 160, Math.sin(a) * 110], [Math.cos(a) * 320, Math.sin(a) * 200 + 30]], false, 6), { w: 12 - b * 1.5, col: '#3a2418', pass2: false });
+      for (let k = 0; k < 6; k++) { const r = rng(37660 + b * 6 + k), fx = Math.cos(a) * (100 + k * 40) + r() * 20, fy = Math.sin(a) * (70 + k * 26) + r() * 20; for (let p = 0; p < 5; p++) ell(fx + Math.cos(p * 1.26) * 9, fy + Math.sin(p * 1.26) * 9, 8, 8, { wash: k % 2 ? '#f8e0e8' : '#ffffff', washA: 0.95, w: 1, col: '#c87a8a' }); ell(fx, fy, 4, 4, { wash: '#e8b040', washA: 1, line: false }); } } pop();
+    for (let i = 0; i < 10; i++) { const r = rng(37670 + i), px = (r() * 1300 + t * 40) % 1300 - 100, py = (r() * 900 + t * 60 * (0.5 + r())) % 1000 + 200; ell(px, py, 6, 4, { wash: '#f8d8e0', washA: 0.85, w: 1, col: '#c87a8a' }); }
+    push(330, 900, 1); const dais = rect(-170, 0, 340, 60, { wash: '#6a3a24', washA: 1, w: 2.4, col: '#1a0a04', key: 37680 }); shadeG(dais.path, -170, 0, 170, 0, '#000000', 0.35); rect(-120, -30, 240, 30, { wash: '#8a5a34', washA: 1, w: 2, col: '#1a0a04' });
+    human(-30, 0, 0.9, t, { body: '#4a2a5a', bodyD: '#24122e', legs: '#24122e', hair: '#1a1410', face: t > EV.sg_green ? 'smile' : t > EV.sg_battle ? 'grin' : 'calm', armL: t > EV.sg_white && t < EV.sg_green + 1 ? 'up' : 'hold', armR: 'hold', seed: 37681, beard: 1 }); cnHat(-30, 0, 0.9, 'futou');
+    if (t > EV.sg_white) { const k = popK(t, EV.sg_white, 0.4); push(-110, -300, k); pencil([[0, 0], [0, -90]], { w: 4, col: '#3a2418', pass2: false }); poly([[0, -90], [70, -76 + Math.sin(t * 8) * 6], [0, -56]], { wash: '#ffffff', washA: 1, w: 2, col: '#5a5a5a' }); pop(); }
+    push(120, -80, 1); pencil([[-60, -200], [-60, 40]], { w: 6, col: '#3a2418', pass2: false }); pencil([[60, -200], [60, 40]], { w: 6, col: '#3a2418', pass2: false }); pencil([[-70, -200], [70, -200]], { w: 8, col: '#3a2418', pass2: false });
+    const gs = t > EV.sg_battle ? Math.sin((t - EV.sg_battle) * 30) * 0.12 * Math.exp(-(t - EV.sg_battle) * 3) : 0; push(0, -110, 1, gs); const g = ell(0, 0, 50, 50, { wash: '#c8a04a', washA: 1, w: 3, col: '#4a3008', key: 37685 }); shadeG(g.path, -50, -50, 50, 50, '#6a4a08', 0.45); ell(0, 0, 18, 18, { wash: '#e8c870', washA: 1, w: 1.6 }); if (t > EV.sg_battle && t < EV.sg_battle + 1) glow(0, 0, 120, 'rgba(255,220,120,1)', 0.5 * (1 - (t - EV.sg_battle))); pop(); pop();
+    pop();
   }
-  function table(t) {                                               // стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь
-    rect(-300, 1340, 1700, 700, { wash: '#6a4a2a', washA: 1, w: 3, col: '#1a0a04', key: 9000 });
+  function contest(t) {                                             // соперники за столом: чёрные чаши, венчики; правый проигрывает (зеленоватая пена), слуга с кувшином у жаровни
+    const fast = t > EV.sg_battle ? 2 : 1, lose = t > EV.sg_green;
+    push(390, 1204, 1); const tb = rect(-200, -150, 400, 22, { wash: '#4a2414', washA: 1, w: 2.4, col: '#140604', key: 37700 }); shadeG(tb.path, 0, -150, 0, -128, '#000000', 0.4); for (const lx of [-180, 170]) rect(lx, -128, 14, 128, { wash: '#3a1a0a', washA: 1, w: 1.4 });
+    for (const [bx, wh, key] of [[-100, 1, 37701], [100, lose ? 0 : 0.5, 37702]]) { matchaBowl(bx, -178, 0.36, t, { key, white: wh > 0.7, zig: 1 }); if (!(bx > 0 && lose)) chasen(bx + Math.sin(t * 14 * fast + bx) * 12, -214, 0.36, 0.2 * Math.sin(t * 14 * fast + bx), { key: key + 10 }); }
+    if (lose) { const q = clamp((t - EV.sg_green) / 0.5); chasen(150 + q * 40, -130 - Math.sin(q * 3) * 30, 0.36, 1.4 * q, { key: 37715 }); }
+    pop();
+    human(290, 1204, 0.86, t, { body: '#e8e0c8', bodyD: '#a89878', legs: '#3a3a3a', hair: '#1a1410', face: t > EV.sg_white ? 'grin' : 'calm', armL: 'hold', armR: 'hold', seed: 37720 }); cnHat(290, 1204, 0.86, 'futou');
+    human(490, 1204, 0.86, t, { body: '#5a7a4a', bodyD: '#2a3a20', legs: '#2a2a24', hair: '#1a1410', face: lose ? 'shock' : t > EV.sg_battle ? 'angry' : 'calm', armL: 'hold', armR: lose ? 'down' : 'hold', seed: 37721, flip: -1 }); cnHat(490, 1204, 0.86, 'futou', -1);
+    push(130, 1220, 0.8); for (const lx of [-50, 0, 50]) pencil([[lx * 0.6, -80], [lx, 0]], { w: 8, col: '#3a2a1a', pass2: false }); const br = blob([[-70, -110], [-60, -70], [60, -70], [70, -110]], { wash: '#5a4a3a', washA: 1, w: 2, col: '#0a0604', key: 37730 }); glow(0, -110, 90, 'rgba(255,140,50,1)', 0.4);
+    const ew = blob([[-34, -110], [-40, -170], [-24, -210], [24, -210], [40, -170], [34, -110]], { wash: '#d8d8c8', washA: 1, w: 2, col: '#3a3a2a', key: 37731 }); shadeG(ew.path, -40, 0, 40, 0, '#6a6a5a', 0.4); pencil(spline([[34, -170], [80, -200], [100, -240]], false, 5), { w: 6, col: '#d8d8c8', pass2: false }); pencil(spline([[-36, -190], [-70, -170], [-50, -130]], false, 5), { w: 4, col: '#3a3a2a', pass2: false });
+    for (let s = 0; s < 2; s++) { const q = (t * 0.6 + s / 2) % 1; pencil([[100, -246 - q * 80], [104 + Math.sin(t * 3) * 8, -300 - q * 80]], { w: 4, col: '#ffffff', a: 0.4 * (1 - q), pass2: false }); } pop();
+  }
+  function table(t) {                                               // стол Тома: чёрная чаша (пена зелёная → белая), лакированная коробочка с порошком, ложечка, полотенце
+    const k = whiteK(t), lifted = t > EV.sg_black - 0.3;
+    push(560, 1500, 1); ell(0, 8, 260, 30, { wash: '#000000', washA: 0.3, line: false }); const tb = rect(-260, -16, 520, 28, { wash: '#4a2414', washA: 1, w: 2.6, col: '#140604', key: 37740 }); shadeG(tb.path, 0, -16, 0, 12, '#000000', 0.4); hatch(tb.path, tb.bb, { gap: 9, a: 0.2, col: '#1a0804', ang: 0.02, key: 37741, w: 1.2 }); for (const lx of [-240, 220]) rect(lx, 12, 20, 200, { wash: '#3a1a0a', washA: 1, w: 1.6 });
+    if (!lifted) { matchaBowl(0, -60, 0.5, t, { key: 37745, white: k > 0.55, zig: t > EV.sg_whisk ? 1 : 0 }); if (k > 0.1 && k <= 0.55) ell(0, -62, 64, 12, { wash: '#f6f2e4', washA: k * 1.6, line: false }); }
+    const cad = rect(-230, -70, 70, 56, { wash: '#1a1012', washA: 1, w: 2, col: '#000000', key: 37746 }); shadeG(cad.path, -230, 0, -160, 0, '#000000', 0.3); ell(-195, -70, 35, 9, { wash: '#2a1a1e', washA: 1, w: 1.6 }); pencil(spline([[-220, -44], [-200, -50], [-180, -40]], false, 4), { w: 2, col: '#c8a050', pass2: false });
+    pencil([[150, -26], [240, -40]], { w: 5, col: MT.bamboo, pass2: false }); rect(120, -22, 110, 12, { wash: '#f4f0e4', washA: 1, w: 1.2, col: '#8a8a7a' });
+    if (t > EV.sg_powder && t < EV.sg_powder + 1.1) { const q = t - EV.sg_powder; for (let i = 0; i < 20; i++) { const r = rng(37750 + i); ell(-40 + r() * 80 + q * 30 * (r() - 0.5), -110 - q * 120 * r(), 4 + q * 10 * r(), 4 + q * 10 * r(), { wash: MT.g, washA: 0.5 * (1 - q), line: false }); } }
+    pop();
+  }
+  function front(t) {                                               // передний план: ветка сливы сверху, стопка чёрных чаш и подставка с венчиком внизу, падающие лепестки
+    push(-40, 120, 1.5, 0.2); pencil(spline([[0, 0], [160, 80], [320, 60], [420, 140]], false, 8), { w: 16, col: '#2a1a10', pass2: false }); for (let k = 0; k < 7; k++) { const fx = 60 + k * 55, fy = 40 + Math.sin(k * 1.7) * 40; for (let p = 0; p < 5; p++) ell(fx + Math.cos(p * 1.26) * 12, fy + Math.sin(p * 1.26) * 12, 11, 11, { wash: '#ffffff', washA: 0.95, w: 1.2, col: '#c87a8a' }); ell(fx, fy, 5, 5, { wash: '#e8b040', washA: 1, line: false }); } pop();
+    push(1210, 1830, 1.3); for (let i = 0; i < 3; i++) matchaBowl(0, -i * 46, 0.42, t, { key: 37760 + i, white: 1 }); pop();
+    push(-40, 1880, 1.3); const tr = rect(-120, -40, 300, 30, { wash: '#8a1a1a', washA: 1, w: 2.4, col: '#2a0404', key: 37770 }); shadeG(tr.path, -120, 0, 180, 0, '#000000', 0.3); chasen(60, -50, 0.5, 0, { key: 37771 }); pop();
   }
   WORLD.song = (t, u, cat) => {
-    lay(16, () => { back(t); }); lay(3.6, () => { mid(t); });
-    lay(1.3, () => { table(t); });
-    lay(1, () => { cat(); });
-    lay(0.7, () => { /* ПЕРЕДНИЙ ПЛАН (обязательно, скил scene §Детализация): край утвари, травы, пар, занавеска у края кадра */ });
-    // атмосфера: haze()/motes()/rays()/glow() — минимум 2 приёма; 20+ мелких предметов эпохи; без пустых плоских стен
+    lay(14, () => { back(t); }); lay(5, () => { pavilion(t); });
+    lay(3, () => { contest(t); motes(16, [-100, 300, 1200, 1300], '#fff8e8', t, 37780, { sp: 8, sz: 3, a: 0.5, wob: 20 }); });
+    lay(1, () => { const fl = rect(-800, 1520, 2700, 700, { wash: '#8a6a4a', washA: 1, w: 2, col: '#2a1a0a', key: 37790 }); for (let i = 0; i < 12; i++) pencil([[-800, 1540 + i * 60], [1900, 1540 + i * 60]], { w: 2, col: '#5a3a1a', a: 0.4, pass2: false });
+      shaft(200, 300, 420, 1600, -0.35, 'rgba(255,248,220,1)', 0.16); lightPool(560, 1520, 560, 120, 'rgba(255,240,210,1)', 0.35); table(t); cat(); castShadow(830, 1660, 240, 110, 0.6, 0.24); });
+    lay(0.7, () => { front(t); moodDark(540, 1000, 600, 1500, '#20180c', 0.3); });
   };
   DIR.song = {
-    outfit: 'chef', light: { side: -1, rim: '#ffd0a0' }, grade: ['#ff9050', 0.1],
-    act: () => [[S0.song, 'talk'], [EV.song_a, 'shock']],         // эмоции: neutral talk shock awe smug sideeye annoyed grin laugh scared cold proud suspicious wink
-    pose: (t, u, b) => Object.assign(b, { x: 760, y: 1740, s: 1.2, flip: true, look: [0.5, 0], hand: [100, -260], handF: [-90, -220] }),
-    // afterCat: (t, u, P) => { /* рисовать у лапы: x = P.x ∓ hand[0]*P.s (минус при flip), y = P.y + hand[1]*P.s */ },
-    cam: () => [[S0.song, 560, 1100, 0.2], [EV.song_a, 600, 1000, 0.3, 'x'], [S1.song, 620, 1000, 0.34]]
+    outfit: 'songA', light: { side: -1, rim: '#fff4d8' }, grade: ['#fff0d0', 0.05],
+    act: () => [[S0.song, 'talk'], [EV.sg_powder, 'proud'], [EV.sg_battle, 'grin'], [EV.sg_white, 'proud'], [EV.sg_green, 'sideeye'], [EV.sg_black, 'smug']],
+    pose: (t, u, b) => { const lifted = t > EV.sg_black - 0.3, wsk = t > EV.sg_whisk - 0.1 && !lifted, pw = t > EV.sg_powder - 0.2 && t < EV.sg_whisk - 0.1;
+      const hx = lifted ? 150 : wsk ? 185 + Math.sin(t * 16) * 14 : pw ? 175 : 130, hy = lifted ? -290 : wsk ? -175 : pw ? -230 : -240;
+      return Object.assign(b, { x: 775, y: 1650, s: 1.15, flip: true, look: lifted ? [-0.2, 0.1] : [-0.55, 0.45], hand: [hx, hy], handF: [-120, -205], prop: lifted ? 'bowlW' : wsk ? 'chasenP' : undefined, tailUp: t > EV.sg_white }); },
+    afterCat: (t, u, P) => { if (t > EV.sg_powder - 0.2 && t < EV.sg_whisk - 0.1) { push(P.x - 175 * P.s, P.y - 230 * P.s, P.s * 0.8, -0.6); rect(-30, -24, 60, 48, { wash: '#1a1012', washA: 1, w: 2, col: '#000000' }); pop(); }
+      if (t > EV.sg_black) { const k = popK(t, EV.sg_black, 0.4); for (let i = 0; i < 5; i++) { const a = i * 1.26 + t; glow(P.x - 150 * P.s + Math.cos(a) * 60, P.y - 300 * P.s + Math.sin(a) * 24, 18, 'rgba(255,255,240,1)', 0.5 * k); } } },
+    hud: t => { infoPlate(t, EV.sg_powder - 0.2, EV.sg_battle + 0.2, { kind: 'swap', title: 'ЧАЙ ГОТОВЯТ', a: 'ВАРЯТ', b: 'ВЗБИВАЮТ', ia: (s, tt) => INGR_C37.cake(s, tt), ib: (s, tt) => INGR_C37.whisk(s, tt), tb: EV.sg_whisk + 0.1 }); },
+    cam: () => [[S0.song, 560, 1140, 0.22], [EV.sg_battle, 580, 1170, 0.26], [EV.sg_white, 610, 1200, 0.3], [EV.sg_black, 640, 1230, 0.34]]
   };
-  TRANS_IN.song = { a: 0.15, b: 0.45, runA: 1, fx(k, t, A, B) {    // A — прошлая сцена, B — эта; k 0→1
-    drawBuf(A, 1, 540, 960); inCircle(540, 960, k * 1200, () => drawBuf(B, 1, 540, 960));
+  TRANS_IN.song = { a: 0.15, b: 0.6, runA: 1, fx(k, t, A, B) {      // вихрь венчика: прошлый кадр закручивается в воронку, новый раскручивается из неё
+    const e = sm(k); drawBuf(B, 0.7 + 0.3 * e, 540, 960, 1, null, 0, 0, (1 - e) * -2.2);
+    if (e < 1) drawBuf(A, 1 - 0.75 * e, 540, 960, 1 - e, null, 0, 0, e * 2.6);
+    scr(() => { for (let i = 0; i < 60; i++) { const r = rng(37800 + i), a = r() * 6.283 + t * 6 + e * 6, d = (1 - e) * 700 * r() + 40; ell(540 + Math.cos(a) * d, 960 + Math.sin(a) * d * 0.9, 4 + r() * 8, 4 + r() * 8, { wash: i % 2 ? '#e4f6a8' : '#ffffff', washA: 0.8 * Math.sin(e * 3.14), line: false }); } });
   } };
 })();
