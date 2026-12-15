@@ -37,7 +37,7 @@
   function rack(t) {                                                      // пюпитр перед Томом и ящик с бутылками
     riddleRack(540, 1530, 0.5, t, { key: 39240, turn: turnK(t), silt: siltK(t) });
     push(250, 1560, 1); const bx = rect(-150, -120, 300, 120, { wash: '#8a5a2e', washA: 1, w: 3, col: '#2a1808', key: 39260 }); shadeG(bx.path, -150, 0, 150, 0, '#2a1808', 0.4); hatch(bx.path, bx.bb, { gap: 30, a: 0.25, col: '#2a1808', ang: 0, key: 39261, w: 2 });
-    for (let i = 0; i < 5; i++) { push(-110 + i * 55, -100, 0.22, -0.1 + i * 0.05); champBottle(0, 0, 1, t, { key: 39262 + i, label: false, cork: 1 }); pop(); } txt('REIMS 1816', 0, -50, 24, { font: 'Osw', col: '#f0e0b8', align: 'center' }); hudBox('ящик REIMS', -100, -70, 100, -30); pop();
+    for (let i = 0; i < 5; i++) { push(-110 + i * 55, -100, 0.22, -0.1 + i * 0.05); champBottle(0, 0, 1, t, { key: 39262 + i, label: false, cork: 1 }); pop(); } pop();
   }
   function front(t) {                                                     // передний план: фонарь, край мелового столба, капли с потолка
     const cl = blob(spline([[1100, -100], [1160, 600], [1140, 1300], [1180, 2000], [1500, 2000], [1500, -100]], false, 10), { wash: '#8a7a5a', washA: 1, w: 3, col: '#1a120a', key: 39280 }); shadeG(cl.path, 1100, 0, 1400, 0, '#1a120a', 0.6); hatch(cl.path, cl.bb, { gap: 12, a: 0.25, col: '#3a2e1a', ang: 0.7, key: 39281, w: 1.4 });
@@ -56,7 +56,7 @@
     act: () => [[S0.clicquot, 'suspicious'], [EV.cq_widow, 'sideeye'], [EV.cq_holes, 'determined'], [EV.cq_silt, 'surprised']],
     pose: (t, u, b) => { const turn = t > EV.cq_holes - 0.15 && t < EV.cq_out + 0.4, hold = t > EV.cq_out + 0.4, tk = turnK(t);
       return Object.assign(b, { x: 790, y: 1650, s: 1.15, flip: true, look: turn ? [-0.8, 0.2] : hold ? [-0.2, -0.6] : t > EV.cq_two - 0.1 ? [-0.8, -0.2] : [-0.4, 0],
-        hand: turn ? [215, -300 + Math.sin(tk * 3) * 18] : hold ? [110, -420] : [140, -260], handF: turn ? [-90, -280] : [-120, -205], prop: hold ? 'bottleOld' : undefined, propAng: hold ? 2.9 : 0, tailUp: t > EV.cq_silt }); },
+        hand: turn ? [215, -300 + Math.sin(tk * 3) * 18] : hold ? [100, -395] : [140, -260], handF: turn ? [-90, -280] : [-120, -205], prop: hold ? 'bottleOld' : undefined, propAng: hold ? 2.9 : 0, tailUp: t > EV.cq_silt }); },
     hud: t => { infoPlate(t, EV.cq_out - 0.1, S1.clicquot - 0.05, { kind: 'swap', title: 'ВИНО ПОСЛЕ ПЮПИТРА', a: 'МУТНОЕ', b: 'ПРОЗРАЧНОЕ',
       ia: (s, tt) => champBottle(0, 34, 0.11, tt, { clear: 1, label: false, foil: false, silt: 0, key: 39297 }), ib: (s, tt) => champBottle(0, 34, 0.11, tt, { clear: 1, label: false, foil: false, key: 39298 }), tb: EV.cq_silt }); },
     cam: () => [[S0.clicquot, 600, 1190, 0.29], [EV.cq_widow, 590, 1180, 0.29], [EV.cq_holes, 620, 1200, 0.3], [S1.clicquot, 630, 1190, 0.31]]

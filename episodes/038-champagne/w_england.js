@@ -79,7 +79,7 @@
     pose: (t, u, b) => { const sug = t > EV.en_sugar - 0.15 && t < EV.en_fizz, fz = t > EV.en_fizz - 0.05 && t < EV.en_burst - 0.3, knock = t > EV.en_burst - 0.1 && t < EV.en_coal, coal = t > EV.en_coal - 0.1 && t < EV.en_star - 0.1, star = t > EV.en_star - 0.1;
       const kk = knock ? Math.max(0, Math.sin((t - EV.en_burst) * 16)) : 0;
       return Object.assign(b, { x: 790, y: 1650, s: 1.15, flip: true, look: sug ? [-0.3, -0.4] : fz ? [-0.3, -0.7] : knock ? [-0.8, 0.5] : coal ? [0.4, -0.7] : star ? [-0.6, 0.2] : t < EV.en_merret ? [-0.2, 0] : [-0.8, -0.2],
-        squint: t < EV.en_merret, hand: star ? [110, -420] : knock ? [150, -300] : [130, -300], handF: sug ? [-30, -420] : knock ? [-150 - kk * 20, -240] : coal ? [-110, -380] : [-120, -205],
+        squint: t < EV.en_merret, hand: star ? [100, -395] : knock ? [150, -300] : [130, -300], handF: sug ? [-40, -395] : knock ? [-150 - kk * 20, -240] : coal ? [-110, -380] : [-120, -205],
         prop: t > EV.en_merret ? 'thickBottleP' : undefined, propAng: fz ? -0.2 : 0, tailUp: t > EV.en_star }); },
     afterCat: (t, u, P) => { if (t > EV.en_sugar - 0.1 && t < EV.en_fizz) { const q = clamp((t - EV.en_sugar + 0.1) / 0.5); sugarCube(P.x - (60 + 40 * q) * P.s, P.y - (470 - 120 * q) * P.s, 0.6 * P.s, q * 3, { key: 39860 }); }
       const fk = fizzK(t); if (fk > 0 && fk < 1 && t < EV.en_burst) for (let i = 0; i < 18; i++) { const r = rng(39861 + i), ph = (fk * 2 + r()) % 1; ell(P.x - (130 + (r() - 0.5) * 80 * ph) * P.s, P.y - (470 + ph * 280) * P.s, (8 + r() * 12) * P.s, (8 + r() * 12) * P.s, { wash: '#fffbe8', washA: 0.85 * (1 - ph), w: 1.2, col: '#e8d8a0', a: 0.8 }); } },

@@ -81,7 +81,7 @@
     pose: (t, u, b) => { const shh = t > EV.ye_sleep - 0.15 && t < EV.ye_spring - 0.05, duck = t > EV.ye_boom - 0.05 && t < EV.ye_devil - 0.1, pt = t > EV.ye_devil - 0.1, walk = t < EV.ye_sleep - 0.2 ? t * 9 : undefined;
       const x = lerp(860, 700, clamp((t - S0.yeast) / (EV.ye_sleep - S0.yeast - 0.2))), jolt = duck ? Math.max(0, Math.sin((t - EV.ye_boom) * 14)) * 30 * Math.exp(-(t - EV.ye_boom) * 3) : 0;
       return Object.assign(b, { x, y: 1580 + jolt * 0.3, s: 0.66, flip: true, walk, look: shh ? [-0.9, 0.3] : duck ? [-0.2, -0.8] : pt ? [-0.4, -0.9] : [-0.5, -0.1],
-        hand: shh ? [60, -330] : duck ? [60, -420] : pt ? [130, -420] : [140, -260], handF: duck ? [-70, -420] : [-120, -205], squint: duck, tailUp: t > EV.ye_wake, rot: duck ? Math.sin(t * 40) * 0.03 : 0 }); },
+        hand: shh ? [60, -330] : duck ? [60, -395] : pt ? [110, -390] : [140, -260], handF: duck ? [-70, -395] : [-120, -205], squint: duck, tailUp: t > EV.ye_wake, rot: duck ? Math.sin(t * 40) * 0.03 : 0 }); },
     hud: t => { infoPlate(t, EV.ye_boom - 0.05, EV.ye_devil - 0.05, { kind: 'num', title: 'ДАВЛЕНИЕ В БУТЫЛКЕ', big: '≈ 6 атм', sub: 'втрое больше, чем в шине машины', y: 540 }); },
     cam: () => [[S0.yeast, 640, 1200, 0.3], [EV.ye_wake, 620, 1150, 0.29], [EV.ye_boom, 600, 1080, 0.27], [S1.yeast, 600, 1040, 0.27]]
   };

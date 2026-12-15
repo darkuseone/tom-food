@@ -36,17 +36,17 @@
     glow(0, 30, 280, 'rgba(255,226,160,1)', 0.45); pop();
   }
   function gent(t) {                                                      // британский джентльмен: цилиндр, монокль, усы, ладонь «стоп»
-    const g = gentK(t); if (g <= 0) return; push(lerp(-120, 300, g), 1400, 1); human(0, 0, 0.98, t, { body: '#2a3a2a', bodyD: '#0e180e', legs: '#d8c8a8', hair: '#c8a060', face: t > EV.sw_brit ? 'grin' : 'calm', armL: 'down', armR: 'up', hat: 'cap', hatCol: '#1a1a1a', seed: 39440, flip: -1 });
+    const g = gentK(t); if (g <= 0) return; push(lerp(-120, 400, g), 1400, 1); human(0, 0, 0.98, t, { body: '#2a3a2a', bodyD: '#0e180e', legs: '#d8c8a8', hair: '#c8a060', face: t > EV.sw_brit ? 'grin' : 'calm', armL: 'down', armR: 'up', hat: 'cap', hatCol: '#1a1a1a', seed: 39440, flip: -1 });
     rect(-40, -380, 80, 70, { wash: '#1a1a1a', washA: 1, w: 2, col: '#000000' }); rect(-56, -314, 112, 10, { wash: '#1a1a1a', washA: 1, w: 2, col: '#000000' }); rect(-40, -330, 80, 10, { wash: '#8a2a2a', washA: 1, line: false });   // цилиндр
     ell(-14, -268, 12, 12, { wash: 'rgba(255,255,255,0.3)', washA: 0.3, w: 2.4, col: '#c8a050' }); pencil([[-2, -262], [10, -230]], { w: 1.4, col: '#c8a050', pass2: false }); pencil(spline([[-30, -238], [-14, -232], [0, -238], [14, -232], [30, -238]], false, 6), { w: 6, col: '#c8a060', pass2: false });   // монокль, усы
-    if (t > EV.sw_dry + 0.1) { const bk = popK(t, EV.sw_dry + 0.1, 0.3); push(60, -470, bk); const bb = blob([[-110, -50], [110, -50], [120, 30], [20, 34], [-10, 70], [-6, 34], [-110, 30]], { wash: '#ffffff', washA: 1, w: 2.4, col: '#2a2a2a' });
+    if (t > EV.sw_dry + 0.45) { const bk = popK(t, EV.sw_dry + 0.45, 0.3); push(5, -535, bk); const bb = blob([[-110, -50], [110, -50], [120, 30], [-30, 34], [-70, 78], [-60, 34], [-110, 30]], { wash: '#ffffff', washA: 1, w: 2.4, col: '#2a2a2a' });
       txt('DRY, PLEASE!', 0, -2, fitSize('DRY, PLEASE!', 30, 'Osw', 210), { font: 'Osw', col: '#1a3a7a', align: 'center' }); hudBox('облачко DRY', -110, -50, 120, 34); pop(); }
     pop();
   }
   function table(t) {                                                     // стол: графин 1 л, башня из 28 кусочков сахара, сахарная голова, десерты
-    push(470, 1450, 1); ell(0, 14, 300, 26, { wash: '#000000', washA: 0.3, line: false }); const tp = rect(-290, -20, 580, 34, { wash: '#f4ecdc', washA: 1, w: 2.6, col: '#5a4a3a', key: 39450 }); shadeG(tp.path, 0, -20, 0, 14, '#a89a80', 0.3);
+    push(530, 1450, 1); ell(0, 14, 300, 26, { wash: '#000000', washA: 0.3, line: false }); const tp = rect(-290, -20, 580, 34, { wash: '#f4ecdc', washA: 1, w: 2.6, col: '#5a4a3a', key: 39450 }); shadeG(tp.path, 0, -20, 0, 14, '#a89a80', 0.3);
     for (let i = 0; i < 10; i++) pencil(spline([[-290 + i * 58, 14], [-276 + i * 58, 50], [-262 + i * 58, 14]], false, 4), { w: 2, col: '#c8b8a0', pass2: false }); rect(-290, 14, 580, 200, { wash: '#e8dcc8', washA: 1, w: 2, col: '#5a4a3a' });   // скатерть
-    push(-200, -24, 1); const cr = blob([[-40, 0], [-56, -60], [-50, -120], [-22, -150], [-18, -200], [18, -200], [22, -150], [50, -120], [56, -60], [40, 0]], { wash: CHM.gold, washA: 0.55, w: 2.4, col: '#6a6a62', key: 39452 }); shadeG(cr.path, -56, 0, 56, 0, CHM.goldD, 0.4); ell(0, -200, 26, 10, { wash: '#c8a050', washA: 1, w: 1.6 });
+    push(-90, -24, 1); const cr = blob([[-40, 0], [-56, -60], [-50, -120], [-22, -150], [-18, -200], [18, -200], [22, -150], [50, -120], [56, -60], [40, 0]], { wash: CHM.gold, washA: 0.55, w: 2.4, col: '#6a6a62', key: 39452 }); shadeG(cr.path, -56, 0, 56, 0, CHM.goldD, 0.4); ell(0, -200, 26, 10, { wash: '#c8a050', washA: 1, w: 1.6 });
     txt('1 л', 0, -80, 30, { font: 'Osw', col: '#5a3a08', align: 'center' }); hudBox('графин 1 л', -40, -110, 40, -55); pop();
     const n = cubesN(t), wob = t > EV.sw_sugar && t < EV.sw_dry ? Math.sin(t * 30) * 0.02 : 0, pk = pushK(t); push(100 + pk * 30, -24, 1, wob * (1 - pk));   // башня из кусочков сахара
     for (let i = 0; i < n; i++) { const r = Math.floor(i / 4), c = i % 4; sugarCube(-70 + c * 46 + (r % 2) * 6, -24 - r * 40, 0.78, 0, { key: 39460 + i }); }

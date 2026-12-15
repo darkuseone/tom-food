@@ -55,7 +55,7 @@
     for (let i = 0; i < 7; i++) { const r = rng(38284 + i); poly([[-70 + i * 22, -150], [-60 + i * 22, -176 - r() * 14], [-46 + i * 22, -152]], { wash: '#f4fcff', washA: 0.9, w: 1, col: '#9ab0c0' }); }
     champBottle(-10, -40, 0.5, t, { key: 38286, rot: 0.32, cork: t < EV.hk_pop }); if (t > EV.hk_pop) { const q = clamp((t - EV.hk_pop) / 1.6); for (let i = 0; i < 12; i++) { const r = rng(38287 + i); ell(-94 + Math.sin(i) * 18 - q * 30 * r(), -330 - q * (80 + r() * 140) + q * q * 160, 6 + r() * 8, 6 + r() * 8, { wash: '#fffbe0', washA: 0.85 * (1 - q), line: false }); } }
     pop(); flute(590, 1130, 0.4, t, { key: 38290 }); flute(660, 1140, 0.38, t, { key: 38291, fill: 0.5 });
-    push(190, 1262, 1); const pd = rect(-110, -330, 220, 330, { wash: '#d8d0c4', washA: 1, w: 2.6, col: '#4a4238', key: 38293 }); shadeG(pd.path, -110, 0, 110, 0, '#6a6258', 0.5); hatch(pd.path, pd.bb, { gap: 9, a: 0.12, col: '#5a5248', ang: 1.2, key: 38294, w: 1 });
+    push(270, 1262, 0.8); const pd = rect(-110, -330, 220, 330, { wash: '#d8d0c4', washA: 1, w: 2.6, col: '#4a4238', key: 38293 }); shadeG(pd.path, -110, 0, 110, 0, '#6a6258', 0.5); hatch(pd.path, pd.bb, { gap: 9, a: 0.12, col: '#5a5248', ang: 1.2, key: 38294, w: 1 });
     rect(-130, -350, 260, 24, { wash: '#e8e2d6', washA: 1, w: 2, col: '#4a4238' });
     const bu = blob([[-110, -350], [-100, -420], [-60, -450], [-40, -520], [-60, -600], [-30, -660], [30, -660], [60, -600], [40, -520], [60, -450], [100, -420], [110, -350]], { wash: '#ece8e0', washA: 1, w: 2.6, col: '#4a4640', key: 38295 });
     shadeG(bu.path, -110, 0, 110, 0, '#8a8478', 0.55); hatch(bu.path, bu.bb, { gap: 8, a: 0.1, col: '#6a6458', ang: 0.9, key: 38296, w: 1 });
@@ -64,7 +64,7 @@
     flute(80, -470, 0.32, t, { key: 38297, flat: 0, fill: 0.6 }); pencil([[60, -440], [40, -400]], { w: 14, col: '#ece8e0', pass2: false });   // мраморная рука с бокалом
     const pl = rect(-100, -260, 200, 110, { wash: '#a8822a', washA: 1, w: 2.4, col: '#4a3408', key: 38298 }); shadeG(pl.path, -100, 0, 100, 0, '#5a3a08', 0.4); rect(-90, -250, 180, 90, { wash: 'rgba(0,0,0,0)', washA: 0, w: 1.4, col: '#e8c860' });
     txt('ДОМ ПЕРИНЬОН', 0, -224, fitSize('ДОМ ПЕРИНЬОН', 22, 'Osw', 170), { font: 'Osw', col: '#fff0c0', align: 'center' }); txt('изобрёл', 0, -196, 20, { font: 'Hand', col: '#fff0c0', align: 'center' }); txt('шампанское', 0, -170, fitSize('шампанское', 24, 'Hand', 170), { font: 'Hand', col: '#fff0c0', align: 'center' });
-    hudBox('табличка бюста', -100, -260, 100, -150);
+    if (t > EV.hk_out + 0.3) hudBox('табличка бюста', -100, -260, 100, -150);   // во время макро бюст закрыт бокалом
     if (t > EV.hk_myth) { push(0, -205, 1, -0.16); sealStamp(0, 0, 0.5, popK(t, EV.hk_myth, 0.3), 'МИФ?'); pop(); }
     pop();
   }

@@ -37,10 +37,6 @@
         rect(-100, 20, 200, 200, { wash: '#ffffff', washA: 0.25, line: false }); for (let j = 0; j < 3; j++) pencil([[-90, 250 + j * 24], [90, 250 + j * 24]], { w: 6, col: '#2a1a0a', a: 0.5, pass2: false }); pencil([[-60, -10], [-60, 16]], { w: 4, col: '#8a6a3a', pass2: false }); pencil([[60, -10], [60, 16]], { w: 4, col: '#8a6a3a', pass2: false }); pop(); } }
     for (let r2 = 0; r2 < 2; r2++) { rect(-500, 1000 + r2 * 170, 520, 18, { wash: '#5a3a20', washA: 1, w: 2, col: '#1e0e04' });   // полки: банки краски, валики
       for (let i = 0; i < 6; i++) { const r = rng(39060 + r2 * 10 + i), bx = -470 + i * 82; rect(bx, 1000 + r2 * 170 - 70, 56, 70, { wash: ['#c82a1a', '#2a5ac8', '#e8c040', '#2a2a2a', '#3a9a5a', '#e8e0d0'][i], washA: 1, w: 2, col: '#1a0e04' }); ell(bx + 28, 1000 + r2 * 170 - 70, 28, 7, { wash: '#8a8a8a', washA: 1, w: 1.4 }); } }
-    push(840, 1170, 1); const rk = runK(t); rect(-320, -30, 640, 60, { wash: '#efe2c4', washA: 1, w: 2.4, col: '#3a2a10', key: 39070 });   // лента-шкала эпох
-    for (let i = 0; i <= 8; i++) pencil([[-300 + i * 75, -30], [-300 + i * 75, -12]], { w: 2, col: '#3a2a10', pass2: false }); txt('1715 ✝', -250, 12, 24, { font: 'Osw', col: '#3a2a10', align: 'center' }); txt('1880-е', 250, 12, 24, { font: 'Osw', col: '#a8241e', align: 'center' });
-    if (rk > 0) { pencil([[-250, -40], [lerp(-250, 250, rk), -40]], { w: 8, col: '#a8241e', pass2: false }); poly([[lerp(-250, 250, rk), -56], [lerp(-250, 250, rk) + 18, -40], [lerp(-250, 250, rk), -24]], { wash: '#a8241e', washA: 1, w: 1 }); }
-    hudBox('шкала эпох', -320, -60, 320, 30); pop();
   }
   function shop(t) {                                                      // средний план: подмастерье с валиком, разносчица со стопкой афиш, рулоны бумаги
     human(170, 1390, 0.92, t, { body: '#6a5a4a', legs: '#3a3030', hair: '#3a2010', face: 'smile', armL: 'hold', armR: 'hold', hat: 'cap', hatCol: '#3a3a3a', seed: 39080 });
@@ -58,7 +54,7 @@
     const tl = rect(-210, -150, 420, 40, { wash: '#5a4a3a', washA: 1, w: 2.4, col: '#1a0e04', key: 39093 }); shadeG(tl.path, 0, -150, 0, -110, '#1a0e04', 0.4);
     push(230, -330, 1, -0.4 - pk * 0.9); pencil([[0, 0], [150, 0]], { w: 12, col: '#2a2a30', pass2: false }); ell(150, 0, 18, 18, { wash: '#8a5a2a', washA: 1, w: 2, col: '#2a1408' }); pop();   // рычаг
     push(-230, -300, 1, t * 0.6 + pk * 2); ell(0, 0, 70, 70, { wash: 'rgba(0,0,0,0)', washA: 0, w: 8, col: '#2a2a30' }); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; pencil([[0, 0], [Math.cos(a) * 66, Math.sin(a) * 66]], { w: 5, col: '#2a2a30', pass2: false }); } pop();   // маховик
-    if (ok > 0 && t < EV.ad_ad - 0.1) poster(lerp(0, -40, ok), lerp(-170, -360, ok), lerp(0.5, 0.62, ok), t, { rot: lerp(-1.5, -0.05, ok), id: 'на прессе' });
+    if (ok > 0 && t < EV.ad_ad - 0.1) poster(lerp(110, 70, ok), lerp(-170, -360, ok), lerp(0.5, 0.62, ok), t, { rot: lerp(-1.5, -0.05, ok), id: 'на прессе' });
     pop();
   }
   function front(t) {                                                     // передний план: стопка бумаги, банка с кистями, край наборной кассы
@@ -78,14 +74,17 @@
     act: () => [[S0.advert, 'smug'], [EV.ad_stars, 'grin'], [EV.ad_ad, 'sideeye'], [EV.ad_age, 'talk'], [EV.ad_after, 'smug']],
     pose: (t, u, b) => { const pull = t > EV.ad_say - 0.25 && t < EV.ad_stars + 0.4, show = t > EV.ad_ad - 0.15 && t < EV.ad_age, pt = t > EV.ad_age - 0.1;
       return Object.assign(b, { x: 790, y: 1650, s: 1.15, flip: true, look: pull ? [-0.6, -0.1] : show ? [-0.2, -0.4] : pt ? [-0.3, -0.5] : [-0.4, 0],
-        hand: pull ? [170, -300 + pullK(t) * 80] : show ? [100, -400] : pt ? [120, -430] : [140, -260], handF: [-120, -205], prop: show ? 'starPosterP' : undefined, tailUp: t > EV.ad_stars }); },
+        hand: pull ? [170, -300 + pullK(t) * 80] : show ? [80, -370] : pt ? [105, -395] : [140, -260], handF: [-120, -205], prop: show ? 'starPosterP' : undefined, tailUp: t > EV.ad_stars }); },
     hud: t => { infoPlate(t, EV.ad_age - 0.05, S1.advert - 0.05, { kind: 'num', title: 'ФРАЗА МОНАХА?', big: '150+ ЛЕТ', sub: 'спустя — в рекламе', y: 540 }); },
     cam: () => [[S0.advert, 630, 1180, 0.3], [EV.ad_stars, 620, 1170, 0.3], [EV.ad_ad, 650, 1150, 0.31], [S1.advert, 660, 1140, 0.31]]
   };
-  TRANS_IN.advert = { a: 0.2, b: 0.6, runA: 1, fx(k, t, A, B) {           // лист бумаги выезжает из-под валика сверху, накрывает кадр и уезжает вниз — под ним мастерская
-    const y = k < 0.5 ? lerp(-1960, 0, sm(k / 0.5)) : lerp(0, 1960, sm((k - 0.5) / 0.5)); drawBuf(k < 0.5 ? A : B, 1, 540, 960);
-    scr(() => { const sh = rect(-20, y, 1120, 1920, { wash: '#f2e8d0', washA: 1, w: 3, col: '#6a5a3a', key: 39130 }); shadeG(sh.path, 0, y, 0, y + 1920, '#c8b890', 0.3); hatch(sh.path, sh.bb, { gap: 16, a: 0.08, col: '#8a7a5a', ang: 0.02, key: 39131, w: 1 });
-      poster(540, y + 960, 3.6, t, { noBox: 1 }); for (let i = 0; i < 8; i++) { const r = rng(39132 + i); ell(r() * 1080, y + r() * 1920, 40 + r() * 60, 14, { wash: '#d8c8a0', washA: 0.25, line: false }); }   // на листе — оттиск той самой афиши
-      const ry = k < 0.5 ? y + 1920 : y; const rl = rect(-40, ry - 50, 1160, 100, { wash: '#2a2a30', washA: 1, w: 3, col: '#08080a' }); shadeG(rl.path, 0, ry - 50, 0, ry + 50, '#5a5a62', 0.5); pencil([[-40, ry - 20], [1120, ry - 20]], { w: 6, col: '#8a8a92', a: 0.6, pass2: false }); });   // валик
+  TRANS_IN.advert = { a: 0.2, b: 0.6, runA: 1, fx(k, t, A, B) {           // лист-оттиск ползёт сверху вниз под валиком: выше листа — уже мастерская, ниже — ещё мастерская монаха (кадр никогда не закрыт целиком)
+    const H = 1080, sy = lerp(-H - 80, 2000, sm(k)); drawBuf(A, 1 + k * 0.04, 540, 960);
+    const pb = new Path2D(); pb.rect(-60, -60, 1200, Math.max(0, sy + 20)); inPath(pb, () => drawBuf(B, 1.04 - k * 0.04, 540, 960));
+    scr(() => { const sh = rect(30, sy, 1020, H, { wash: '#f2e8d0', washA: 1, w: 3, col: '#6a5a3a', key: 39130 }); shadeG(sh.path, 0, sy, 0, sy + H, '#c8b890', 0.3); hatch(sh.path, sh.bb, { gap: 16, a: 0.08, col: '#8a7a5a', ang: 0.02, key: 39131, w: 1 });
+      poster(540, sy + H / 2, 2.0, t, { noBox: 1 }); for (let i = 0; i < 6; i++) { const r = rng(39132 + i); ell(60 + r() * 960, sy + r() * H, 40 + r() * 60, 14, { wash: '#d8c8a0', washA: 0.25, line: false }); }   // на листе — оттиск той самой афиши
+      rect(30, sy - 26, 1020, 26, { wash: '#000', washA: 0.18, line: false });   // тень листа
+      const ry = sy + H; const rl = rect(-40, ry - 46, 1160, 92, { wash: '#2a2a30', washA: 1, w: 3, col: '#08080a' }); shadeG(rl.path, 0, ry - 46, 0, ry + 46, '#5a5a62', 0.5); pencil([[-40, ry - 18], [1120, ry - 18]], { w: 6, col: '#8a8a92', a: 0.6, pass2: false });
+      for (let i = 0; i < 5; i++) ell(80 + i * 230, ry, 22, 22, { wash: '#6a6a72', washA: 1, w: 2, col: '#08080a' }); });   // валик с осями
   } };
 })();

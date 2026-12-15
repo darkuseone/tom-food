@@ -33,7 +33,7 @@
     for (const [cx, cy] of [[-80, 880], [960, 880]]) { rect(cx - 8, cy, 16, 70, { wash: '#f0e6c8', washA: 1, w: 1.4, col: '#6a5a3a' }); ell(cx, cy - 8, 9, 18, { wash: '#ffcf6a', washA: 1, line: false }); glow(cx, cy - 12, 120, 'rgba(255,200,120,1)', 0.45); }
     const per = t > EV.mk_name - 0.1 && t < EV.mk_cellar; human(330, 1400, 0.95, t, { body: '#1e1a18', bodyD: '#0a0806', legs: '#1e1a18', hair: '#5a4a3a', face: per ? 'smile' : 'calm', armL: 'down', armR: 'hold', hat: 'hood', hatCol: '#1e1a18', seed: 38930, long: 1 });   // Дом Периньон
     push(420, 1060, 1.1); ell(0, 0, 34, 10, { wash: '#d8d8e0', washA: 1, w: 2, col: '#4a4a52' }); ell(0, -2, 28, 6, { wash: CHM.pink, washA: 1, line: false }); pencil([[34, 0], [52, -8]], { w: 4, col: '#c8c8d0', pass2: false }); pop();   // серебряная чаша-тастевен
-    if (per) { txt('Дом Периньон', 330, 1040, 30, { font: 'Hand', col: '#fff0d0', align: 'center' }); hudBox('подпись Периньон', 220, 1012, 440, 1050); }
+    if (per) { txt('Дом Периньон', 362, 1040, 30, { font: 'Hand', col: '#fff0d0', align: 'center' }); hudBox('подпись Периньон', 252, 1012, 472, 1050); }
     human(520, 1400, 0.95, t, { body: '#3a2a4a', bodyD: '#1a1024', legs: '#3a2a4a', hair: '#cfcfcf', beard: 'long', face: t > EV.mk_cellar ? 'grin' : 'calm', armL: 'down', armR: t > EV.mk_cellar - 0.1 && t < EV.mk_task + 0.3 ? 'point' : 'hold', prop: 'stick', hat: 'hood2', hatCol: '#3a2a4a', seed: 38931, flip: -1, long: 1 });   // аббат с посохом
   }
   function vat(t) {                                                       // чан с вином, пюпитр со свитком-заданием, ключ
@@ -65,7 +65,7 @@
     act: () => [[S0.monk, 'talk'], [EV.mk_cellar, 'smug'], [EV.mk_task, 'surprised'], [EV.mk_rid, 'determined'], [EV.mk_bub, 'grin']],
     pose: (t, u, b) => { const key = t > EV.mk_cellar - 0.1 && t < EV.mk_task + 0.2, skim = t > EV.mk_rid - 0.15 && t < EV.mk_bub - 0.05, pop2 = t > EV.mk_bub - 0.05, sk = skimK(t);
       return Object.assign(b, { x: 790, y: 1650, s: 1.15, flip: true, look: key ? [-0.5, -0.3] : skim ? [-0.7, 0.6] : pop2 ? [-0.6, 0.4] : [-0.4, 0],
-        hand: key ? [150, -320] : skim ? [190 + sk * 20, -200 + Math.abs(sk) * 20] : pop2 ? [190, -230] : [140, -260], handF: pop2 ? [-60, -250] : [-120, -205],
+        hand: key ? [150, -320] : skim ? [190 + sk * 20, -200 + Math.abs(sk) * 20] : pop2 ? [190, -230] : [140, -260], handF: pop2 ? [-120, -300] : [-120, -205],
         prop: key ? 'bigKeyP' : skim ? 'sieveP' : undefined, propAng: skim ? 0.7 + sk * 0.2 : 0, tailUp: t > EV.mk_bub }); },
     afterCat: (t, u, P) => { if (t > EV.mk_bub && t < EV.mk_bub + 0.9) { const q = (t - EV.mk_bub) / 0.9; for (let i = 0; i < 12; i++) { const an = i / 12 * 6.28; ell(P.x - 230 * P.s + Math.cos(an) * q * 90, P.y - 230 * P.s + Math.sin(an) * q * 90, 7 * (1 - q), 7 * (1 - q), { wash: '#fff4f0', washA: 0.9, line: false }); } } },
     hud: t => { infoPlate(t, EV.mk_rid - 0.1, S1.monk - 0.05, { kind: 'swap', title: 'ПУЗЫРИ В 1668-м', a: 'ЧУДО', b: 'БРАК', ia: (s, tt) => { for (let i = 0; i < 5; i++) ell(-20 + i * 10, 10 - i * 8, 8, 8, { wash: '#fffbe8', washA: 0.6, w: 1.6, col: '#c8a840' }); }, ib: (s, tt) => { for (let i = 0; i < 5; i++) ell(-20 + i * 10, 10 - i * 8, 8, 8, { wash: '#fffbe8', washA: 0.6, w: 1.6, col: '#c8a840' }); pencil([[-30, -30], [30, 30]], { w: 6, col: '#c82a1a', pass2: false }); pencil([[30, -30], [-30, 30]], { w: 6, col: '#c82a1a', pass2: false }); }, tb: EV.mk_bub }); },

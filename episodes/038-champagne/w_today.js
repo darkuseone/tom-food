@@ -71,7 +71,7 @@
     outfit: 'tuxA', light: { side: -1, rim: '#ffe6a8' }, grade: ['#ffe0b8', 0.04],
     act: () => [[S0.today, 'grin'], [EV.td_num, 'proud'], [EV.td_verd, 'smug'], [EV.td_monk, 'sideeye'], [EV.td_widow, 'talk'], [EV.td_eng, 'proud']],
     pose: (t, u, b) => { const pour = t > EV.td_now - 0.2 && t < EV.td_now + 2.6, toast = t > EV.td_eng - 0.1;
-      return Object.assign(b, { x: 790, y: 1650, s: 1.15, flip: true, look: pour ? [-0.7, 0.2] : t > EV.td_verd ? [-0.1, -0.1] : [-0.3, 0], hand: pour ? [205, -430] : toast ? [110, -420] : [140, -290],
+      return Object.assign(b, { x: 790, y: 1650, s: 1.15, flip: true, look: pour ? [-0.7, 0.2] : t > EV.td_verd ? [-0.1, -0.1] : [-0.3, 0], hand: pour ? [160, -360] : toast ? [100, -395] : [140, -290],
         handF: pour ? [-60, -330] : [-120, -205], prop: pour ? 'pourBottleP' : 'fluteP', propAng: pour ? -2.0 : 0, tailUp: toast }); },
     hud: t => { infoPlate(t, EV.td_num - 0.05, EV.td_verd - 0.15, { kind: 'num', title: 'ШАМПАНСКОГО В ГОД', big: '266 млн', sub: 'бутылок, 2025', y: 540 });
       infoPlate(t, EV.td_verd, S0.button + 0.2, { kind: 'list', title: 'ВЕРДИКТ ТОМА', rows: [['Монах', 'гонял пузыри', '#5a4a3a'], ['Вдова', 'убрала муть', '#2a4aa8'], ['★ Англичане', 'придумали!', '#d8a830']], y: 520 }); },
@@ -79,16 +79,20 @@
   };
   WORLD.button = (t, u, cat) => WORLD.today(t, u, cat);
   DIR.button = Object.assign({}, DIR.today, { act: () => [[S0.button, 'grin'], [EV.td_write, 'smug'], [EV.td_sub, 'wink']],
-    pose: (t, u, b) => Object.assign(DIR.today.pose(t, u, b), { look: [0, 0.1], hand: [130, -400], prop: 'fluteP', propAng: 0, tailUp: true }),
+    pose: (t, u, b) => Object.assign(DIR.today.pose(t, u, b), { look: [0, 0.1], hand: [115, -390], prop: 'fluteP', propAng: 0, tailUp: true }),
     afterCat: (t, u, P) => { const k = clamp((t - EV.td_q) / 1.2); if (k <= 0) return; const qp = [[-14, -26], [-6, -34], [6, -34], [14, -26], [14, -14], [4, -6], [0, 2], [0, 12], [0, 26]];   // пузырьки складываются в «?»
       qp.forEach(([qx, qy], i) => { const kk = clamp(k * 1.6 - i * 0.07); ell(P.x - 130 * P.s + qx * 2.4 * P.s * kk, P.y - 520 * P.s + qy * 2.4 * P.s - (1 - kk) * 40, 6 * P.s * kk + 1, 6 * P.s * kk + 1, { wash: '#fffbe8', washA: 0.9 * kk, w: 1.2, col: '#c8a840', a: kk }); }); },
     hud: t => { answer(t); },
     cam: () => { const L = DIR.today.cam().slice(-1)[0]; return [[S0.button, L[1], L[2], L[3]], [DUR, L[1], L[2] + 20, L[3] + 0.03]]; } });
-  TRANS_IN.today = { a: 0.2, b: 0.6, runA: 1, fx(k, t, A, B) {            // пробка вылетает во весь кадр, пена переливается через край и смывает Лондон
-    drawBuf(k < 0.5 ? A : B, 1, 540, 960);
-    scr(() => { const q = sm(clamp(k / 0.45)); corkTop(540, lerp(2100, -500, q), 4.5, q * 3, { key: 40040 });
-      const fy = k < 0.5 ? lerp(2000, -100, sm(k / 0.5)) : lerp(-100, 2100, sm((k - 0.5) / 0.5));   // пена поднимается снизу, на смене кадра сползает вниз
-      const fm = new Path2D(); fm.moveTo(-50, 2200); for (let i = 0; i <= 24; i++) fm.lineTo(-50 + i * 50, fy + Math.sin(i * 1.3 + t * 6) * 40); fm.lineTo(1150, 2200); fm.closePath(); ctx.fillStyle = 'rgba(255,246,214,0.94)'; ctx.fill(fm); ctx.save(); ctx.clip(fm); for (let i = 0; i < 70; i++) { const r = rng(40060 + i), rr = 20 + r() * 70; ell(r() * 1080, fy + r() * 2000, rr, rr, { wash: '#fffdf4', washA: 0.5, w: 2.4, col: '#e8d8a8', a: 0.8 }); ell(r() * 1080, fy + r() * 2000, 6, 6, { wash: '#ffffff', washA: 0.9, line: false }); } ctx.restore();   // фактура пены
-      for (let i = 0; i < 40; i++) { const r = rng(40050 + i), by = fy + r() * 60 - 30, bx = r() * 1080; ell(bx, by, 14 + r() * 26, 14 + r() * 26, { wash: '#fffbea', washA: 0.95, w: 1.4, col: '#e8d8a8' }); } });
+  TRANS_IN.today = { a: 0.2, b: 0.6, runA: 1, fx(k, t, A, B) {            // пробка вылетает вверх, за ней поднимается полоса пены: над пеной ещё Лондон, под ней — уже ночной Эперне (кадр не закрыт целиком)
+    const BH = 620, top = lerp(2060, -BH - 120, sm(k)), bot = top + BH, wv = (x, y0, ph) => y0 + Math.sin(x * 0.026 + t * 6 + ph) * 34;
+    drawBuf(A, 1 + k * 0.05, 540, 960);
+    const pb = new Path2D(); pb.moveTo(-60, 2100); for (let x = -60; x <= 1140; x += 40) pb.lineTo(x, wv(x, bot, 2)); pb.lineTo(1140, 2100); pb.closePath(); inPath(pb, () => drawBuf(B, 1.05 - k * 0.05, 540, 960));
+    scr(() => { const q = sm(clamp(k / 0.5)); corkTop(540, lerp(2100, -500, q), 4.2, q * 3, { key: 40040 });
+      const fm = new Path2D(); fm.moveTo(-60, wv(-60, bot, 2)); for (let x = -60; x <= 1140; x += 40) fm.lineTo(x, wv(x, top, 0)); for (let x = 1140; x >= -60; x -= 40) fm.lineTo(x, wv(x, bot, 2)); fm.closePath();
+      ctx.fillStyle = 'rgba(255,246,214,0.92)'; ctx.fill(fm); ctx.save(); ctx.clip(fm); shadeG(fm, 0, top, 0, bot, '#e8d49a', 0.35);
+      for (let i = 0; i < 60; i++) { const r = rng(40060 + i), rr = 16 + r() * 60; ell(r() * 1080, top + r() * BH, rr, rr, { wash: '#fffdf4', washA: 0.5, w: 2.4, col: '#e8d8a8', a: 0.8 }); ell(r() * 1080, top + r() * BH, 6, 6, { wash: '#ffffff', washA: 0.9, line: false }); } ctx.restore();   // фактура пены
+      for (let i = 0; i < 40; i++) { const r = rng(40050 + i), bx = r() * 1080, by = wv(bx, top, 0) + r() * 40 - 20; ell(bx, by, 12 + r() * 24, 12 + r() * 24, { wash: '#fffbea', washA: 0.95, w: 1.4, col: '#e8d8a8' }); }
+      for (let i = 0; i < 26; i++) { const r = rng(40090 + i), bx = r() * 1080, by = wv(bx, bot, 2) + r() * 30 - 10; ell(bx, by, 8 + r() * 16, 8 + r() * 16, { wash: '#fffbea', washA: 0.8, w: 1.2, col: '#e8d8a8' }); } });
   } };
 })();
