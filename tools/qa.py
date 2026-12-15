@@ -38,6 +38,10 @@ def main(ep):
     no_tr = [n for n, t in txt.items() if n not in ('w_hook.js',) and 'TRANS_IN.' not in t]
     chk(not no_tr, "свой переход TRANS_IN в каждую сцену" + (f" — нет: {', '.join(no_tr)}" if no_tr else ''))
     no_light = [n for n, t in txt.items() if not re.search(r'\b(lightPool|shaft|castShadow|moodDark)\(', t)]
+    FXR = re.compile(r'\b(?:hatch|shadeG|crayon|haze|motes|rays|glow)\(')
+    thin = [f"{n} ({len(FXR.findall(t))})" for n, t in txt.items() if len(FXR.findall(t)) < 5]
+    nofg = [n for n, t in txt.items() if not re.search(r'lay\(0\.\d', t)]
+    chk(not thin and not nofg, "фактура и атмосфера: в каждом мире ≥ 5 hatch/shadeG/haze/motes/rays/glow и передний план lay(0.x) (уроки 036: «воздух», «бум» вышли бедными)" + (f" — мало фактуры: {', '.join(thin)}" if thin else '') + (f" — нет переднего плана: {', '.join(nofg)}" if nofg else ''))
     chk(not no_light, "свет по рецепту в каждой сцене (lightPool/shaft/castShadow/moodDark — скил scene §«Свет»)" + (f" — нет: {', '.join(no_light)}" if no_light else ''))
     no_act = [n for n, t in txt.items() if not re.search(r'\b(prop:|afterCat|handF?:)', t)]
     chk(not no_act, "Том взаимодействует с предметом в каждой сцене (prop/hand/afterCat)" + (f" — нет: {', '.join(no_act)}" if no_act else ''))
@@ -73,6 +77,10 @@ def main(ep):
     chk('lufs=-14' in snd and 'loop=True' in snd, "звук: мастер −14 LUFS, петля (loop=True)")
     src = ROOT / 'docs/sources' / f'{ep}.md'; rows = len(re.findall(r'^\| [^-|]', src.read_text(), re.M)) - 1 if src.exists() else 0
     chk(rows >= MIN['src_rows'], f"источники: {rows} строк фактов в docs/sources/{ep}.md (≥ {MIN['src_rows']}, по 2+ источника)")
+    cov = d / 'cover.png'; wc = d / 'w_cover.js'
+    chk(cov.exists() and (not wc.exists() or cov.stat().st_mtime >= wc.stat().st_mtime) and 'TODO' not in (wc.read_text() if wc.exists() else ''), "обложка: cover.png свежее w_cover.js (Том + блюдо крупно, плашка влезает — смотреть глазами, урок 036)")
+    ej = json.loads((d / 'episode.json').read_text()) if (d / 'episode.json').exists() else {}
+    chk(ej.get('title', 'TODO') != 'TODO' and ej.get('hook', 'TODO') != 'TODO', "episode.json: title и hook заполнены")
     print('\n'.join(out)); print(f"→ {'ГОТОВО к рендеру' if not bad else f'исправить {bad} пункт(а) до рендера'}")
     return 1 if bad else 0
 

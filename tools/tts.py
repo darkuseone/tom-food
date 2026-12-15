@@ -30,6 +30,9 @@ def _post(url, body, out):
 
 
 def lines(ep, keys):
+    src = ROOT / 'docs/sources' / f'{ep}.md'                     # урок 036: факты проверяются ДО платной озвучки
+    rows = len(__import__('re').findall(r'^\| [^-|]', src.read_text(), __import__('re').M)) - 1 if src.exists() else 0
+    if rows < 6: sys.exit(f'сначала источники: {rows} строк фактов в docs/sources/{ep}.md (≥ 6, по 2+ источника) — tts не запускаю')
     d = ROOT / 'episodes' / ep; v = CFG['voice']
     L = json.load(open(d / 'lines.json')); (d / 'voice').mkdir(exist_ok=True)
     for k, text in L.items():
