@@ -100,7 +100,7 @@
     act: () => [[S0.artusi, 'talk'], [EV.ar_bib, 'awe'], [EV.ar_veal, 'grin'], [EV.ar_cream, 'proud'], [EV.ar_tom, 'suspicious'], [EV.ar_no, 'shock'], [EV.ar_no + 0.6, 'annoyed']],
     pose: (t, u, b) => { const pour = t > EV.ar_cream - 0.25 && t < EV.ar_tom, srch = t > EV.ar_tom - 0.1;
       return Object.assign(b, { x: 760, y: 1650, s: 1.15, flip: true, look: srch ? [-0.7, 0.3] : pour ? [-0.5, 0.7] : t > EV.ar_bib - 0.1 && t < EV.ar_veal ? [-0.8, 0] : [-0.5, 0.2],
-        hand: pour ? [160, -290] : srch ? [180, -330] : [100, -230], handF: t > EV.ar_no ? [-150, -330] : [-80, -210],
+        hand: pour ? [160, -290] : srch ? [180, -330] : [100, -230], handF: t > EV.ar_no ? [-150, -330] : [-100, -170],
         prop: t < EV.ar_tom ? 'creamJugP' : null, propAng: pour ? 1.3 : 0.1, tailUp: t > EV.ar_no && t < EV.ar_no + 0.6, squash: t > EV.ar_no && t < EV.ar_no + 0.2 ? 0.05 : 0 }); },
     afterCat: (t, u, P) => {
       if (t > EV.ar_cream && t < EV.ar_tom) { const hx = P.x - 160 * P.s - 40, hy = P.y - 290 * P.s + 40; pencil(spline([[hx, hy], [hx - 20, hy + 60], [hx - 16, 1410]], false, 6), { w: 9, col: '#f8f0e0', pass2: false }); }   // струя сливок

@@ -91,7 +91,7 @@
     act: () => [[S0.cardinal, 'talk'], [EV.cd_cook, 'proud'], [EV.cd_pope, 'awe'], [EV.cd_cinn, 'grin'], [EV.cd_tom, 'suspicious'], [EV.cd_none, 'shock'], [EV.cd_none + 0.6, 'sideeye']],
     pose: (t, u, b) => { const cin = t > EV.cd_cinn - 0.15 && t < EV.cd_flour + 0.2, fl = t > EV.cd_none - 0.3, look = t > EV.cd_tom - 0.1 && t < EV.cd_none - 0.3;
       return Object.assign(b, { x: 720, y: 1650, s: 1.15, flip: true, look: fl ? [0.6, 0.6] : look ? [0.3, 0.8] : t > EV.cd_pope - 0.2 && t < EV.cd_cinn ? [-0.8, -0.3] : [-0.6, 0.1],
-        hand: cin ? [150, -300 + Math.abs(Math.sin(t * 16)) * 24] : fl ? [150, -330] : look ? [150, -250] : [110, -240], handF: fl ? [-110, -260] : [-80, -210],
+        hand: cin ? [150, -300 + Math.abs(Math.sin(t * 16)) * 24] : fl ? [150, -330] : look ? [150, -250] : [110, -240], handF: fl ? [-110, -260] : [-100, -170],
         prop: cin ? 'cinnP' : null, propAng: cin ? 1.9 : 0, tailUp: fl, squash: t > EV.cd_none && t < EV.cd_none + 0.25 ? 0.05 : 0 }); },
     afterCat: (t, u, P) => { if (t > EV.cd_cinn && t < EV.cd_flour + 0.4) for (let i = 0; i < 10; i++) { const q = ((t - EV.cd_cinn) * 1.6 + i * 0.1) % 1, hx = P.x - 150 * P.s - 20, hy = P.y - 300 * P.s + 30;   // корица сыплется к тарелке
         ell(hx - q * 120 + Math.sin(i * 3) * 8, hy + q * 140, 3, 3, { wash: '#8a4a1a', washA: 1 - q * 0.5, line: false }); }

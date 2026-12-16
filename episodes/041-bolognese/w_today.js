@@ -116,12 +116,12 @@
     act: () => [[S0.today, 'sideeye'], [EV.td_half, 'smug'], [EV.td_ragu, 'proud'], [EV.td_wed, 'grin'], [EV.td_ocean, 'laugh'], [S1.today - 0.1, 'talk']],
     pose: (t, u, b) => { const note = t < EV.td_half + 0.05, tray = t > EV.td_ab - 0.2 && t < EV.td_send - 0.1, send = t > EV.td_send - 0.1 && t < EV.td_x - 0.1, tw = t > EV.td_x - 0.1, tear = t > EV.td_half - 0.2 && t < EV.td_half + 0.2;
       return Object.assign(b, { x: 740, y: 1650, s: 1.15, flip: true, look: tw ? [-0.2, 0.1] : send ? [0.4, -0.5] : tray ? [-0.2, 0.1] : t > EV.td_ragu - 0.1 && t < EV.td_ab - 0.2 ? [-0.8, 0.2] : [-0.4, 0],
-        hand: tw ? [120, -340] : tray ? [150, -300] : send ? [100, -230] : note ? [140, tear ? -300 : -320] : t < EV.td_wed ? [150, -285] : [110, -260], handF: send ? [140, -380] : tear ? [-130, -300] : [-80, -210],
+        hand: tw ? [120, -340] : tray ? [150, -300] : send ? [150, -380] : note ? [140, tear ? -300 : -320] : t < EV.td_wed ? [150, -285] : [110, -260], handF: tear ? [-130, -300] : [-100, -170],
         prop: note ? 'noteBoP' : tray ? 'trayWedP' : tw ? 'forkBoloP' : null, propAng: tw ? -0.3 + Math.sin(t * 9) * 0.25 : 0.1, tailUp: t > EV.td_ocean && t < EV.td_ocean + 0.8 }); },
     afterCat: (t, u, P) => {
       if (t > EV.td_half + 0.05 && t < EV.td_half + 1.2) { const q = clamp((t - EV.td_half - 0.05) / 1.15), hx = P.x - 140 * P.s, hy = P.y - 320 * P.s - 60;   // записка FAKE? рвётся пополам
         for (const sg of [-1, 1]) { push(hx + sg * 20 - q * (sg < 0 ? 220 : 50), hy + q * 120 * (sg < 0 ? -1 : 0.5) + q * q * 560, 1, sg * q * 2.4); poly(sg < 0 ? [[-46, -60], [0, -60], [-6, -20], [4, 10], [-4, 52], [-46, 52]] : [[0, -60], [46, -60], [46, 52], [-4, 52], [4, 10], [-6, -20]], { wash: '#f8f2e0', washA: 1 - q * 0.5, w: 1.6, col: '#5a4a3a' }); txt(sg < 0 ? 'FA' : 'KE?', sg * 22, -10, 22, { font: 'Hand', col: '#c8241e', align: 'center' }); pop(); } }
-      if (t > EV.td_send && t < EV.td_send + 1.6) { const q = clamp((t - EV.td_send) / 1.6), sx = P.x - 140 * P.s, sy = P.y - 380 * P.s, x = sx - q * 520, y = sy - q * 520 + Math.sin(q * 9) * 40;   // бумажный самолётик «отправь» летит к зрителю
+      if (t > EV.td_send && t < EV.td_send + 1.6) { const q = clamp((t - EV.td_send) / 1.6), sx = P.x - 150 * P.s, sy = P.y - 380 * P.s, x = sx - q * 520, y = sy - q * 520 + Math.sin(q * 9) * 40;   // бумажный самолётик «отправь» летит к зрителю
         push(x, y, 1.1 + q * 1.4, Math.PI + 0.5 + Math.sin(q * 9) * 0.2); poly([[-40, 0], [40, -10], [-20, 14]], { wash: '#f8f2e0', washA: 1, w: 1.6, col: '#5a4a3a' }); poly([[-40, 0], [40, -10], [-14, -14]], { wash: '#e8e0cc', washA: 1, w: 1.6, col: '#5a4a3a' }); pop();
         for (let i = 1; i < 6; i++) { const qq = Math.max(0, q - i * 0.04); ell(sx - qq * 520, sy - qq * 520 + Math.sin(qq * 9) * 40, 3, 3, { wash: '#ffffff', washA: 0.5 - i * 0.08, line: false }); } }
     },

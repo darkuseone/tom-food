@@ -112,7 +112,7 @@
     act: () => [[S0.chamber, 'talk'], [EV.ch_dep - 0.2, 'smug'], [EV.ch_keep, 'proud'], [EV.ch_gold, 'awe'], [EV.ch_tom, 'suspicious'], [EV.ch_milk, 'shock'], [EV.ch_milk + 0.55, 'laugh']],
     pose: (t, u, b) => { const st = t - EV.ch_dep, up = st > -0.4 && st < 0.05, hit = st >= 0.05 && st < 0.4, milk = t > EV.ch_milk;
       return Object.assign(b, { x: 780, y: 1650, s: 1.15, flip: true, look: milk ? [-0.3, -0.5] : t > EV.ch_gold - 0.1 && t < EV.ch_tom ? [-0.9, -0.2] : t > EV.ch_tom ? [-0.6, 0.4] : up || hit ? [-0.5, 0.6] : [-0.4, 0.1],
-        hand: milk ? [130, -360] : up ? [150, -330] : hit ? [160, -250] : t < EV.ch_keep + 0.3 ? [110, -240] : [100, -230], handF: t > EV.ch_milk ? [-150, -320] : [-80, -210],
+        hand: milk ? [130, -360] : up ? [150, -330] : hit ? [160, -250] : t < EV.ch_keep + 0.3 ? [110, -240] : [100, -230], handF: t > EV.ch_milk ? [-150, -320] : [-100, -170],
         prop: milk ? 'milkP' : t < EV.ch_tom - 0.2 ? 'stampBoP' : null, propAng: hit ? 0 : 0.15, tailUp: milk && t < EV.ch_milk + 0.6, squash: t > EV.ch_milk && t < EV.ch_milk + 0.2 ? 0.05 : 0 }); },
     afterCat: (t, u, P) => {
       if (t > EV.ch_milk && t < EV.ch_milk + 0.7) { const q = clamp((t - EV.ch_milk) / 0.7), hx = P.x - 130 * P.s, hy = P.y - 360 * P.s - 140; for (let i = 0; i < 7; i++) { const a = -2.9 + i * 0.4; ell(hx + Math.cos(a) * 90 * q, hy + Math.sin(a) * 70 * q + 120 * q * q, 7 * (1 - q * 0.5), 9 * (1 - q * 0.5), { wash: '#fbfbf6', washA: 0.9 * (1 - q), w: 1, col: '#b8c4d0' }); } }   // всплеск молока

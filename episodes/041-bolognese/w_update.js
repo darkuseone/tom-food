@@ -97,7 +97,7 @@
     act: () => [[S0.update, 'talk'], [EV.up_milk, 'grin'], [EV.up_opt, 'wink'], [EV.up_flour, 'suspicious'], [EV.up_ban, 'annoyed'], [EV.up_ban + 0.5, 'smug']],
     pose: (t, u, b) => { const mk = t > EV.up_milk - 0.15 && t < EV.up_flour - 0.1, shrug = t > EV.up_opt - 0.1 && t < EV.up_flour - 0.1, pt = t > EV.up_flour - 0.1;
       return Object.assign(b, { x: 780, y: 1650, s: 1.15, flip: true, look: pt ? [-0.8, 0.4] : shrug ? [0, 0] : mk ? [-0.3, -0.5] : [-0.5, 0.6],
-        hand: pt ? [170, -300] : shrug ? [130, -280] : mk ? [140, -360] : [150, -250 + Math.sin(t * 6) * 10], handF: t > EV.up_ban ? [-120, -360] : shrug ? [-160, -300] : [-80, -210],
+        hand: pt ? [170, -300] : shrug ? [130, -280] : mk ? [140, -360] : [150, -250 + Math.sin(t * 6) * 10], handF: t > EV.up_ban ? [-120, -360] : shrug ? [-160, -300] : [-100, -170],
         prop: mk ? 'milkP' : pt ? null : 'ladleRaguP', propAng: mk && !shrug ? 0.2 : shrug ? -0.3 : 0.5 + Math.sin(t * 6) * 0.15, tilt: shrug ? 0.08 : 0, tailUp: t > EV.up_ban && t < EV.up_ban + 0.5 }); },
     afterCat: (t, u, P) => {
       if (t > EV.up_opt - 0.05 && t < EV.up_flour - 0.1) { const k = popK(t, EV.up_opt - 0.05, 0.3), hx = P.x - 130 * P.s, hy = P.y - 280 * P.s - 70, sw = Math.sin(t * 7) * 0.12;

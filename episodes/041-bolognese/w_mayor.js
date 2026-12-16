@@ -104,10 +104,10 @@
     act: () => [[S0.mayor, 'talk'], [EV.my_photo, 'suspicious'], [EV.my_world, 'awe'], [EV.my_fake, 'shock'], [EV.my_fake + 0.7, 'smug']],
     pose: (t, u, b) => { const wr = t > EV.my_photo && t < EV.my_fake, sh = t > EV.my_fake && t < EV.my_fake + 0.6, wq = Math.sin(t * 22) * 8 * (wr ? 1 : 0);
       return Object.assign(b, { x: 760, y: 1650, s: 1.15, flip: true, look: sh ? [-0.8, 0.1] : t > EV.my_photo && t < EV.my_world + 0.3 ? [-0.6, -0.7] : [-0.8, 0.2],
-        hand: [120, -270], handF: wr ? [-40 + wq, -250 + Math.abs(wq) * 0.5] : sh ? [-130, -330] : [-70, -230], prop: 'noteBoP', propAng: 0.15, tailUp: sh, earsBack: sh, squash: sh ? 0.05 : 0 }); },
+        hand: [120, -270], handF: wr ? [-20 + wq, -200 + Math.abs(wq) * 0.5] : sh ? [-130, -330] : [-100, -170], prop: 'noteBoP', propAng: 0.15, tailUp: sh, earsBack: sh, squash: sh ? 0.05 : 0 }); },
     afterCat: (t, u, P) => {                                        // карандаш в другой лапе строчит; на «фейком» — подлетает
       const sh = t > EV.my_fake ? clamp((t - EV.my_fake) / 0.5) : 0, wr = t > EV.my_photo && t < EV.my_fake, wq = Math.sin(t * 22) * 8 * (wr ? 1 : 0);
-      const hx = P.x + (sh ? 130 : wr ? 40 - wq : 70) * P.s, hy = P.y + (sh ? -330 : wr ? -250 + Math.abs(wq) * 0.5 : -230) * P.s, yy = sh > 0 && sh < 1 ? -Math.sin(sh * Math.PI) * 120 : 0;
+      const hx = P.x + (sh ? 130 : wr ? 20 - wq : 100) * P.s, hy = P.y + (sh ? -330 : wr ? -200 + Math.abs(wq) * 0.5 : -170) * P.s, yy = sh > 0 && sh < 1 ? -Math.sin(sh * Math.PI) * 120 : 0;
       push(hx, hy + yy, P.s, -0.9 + sh * 4); rect(-5, -70, 10, 80, { wash: '#f0c030', washA: 1, w: 1.4, col: '#3a2a0a' }); poly([[-5, 10], [5, 10], [0, 26]], { wash: '#e8c8a0', washA: 1, w: 1, col: '#3a2a0a' }); pop(); },
     cam: () => [[S0.mayor, 640, 1120, 0.24], [EV.my_photo, 620, 1080, 0.28], [EV.my_world, 600, 1060, 0.3], [EV.my_fake, 580, 1100, 0.32], [S1.mayor, 590, 1110, 0.33]]
   };

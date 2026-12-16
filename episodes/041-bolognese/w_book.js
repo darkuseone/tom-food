@@ -89,7 +89,7 @@
     act: () => [[S0.book, 'suspicious'], [EV.bk_first, 'talk'], [EV.bk_meet, 'grin'], [EV.bk_book, 'shock'], [EV.bk_y, 'awe'], [EV.bk_y + 0.45, 'proud']],
     pose: (t, u, b) => { const box = t < EV.bk_meet - 0.1, pt = t > EV.bk_book - 0.1 && t < EV.bk_y, star = t > EV.bk_y - 0.05, sh = box && t < EV.bk_first ? Math.sin(t * 22) * 0.12 : 0, tip = box && t > EV.bk_first - 0.1;
       return Object.assign(b, { x: 780, y: 1650, s: 1.15, flip: true, look: star ? [-0.2, -0.4] : pt ? [-0.8, 0.2] : tip ? [-0.5, 0.6] : [-0.2, -0.2],
-        hand: star ? [120, -370] : pt ? [180, -300] : tip ? [160, -300] : [110, -300], handF: star ? [-140, -330] : [-80, -210],
+        hand: star ? [120, -370] : pt ? [180, -300] : tip ? [160, -300] : [110, -300], handF: star ? [-140, -330] : [-100, -170],
         prop: box ? 'spagBoxP' : star ? 'forkBoloP' : null, propAng: tip ? 1.9 : sh + 0.1, squash: t > EV.bk_book + 0.3 && t < EV.bk_book + 0.5 ? 0.05 : 0, tailUp: star }); },
     afterCat: (t, u, P) => {
       if (t > EV.bk_first - 0.05 && t < EV.bk_meet - 0.1) { const hx = P.x - 160 * P.s - 70, hy = P.y - 300 * P.s + 40; for (let i = 0; i < 6; i++) { const q = ((t * 1.6 + i / 6) % 1); spagStr([[hx + i * 4, hy + q * 30], [hx - 20 + i * 6, hy + 40 + q * 60], [hx - 40 + i * 8, hy + 90 + q * 60]], 4, { key: 47200 + i, a: 1 - q * 0.6 }); } }   // спагетти сыплются из пачки
