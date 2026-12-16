@@ -28,10 +28,10 @@
         else if (k === 2) { blob([[x + w * 0.3, sy], [x + w * 0.3, sy - h], [x + w * 0.42, sy - h - 40], [x + w * 0.58, sy - h - 40], [x + w * 0.7, sy - h], [x + w * 0.7, sy]], { wash: '#2a4a2a', washA: 1, w: 1.4, col: '#0a1a0a' }); }   // вино
         else { ell(x + w / 2, sy - 20, w / 2, 20, { wash: '#e8dcc0', washA: 1, w: 1.4, col: '#6a5a3a' }); }   // миска
         x += w + 8; } }
-    const sc = rect(560, 150, 420, 250, { wash: '#16161c', washA: 1, w: 4, col: '#0a0a0e', key: 46020 }); rect(574, 164, 392, 222, { wash: '#2a3a5a', washA: 1, line: false }); glow(770, 275, 240, 'rgba(120,170,255,1)', 0.18);   // LED-экран
-    rect(574, 164, 392, 52, { wash: '#b8241e', washA: 1, line: false }); txt('ACCADEMIA ITALIANA DELLA CUCINA', 770, 198, fitSize('ACCADEMIA ITALIANA DELLA CUCINA', 22, 'Osw', 370), { font: 'Osw', col: '#ffffff', align: 'center' });
-    txt('RAGÙ ALLA BOLOGNESE', 770, 262, fitSize('RAGÙ ALLA BOLOGNESE', 34, 'Osw', 360), { font: 'Osw', col: '#ffe8a0', align: 'center' }); txt('20 · 04 · 2023', 770, 300, 22, { font: 'Osw', col: '#ffffff', align: 'center' }); hudBox('up_scr', 574, 164, 966, 386);
-    for (let i = 0; i < 3; i++) { ell(640 + i * 40, 352, 8, 8, { wash: ['#3aa83a', '#f4f4f4', '#d8241e'][i], washA: 1, line: false }); }   // триколор на слайде
+    const sc = rect(560, 330, 420, 210, { wash: '#16161c', washA: 1, w: 4, col: '#0a0a0e', key: 46020 }); rect(574, 344, 392, 182, { wash: '#2a3a5a', washA: 1, line: false }); glow(770, 435, 240, 'rgba(120,170,255,1)', 0.18);   // LED-экран
+    rect(574, 344, 392, 10, { wash: '#b8241e', washA: 1, line: false }); for (let k = 0; k < 9; k++) pencil([[592 + k * 42, 500], [620 + k * 42, 500]], { w: 3, col: '#7aa0d8', a: 0.5, pass2: false });   // полоса бренда и бегущая строка
+    txt('RAGÙ ALLA BOLOGNESE', 770, 386, fitSize('RAGÙ ALLA BOLOGNESE', 34, 'Osw', 360), { font: 'Osw', col: '#ffe8a0', align: 'center' }); txt('20 · 04 · 2023', 770, 420, 22, { font: 'Osw', col: '#ffffff', align: 'center' }); hudBox('up_scr', 574, 352, 966, 424);
+    for (let i = 0; i < 3; i++) { ell(730 + i * 40, 462, 8, 8, { wash: ['#3aa83a', '#f4f4f4', '#d8241e'][i], washA: 1, line: false }); }   // триколор на слайде
     pencil([[470, 600], [1040, 600]], { w: 8, col: '#9aa0a8', pass2: false }); for (const x of [480, 1030]) pencil([[x, 560], [x, 604]], { w: 6, col: '#6a7078', pass2: false });   // рейлинг с утварью
     for (let i = 0; i < 9; i++) { const x = 510 + i * 60, sw = Math.sin(t * 1.1 + i) * 0.03, kind = i % 3; push(x, 604, 1, sw); pencil([[0, 0], [0, 16]], { w: 2, col: '#8a9098', pass2: false });
       if (kind === 0) { pencil([[0, 16], [0, 120]], { w: 5, col: '#c8ccd2', pass2: false }); const b = ell(0, 136, 22, 16, { wash: '#b8bcc4', washA: 1, w: 1.6, col: '#4a4e56' }); metalG(b.path, -6, 130, 22, '#f4f6fa', '#b8bcc4', '#4a4e56', 0.5); }   // половник
@@ -40,8 +40,8 @@
     const hd = poly([[1000, 80], [1300, 80], [1260, 360], [1040, 360]], { wash: '#c8ccd2', washA: 1, w: 2, col: '#4a4e56', key: 46025 }); metalG(hd.path, 1100, 200, 200, '#f4f6fa', '#b8bcc4', '#5a5e66', 0.6);   // вытяжка
   }
   function panel(t) {                                               // стол комиссии: трое академиков, таблички, микрофоны, молоток; ролл-ап
-    const rp = rect(860, 700, 200, 640, { wash: '#f4f0e8', washA: 1, w: 2, col: '#5a5650', key: 46030 }); rect(860, 700, 200, 90, { wash: '#b8241e', washA: 1, line: false }); txt('ACCADEMIA', 960, 760, fitSize('ACCADEMIA', 30, 'Osw', 180), { font: 'Osw', col: '#ffffff', align: 'center' }); hudBox('up_roll', 860, 700, 1060, 790);
-    for (let i = 0; i < 3; i++) rect(880 + i * 54, 830, 46, 8, { wash: ['#3aa83a', '#f4f4f4', '#d8241e'][i], washA: 1, line: false });
+    const rp = rect(800, 700, 160, 640, { wash: '#f4f0e8', washA: 1, w: 2, col: '#5a5650', key: 46030 }); rect(800, 700, 160, 90, { wash: '#b8241e', washA: 1, line: false }); txt('ACCADEMIA', 880, 760, fitSize('ACCADEMIA', 30, 'Osw', 144), { font: 'Osw', col: '#ffffff', align: 'center' }); hudBox('up_roll', 800, 700, 960, 790);
+    for (let i = 0; i < 3; i++) rect(816 + i * 43, 830, 37, 8, { wash: ['#3aa83a', '#f4f4f4', '#d8241e'][i], washA: 1, line: false });
     const bang = t > EV.up_ban - 0.25 && t < EV.up_ban + 0.4, gv = t > EV.up_ban - 0.05 && t < EV.up_ban + 0.4;
     const A = [[430, '#2a2a3a', '#6a6a6a', 46040, t > EV.up_ban ? 'grin' : 'calm', 'hold'], [600, '#6a2a3a', '#3a2010', 46045, t > EV.up_opt && t < EV.up_flour ? 'smile' : t > EV.up_ban ? 'shock' : 'calm', t < EV.up_milk ? 'up' : bang ? (gv ? 'hold' : 'up') : 'hold'], [770, '#3a3a2a', '#c8c8c8', 46050, t > EV.up_ban ? 'angry' : 'calm', 'hold']];
     for (const [x, b, h, sd, f, ar] of A) human(x, 1240, 1.1, t, { body: b, legs: '#1a1a22', hair: h, face: f, armL: 'hold', armR: ar, seed: sd });
@@ -67,8 +67,8 @@
     push(120, 1330, 1); const bw = ell(0, -20, 56, 24, { wash: '#f4f0e8', washA: 1, w: 1.8, col: '#6a665e', key: 46085 }); for (let i = 0; i < 12; i++) { const r = rng(46086 + i); rect(-36 + r() * 66, -40 + r() * 16, 9, 9, { wash: ['#e8862a', '#7ab83a', '#f0e8c8'][i % 3], washA: 1, w: 0.8, col: '#4a3a2a' }); } pop();   // соффритто: морковь, сельдерей, лук
     push(200, 1334, 1); rect(-50, -10, 100, 12, { wash: '#a8743a', washA: 1, w: 1.4, col: '#4a2a10' }); const pc = rect(-36, -30, 72, 22, { wash: '#e8a0a0', washA: 1, w: 1.4, col: '#6a2a2a' }); for (let k = 0; k < 3; k++) pencil([[-30, -22 + k * 6], [30, -22 + k * 6]], { w: 2, col: '#fbe8e0', pass2: false }); pop();   // панчетта на доске
     push(40, 1334, 1); blob([[-14, 0], [-14, -90], [-6, -130], [6, -130], [14, -90], [14, 0]], { wash: '#c8d888', washA: 0.85, w: 1.6, col: '#4a5a2a' }); rect(-12, -70, 24, 30, { wash: '#f4ecd8', washA: 1, w: 1, col: '#4a5a2a' }); pop();   // белое вино
-    const fs = 365, ban = popK(t, EV.up_ban, 0.25), fl = clamp((t - EV.up_flour) / 0.3);
-    flourSack(fs, 1336, 0.6, { key: 46090 }); push(fs, 1336 - 58, 1); hudBox('up_far', -36, -16, 36, 6); pop();
+    const fs = 395, ban = popK(t, EV.up_ban, 0.25), fl = clamp((t - EV.up_flour) / 0.3);
+    flourSack(fs, 1336, 0.6, { key: 46090 }); if (t < EV.up_ban - 0.02) { push(fs, 1336 - 58, 1); hudBox('up_far', -36, -16, 36, 6); pop(); }
     if (fl > 0 && t < EV.up_ban) { const p = 0.5 + 0.5 * Math.sin(t * 10); ell(fs, 1290, 70 + 10 * p, 70 + 10 * p, { wash: 'rgba(255,207,58,0.12)', washA: 0.12 * fl, w: 4 * fl + 0.5, col: '#ffcf3a' }); }   // подсветка на «мука»
     if (t > EV.up_ban - 0.02) { const s0 = 1.9 - 0.7 * ban; push(fs, 1262, s0, -0.08); ell(0, 0, 66, 66, { wash: 'rgba(255,255,255,0.5)', washA: 0.5, w: 12, col: '#d81e1e' }); pencil([[-46, 46], [46, -46]], { w: 12, col: '#d81e1e', pass2: false });
       rect(-58, 74, 116, 30, { wash: '#d81e1e', washA: 1, w: 1.4, col: '#5a0a0a' }); txt('VIETATO', 0, 96, fitSize('VIETATO', 20, 'Osw', 104), { font: 'Osw', col: '#ffffff', align: 'center' }); if (ban > 0.95) hudBox('up_viet', -66, -66, 66, 104); pop();   // знак «под запретом»

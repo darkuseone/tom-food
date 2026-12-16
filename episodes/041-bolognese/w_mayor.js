@@ -11,7 +11,7 @@
   KEYW.push('фейком.');
 
   const CITY = ['LONDON', 'NEW YORK', 'SYDNEY', 'BERLIN', 'TOKYO', 'RIO', 'PARIS', 'DUBAI', 'TORONTO'];
-  const PH = [[520, 480], [690, 480], [860, 480], [520, 622], [860, 622], [240, 768], [410, 768], [580, 768], [750, 768]];   // фото на доске (мир, слой 4)
+  const PH = [[510, 480], [665, 480], [812, 480], [510, 622], [796, 622], [240, 768], [410, 768], [580, 768], [750, 768]];   // фото на доске (мир, слой 4)
   const phK = (t, i) => sm(clamp((t - EV.my_photo + 0.15 - i * 0.11) / 0.28));
   const stK = (t, i) => popK(t, EV.my_fake + 0.12 + i * 0.05, 0.22);
   function photoDish(x, y, w, h, i, t) {                            // снимок «болоньезе»: тарелка, кольца пасты, рагу — у каждого города свой фон и подача
@@ -21,7 +21,7 @@
     for (let k = 0; k < 6; k++) { const a0 = r() * 6.283, rr = w * (0.1 + r() * 0.12), pts = []; for (let j = 0; j < 5; j++) { const a = a0 + j * 0.8; pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.45]); } pencil(spline(pts, false, 4), { w: 2.6, col: '#e8c060', pass2: false }); }
     ell(cx + (r() - 0.5) * 10, cy - 4, w * 0.13, h * 0.08, { wash: i % 4 === 1 ? '#c83a20' : '#a82a14', washA: 1, w: 1, col: '#4a0a04' });
     if (i % 3 === 0) ell(cx + 14, cy - 10, 5, 3, { wash: '#3a8a2a', washA: 1, line: false }); if (i % 3 === 1) for (let k = 0; k < 3; k++) ell(cx - 10 + k * 9, cy - 12, 3.5, 3.5, { wash: '#8a5a3a', washA: 1, w: 0.8, col: '#2a1a0a' });   // базилик / фрикадельки
-    const lb = CITY[i]; txt(lb, cx, y + h - 9, fitSize(lb, 19, 'Osw', w - 14), { font: 'Osw', col: '#2a2420', align: 'center' }); hudBox('my_ph' + i, x + 4, y + h - 28, x + w - 4, y + h - 2);
+    const lb = CITY[i], fz = fitSize(lb, 19, 'Osw', w - 14); txt(lb, cx, y + h - 9, fz, { font: 'Osw', col: '#2a2420', align: 'center' }); ctx.save(); ctx.font = `700 ${fz}px Osw`; const tw = ctx.measureText(lb).width; ctx.restore(); hudBox('my_ph' + i, cx - tw / 2 - 4, y + h - 28, cx + tw / 2 + 4, y + h - 2);
     const sk = stK(t, i); if (t > EV.my_fake + 0.12 + i * 0.05) { push(cx, cy, 1.5 - 0.5 * sk, -0.3 + (r() - 0.5) * 0.3); ctx.globalAlpha *= 0.9; rect(-52, -17, 104, 34, { wash: 'rgba(0,0,0,0)', washA: 0, w: 4, col: '#d81e1e' }); txt('FAKE', 0, 11, 28, { font: 'Osw', col: '#d81e1e', align: 'center' }); pop(); }
   }
   function back(t) {                                                // стена зала: фриз-фреска, кессоны, деревянные панели, портреты, окно на площадь
@@ -78,7 +78,7 @@
     if (t > EV.my_fake) { push(0, -8, 1.3 - 0.3 * sk); rect(-40, -8, 80, 14, { wash: 'rgba(0,0,0,0)', washA: 0, w: 3, col: '#d81e1e' }); pop(); } pop();
     push(630, 1300, 1, t * 0.6); ell(0, -40, 38, 38, { wash: '#4a8ab8', washA: 1, w: 2, col: '#1a3a5a' }); for (let k = 0; k < 3; k++) blob([[-20 + k * 14, -60 + k * 12], [-8 + k * 14, -54 + k * 12], [-12 + k * 14, -42 + k * 12]], { wash: '#6a9a4a', washA: 1, w: 1, col: '#2a4a1a' }); pop();   // глобус крутится
     pencil([[630, 1300], [630, 1340]], { w: 4, col: '#c8a050', pass2: false }); ell(630, 1300, 44, 10, { wash: 'rgba(0,0,0,0)', washA: 0, w: 3, col: '#c8a050' });
-    const np = rect(200, 1250, 150, 40, { wash: '#2a1a0a', washA: 1, w: 2, col: '#0a0404' }); txt('SINDACO', 275, 1278, fitSize('SINDACO', 22, 'Osw', 130), { font: 'Osw', col: '#e8c890', align: 'center' }); hudBox('my_sind', 204, 1254, 346, 1286);
+    const np = rect(222, 1250, 150, 40, { wash: '#2a1a0a', washA: 1, w: 2, col: '#0a0404' }); txt('SINDACO', 297, 1278, fitSize('SINDACO', 22, 'Osw', 130), { font: 'Osw', col: '#e8c890', align: 'center' }); hudBox('my_sind', 226, 1254, 368, 1286);
     ell(520, 1300, 30, 10, { wash: '#2a1a4a', washA: 1, w: 1.4, col: '#0a0a1a' }); pencil([[520, 1300], [560, 1250]], { w: 3, col: '#c8a050', pass2: false });   // чернильница и перо
     castShadow(430, 1556, 420, 120, 0.7, 0.25);
     pop();
