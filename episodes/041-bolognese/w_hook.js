@@ -22,10 +22,14 @@
       push(540, 1180, 1); const pn = ell(0, 0, 700, 560, { wash: '#1e1e24', washA: 1, w: 4, col: '#050508', key: 41700 }); metalG(pn.path, -200, -200, 760, '#5a5a64', '#22222a', '#060608', 0.7);
       ell(0, -10, 650, 510, { wash: '#4a1408', washA: 1, line: false }); pop();
       const rot = t * 4.2, lift = sm(clamp((t - EV.hk_lift) / 0.6)), fx = 560, fy = 1080 - lift * 420, fs = 1 + lift * 0.8;
-      for (let i = 0; i < 46; i++) { const r = rng(41710 + i), a = r() * 6.283, R0 = 360 + r() * 300, sx0 = 540 + Math.cos(a) * R0, sy0 = 1180 + Math.sin(a) * R0 * 0.8, pull = clamp(0.25 + lift * 0.5 + 0.15 * Math.sin(rot * 0.3 + i));   // макаронины тянутся к вилке
-        const ex = lerp(sx0, fx, 0.75 * pull), ey = lerp(sy0, fy + 60, 0.75 * pull), cx = (sx0 + ex) / 2 + Math.sin(a * 3 + i) * 120, cy = (sy0 + ey) / 2 + Math.cos(a * 2 + i) * 90;
-        spagStr([[sx0, sy0], [cx, cy], [ex, ey]], 15, { key: 41720 + i * 2 }); }
-      for (let i = 0; i < 7; i++) { const r = rng(41820 + i), a = r() * 6.283, d = 160 + r() * 330; raguTop(540 + Math.cos(a) * d, 1200 + Math.sin(a) * d * 0.75, 120 + r() * 60, 70 + r() * 40, t, 41830 + i * 7); }
+      ctx.save(); const cl = new Path2D(); cl.ellipse(540, 1170, 650, 510, 0, 0, 6.283); ctx.clip(cl);
+      const bed = (n, k0, w) => { for (let i = 0; i < n; i++) { const r = rng(k0 + i), a0 = r() * 6.283, cx0 = 540 + (r() - 0.5) * 1000, cy0 = 1170 + (r() - 0.5) * 820, rr = 90 + r() * 170, pts = [];   // кольца-петли спагетти, как в настоящей сковороде
+        for (let k = 0; k < 6; k++) { const a = a0 + k * 0.55; pts.push([cx0 + Math.cos(a) * rr, cy0 + Math.sin(a) * rr * 0.7]); }
+        const pull = lift * clamp(1 - Math.hypot(cx0 - fx, cy0 - fy) / 760) * 0.55; for (const p of pts) { p[0] = lerp(p[0], fx, pull); p[1] = lerp(p[1], fy + 60, pull); }
+        spagStr(pts, w, { key: k0 + 100 + i * 2 }); } };
+      bed(56, 41710, 13);
+      for (const [x, y, rx, ry, k] of [[560, 1250, 270, 160, 41830], [360, 1030, 150, 90, 41840], [750, 1380, 170, 100, 41850], [300, 1420, 120, 70, 41860]]) raguTop(x, y, rx, ry, t, k);
+      bed(14, 41760, 12); ctx.restore();
       for (let i = 0; i < 6; i++) { const bp = (t * 1.3 + i * 0.19) % 1, r = rng(41880 + i), bx = 200 + r() * 700, by = 950 + r() * 560; ell(bx, by - bp * 8, 10 + bp * 30, 5 + bp * 14, { wash: CBO.sauceL, washA: 0.45 * (1 - bp), w: 2, col: CBO.sauceD }); }
       push(fx, fy, fs); for (let i = 0; i < 16; i++) { const ph = rot + i * 0.42, rr = 64 + i * 8; const pts = []; for (let k = 0; k < 7; k++) { const an = ph + k * 0.5; pts.push([Math.cos(an) * rr, Math.sin(an) * rr * 0.36 + i * 4]); }
         spagStr(pts, 14, { key: 41890 + i * 2 }); }
@@ -72,7 +76,7 @@
     txt('SPAGHETTI BOLOGNESE?', 0, -52, fitSize('SPAGHETTI BOLOGNESE?', 30, 'Osw', 340), { font: 'Osw', col: '#b8241e', align: 'center' }); hudBox('hk_head', -176, -76, 176, -38);
     rect(-170, -30, 150, 140, { wash: '#c8c0b0', washA: 1, w: 1.4, col: '#3a3a3a' }); human(-95, 104, 0.34, t, { body: '#1a1a2a', legs: '#1a1a1a', hair: '#5a5a5a', face: 'angry', armL: 'down', armR: 'point', seed: 41997, trim: '#2a8a3a' });   // фото мэра с лентой
     plateBo(85, 40, 0.34, { key: 41998 }); spagNest(85, 32, 0.3, t, { key: 41999, noSteam: 1 }); for (let i = 0; i < 6; i++) pencil([[0, -24 + i * 16], [-20 + (i % 3) * 60, -24 + i * 16]], { w: 1.2, col: '#5a5a5a', a: 0.5, pass2: false });
-    const sk = popK(t, EV.hk_fake, 0.3); if (t > EV.hk_fake) { push(85, 40, 1.9 - 0.7 * sk, -0.25); rect(-82, -30, 164, 60, { wash: 'rgba(0,0,0,0)', washA: 0, w: 6, col: '#e02020' }); txt('FAKE', 0, 18, fitSize('FAKE', 46, 'Osw', 150), { font: 'Osw', col: '#e02020', align: 'center' }); hudBox('hk_fake', -82, -30, 82, 30); pop(); }
+    const sk = popK(t, EV.hk_fake, 0.3); if (t > EV.hk_fake) { push(-24, 34, 1.75 - 0.6 * sk, -0.2); rect(-82, -30, 164, 60, { wash: 'rgba(0,0,0,0)', washA: 0, w: 6, col: '#e02020' }); txt('FAKE', 0, 18, fitSize('FAKE', 46, 'Osw', 150), { font: 'Osw', col: '#e02020', align: 'center' }); hudBox('hk_fake', -82, -30, 82, 30); pop(); }
     pop();
   }
   function table(t) {                                                     // столик Тома: клетчатая скатерть, тарелка, хлеб, сыр, тёрка, графин
@@ -96,7 +100,7 @@
     lay(6, () => { portico(t); haze('#4a2418', 0.1); });
     lay(3.2, () => { farTables(t); });
     lay(1.7, () => { neighbor(t); });
-    lay(1, () => { table(t); cat(); castShadow(740, 1660, 240, 150, 0.5, 0.22); });
+    lay(1, () => { table(t); cat(); castShadow(660, 1660, 240, 150, 0.5, 0.22); });
     lay(0.7, () => { front(t); });
     lay(2, () => { push(600, 640, 1); pencil([[0, -400], [0, -40]], { w: 3, col: '#1a0a04', pass2: false }); const lp = poly([[-46, -40], [46, -40], [30, 40], [-30, 40]], { wash: '#ffe0a0', washA: 1, w: 2.4, col: '#3a2a10', key: 42100 });
       glow(0, 20, 200, 'rgba(255,214,140,1)', 0.5); shaft(0, 40, 340, 900, 0, 'rgba(255,220,160,1)', 0.12); pop(); });
@@ -107,7 +111,7 @@
     outfit: 'dinT', light: { side: -1, rim: '#ffd8a0' }, grade: ['#ff9a5a', 0.06],
     act: () => [[0, 'grin'], [EV.hk_out, 'proud'], [EV.hk_paper, 'talk'], [EV.hk_fake, 'shock'], [EV.hk_who, 'suspicious'], [EV.hk_bite, 'grin']],
     pose: (t, u, b) => { const shock = t > EV.hk_fake - 0.05 && t < EV.hk_who, who = t > EV.hk_who - 0.05 && t < EV.hk_bite - 0.15, bite = t > EV.hk_bite - 0.15 && t < EV.hk_bite + 0.7;
-      return Object.assign(b, { x: 740, y: 1650, s: 1.15, flip: true, look: shock ? [-0.9, 0.2] : who ? [0, 0] : t > EV.hk_paper - 0.1 && t < EV.hk_fake ? [-0.9, 0.1] : [-0.4, 0.3],
+      return Object.assign(b, { x: 660, y: 1650, s: 1.15, flip: true, look: shock ? [-0.9, 0.2] : who ? [0, 0] : t > EV.hk_paper - 0.1 && t < EV.hk_fake ? [-0.9, 0.1] : [-0.4, 0.3],
         hand: bite ? [80, -350] : shock ? [150, -280] : who ? [110, -330] : [130, -290], handF: who ? [-150, -300] : shock ? [-140, -320] : [-100, -210],
         prop: t < EV.hk_bite + 0.35 ? 'forkBoloP' : 'forkBoloEP', propAng: bite ? -0.7 : shock ? 0.5 : who ? -0.1 : -0.25,
         squint: who, tailUp: shock, tilt: who ? 0.06 : 0, squash: bite && t > EV.hk_bite ? 0.04 : 0 }); },
