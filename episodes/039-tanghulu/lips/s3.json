@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/039-tanghulu/vf/s3.wav",
+    "duration": 5.14
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.13, "value": "B" },
+    { "start": 0.13, "end": 0.21, "value": "A" },
+    { "start": 0.21, "end": 0.30, "value": "C" },
+    { "start": 0.30, "end": 0.44, "value": "B" },
+    { "start": 0.44, "end": 0.51, "value": "C" },
+    { "start": 0.51, "end": 1.28, "value": "B" },
+    { "start": 1.28, "end": 1.63, "value": "C" },
+    { "start": 1.63, "end": 1.70, "value": "B" },
+    { "start": 1.70, "end": 1.78, "value": "A" },
+    { "start": 1.78, "end": 2.08, "value": "B" },
+    { "start": 2.08, "end": 2.43, "value": "F" },
+    { "start": 2.43, "end": 2.57, "value": "B" },
+    { "start": 2.57, "end": 2.64, "value": "E" },
+    { "start": 2.64, "end": 2.77, "value": "A" },
+    { "start": 2.77, "end": 3.08, "value": "B" },
+    { "start": 3.08, "end": 3.12, "value": "C" },
+    { "start": 3.12, "end": 3.20, "value": "A" },
+    { "start": 3.20, "end": 3.32, "value": "D" },
+    { "start": 3.32, "end": 3.46, "value": "B" },
+    { "start": 3.46, "end": 3.81, "value": "F" },
+    { "start": 3.81, "end": 3.88, "value": "B" },
+    { "start": 3.88, "end": 3.95, "value": "G" },
+    { "start": 3.95, "end": 4.02, "value": "B" },
+    { "start": 4.02, "end": 4.30, "value": "C" },
+    { "start": 4.30, "end": 4.38, "value": "A" },
+    { "start": 4.38, "end": 4.57, "value": "B" },
+    { "start": 4.57, "end": 4.71, "value": "C" },
+    { "start": 4.71, "end": 4.79, "value": "A" },
+    { "start": 4.79, "end": 4.99, "value": "F" },
+    { "start": 4.99, "end": 5.13, "value": "B" },
+    { "start": 5.13, "end": 5.14, "value": "X" }
+  ]
+}
