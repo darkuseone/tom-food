@@ -48,7 +48,9 @@ def main(ep):
     halo = [f"{n} ({len(re.findall(r'glow\(', t))})" for n, t in txt.items() if len(re.findall(r'\bglow\(', t)) > 8]
     chk(not halo, "glow только у источников света (≤ 8 вызовов на мир, без ореолов вокруг объектов)" + (f" — много: {', '.join(halo)}" if halo else ''))
     allw = '\n'.join(txt.values()); mb = re.search(r"WORLD\.button = \(t, u, cat\) => WORLD\.(\w+)", allw)
-    okb = bool((mb and mb.group(1) == 'today') or 'TRANS_IN.button' in allw)
+    try: last = [n for n, _ in json.loads((d / 'episode.json').read_text())['scenes'] if n != 'button'][-1]   # последняя сцена перед кнопкой (не всегда today)
+    except Exception: last = 'today'
+    okb = bool((mb and mb.group(1) in ('today', last)) or 'TRANS_IN.button' in allw)
     chk(okb, "финал без склейки: WORLD.button = WORLD.today (последняя реплика в том же кадре, ПОДПИШИСЬ всплывает поверх) — владелец 14.11.2026" + (f" — сейчас WORLD.{mb.group(1)} без перехода" if not okb and mb else ''))
     film = ROOT / 'build' / ep / 'film' / 'index.html'
     if film.exists():

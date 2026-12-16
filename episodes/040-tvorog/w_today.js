@@ -41,7 +41,7 @@
       for (let i = 0; i < 4; i++) { const idx = s2 * 4 + i; if (gone(t, idx)) { ell(-120 + i * 82, sy - 4, 26, 5, { wash: '#c8d8e0', washA: 0.7, line: false }); continue; } quarkTub(-122 + i * 82, sy - 2, 0.3, t, { key: 42870 + idx, label: '' }); } }
     pencil([[-176, -736], [176, -176]], { w: 8, col: '#ffffff', a: 0.25, pass2: false }); pencil([[150, -560], [150, -380]], { w: 10, col: '#8a98a8', pass2: false });   // блик стекла, ручка
     rect(-176, -150, 352, 130, { wash: '#dfe6ea', washA: 1, w: 2, col: '#6a7a8a' }); rect(-60, -100, 120, 10, { wash: '#8a98a8', washA: 1, line: false });
-    if (t > EV.td_late - 0.15) { const k = popK(t, EV.td_late - 0.15, 0.4); push(0, -420, k, -0.1); rect(-150, -40, 300, 80, { wash: '#e83a3a', washA: 1, w: 3, col: '#5a0a0a' }); txt('РАЗОБРАЛИ', 0, 4, fitSize('РАЗОБРАЛИ', 46, 'Osw', 270), { font: 'Osw', col: '#ffffff', align: 'center' }); hudBox('td_sold', -150, -40, 150, 40); pop(); }
+    if (t > EV.td_late - 0.15) { const k = popK(t, EV.td_late - 0.15, 0.4); push(80, -420, k, -0.1); rect(-150, -40, 300, 80, { wash: '#e83a3a', washA: 1, w: 3, col: '#5a0a0a' }); txt('РАЗОБРАЛИ', 0, 4, fitSize('РАЗОБРАЛИ', 46, 'Osw', 270), { font: 'Osw', col: '#ffffff', align: 'center' }); hudBox('td_sold', -150, -40, 150, 40); pop(); }
     pop();
   }
   function ringLamp(t) {                                                  // кольцевая лампа на стойке с телефоном в центре — главный свет, «REC» мигает

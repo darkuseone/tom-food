@@ -81,7 +81,7 @@
     act: () => [[S0.cottage, 'grin'], [EV.ct_name, 'talk'], [EV.ct_grain, 'proud'], [EV.ct_cream, 'shock'], [EV.ct_cream + 0.6, 'laugh']],
     pose: (t, u, b) => { const row = Math.sin(t * 4.5), pat = t > EV.ct_grain - 0.05 && t < EV.ct_grain + 0.6, w = wave(t), ride = w > 0 && w < 1;
       return Object.assign(b, { x: kidX(t), y: kidY(t), s: 0.66, flip: false, look: pat ? [0.8, 0.2] : ride ? [0, -0.6] : [0.3, 0.1], rot: ride ? Math.sin(w * Math.PI * 2) * 0.12 : Math.sin(t * 2.2) * 0.03,
-        hand: pat ? [150, -300] : [110 + row * 30, -250 - row * 30], handF: ride ? [-140, -330] : [-100, -230], prop: pat ? null : 'spoonEmptyP', propAng: pat ? 0 : 2.4 + row * 0.35, tailUp: ride }); },
+        hand: pat ? [150, -300] : [150 + row * 30, -290 - row * 35], handF: ride ? [-140, -330] : [-100, -230], prop: pat ? null : 'spoonEmptyP', propAng: pat ? 0 : 2.4 + row * 0.35, tailUp: ride }); },
     hud: t => { infoPlate(t, EV.ct_grain - 0.05, S1.cottage - 0.12, { kind: 'list', title: 'КОТТЕДЖ-ЧИЗ', rows: [['зёрна творога', 'не перетёртые', '#e8dcc0'], ['+ сливки', 'заливка сверху', '#e2c88e']], y: 520 }); },
     cam: () => [[S0.cottage, 470, 1210, 0.3], [EV.ct_cream, 550, 1220, 0.33], [S1.cottage, 610, 1220, 0.34]]
   };

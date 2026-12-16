@@ -51,7 +51,7 @@
     pencil([[-200, 300], [-60, 460]], { w: 10, col: '#ffffff', a: 0.12, pass2: false });
     push(720, 520, 1); const bd = rect(-300, -220, 600, 420, { wash: '#1e3a2e', washA: 1, w: 10, col: '#6a4a2a', key: 40945 }); hatch(bd.path, bd.bb, { gap: 9, a: 0.1, col: '#e8f0e0', ang: 0.2, key: 40946, w: 1 });   // доска
     const glowB = 0.5 + 0.5 * clamp((t - EV.hk_phys) / 0.4);
-    txt('p = uud', -110, -120, 58, { font: 'Hand', col: '#f4f4e8', align: 'center' }); txt('n = udd', -110, -40, 50, { font: 'Hand', col: '#e8e8dc', align: 'center' }); hudBox('hk_board', -300, -220, 300, 200);
+    txt('p = uud', -110, -120, 58, { font: 'Hand', col: '#f4f4e8', align: 'center' }); txt('n = udd', -110, -40, 50, { font: 'Hand', col: '#e8e8dc', align: 'center' }); hudBox('hk_board', -270, -176, 80, -10);
     for (let i = 0; i < 3; i++) { const qx = 120 + i * 60, qy = -110 + (i % 2) * 40; ell(qx, qy, 22, 22, { wash: ['#ff6a6a', '#6ae08a', '#6a9aff'][i], washA: glowB, w: 2, col: '#f4f4e8' }); }   // три мела-кварка
     pencil(spline([[120, -110], [150, -70], [180, -110], [210, -70], [240, -110]], false, 12), { w: 3, col: '#ffe08a', a: glowB, pass2: false });
     pencil([[-240, 40], [-120, 40], [-60, 100], [60, 100], [120, 40], [240, 40]], { w: 3, col: '#f0f0e0', a: 0.8, pass2: false }); for (let k = 0; k < 6; k++) pencil([[-60 + k * 20, 100], [-50 + k * 20, 88]], { w: 2, col: '#f0f0e0', a: 0.7, pass2: false });   // диаграмма
@@ -95,7 +95,7 @@
   function tubDesk(t) {                                                   // главный предмет: ведёрко творога «QUARK» перед Томом; на «творог» шлёпается ценник «ТВОРОГ»; на «частицу» — кварки
     const tx = 545, ty = 1440, e = eaten(t);
     quarkTub(tx, ty, 1, t, { key: 41040, label: 'QUARK', hb: 'hk_tub', scoop: t > EV.hk_out });
-    const k = popK(t, EV.hk_tag, 0.4); if (t > EV.hk_tag) { push(tx + 40, ty - 22, k, 0.18); const tg = rect(-74, -26, 148, 52, { wash: '#fff2a8', washA: 1, w: 2.4, col: '#8a6a10', key: 41050 }); shadeG(tg.path, -74, 0, 74, 0, '#c8a040', 0.25);
+    const k = popK(t, EV.hk_tag, 0.4); if (t > EV.hk_tag) { push(tx + 40, ty + 2, k, 0.18); const tg = rect(-74, -26, 148, 52, { wash: '#fff2a8', washA: 1, w: 2.4, col: '#8a6a10', key: 41050 }); shadeG(tg.path, -74, 0, 74, 0, '#c8a040', 0.25);
       txt('ТВОРОГ', 0, 12, fitSize('ТВОРОГ', 36, 'Osw', 132), { font: 'Osw', col: '#c8382a', align: 'center' }); hudBox('hk_tag', -74, -26, 74, 26); ell(-60, -14, 6, 6, { wash: '#8a6a10', washA: 1, line: false }); pop(); }
     const q = qK(t); if (q > 0 && e < 1) { const cx = lerp(tx, 560, q), cy = lerp(ty - 170, 1000, q) + Math.sin(t * 3) * 14, R = lerp(20, 64, q) * (1 - e);   // три кварка вылетают из творога
       if (R > 1) { quark3(cx, cy, R, t, { key: 41060 }); for (let i = 0; i < 8; i++) { const r = rng(41070 + i), an = t * 2 + i * 0.785, d = R * 1.8 + r() * 30; ell(cx + Math.cos(an) * d, cy + Math.sin(an) * d * 0.6, 3, 3, { wash: '#ffe08a', washA: 0.7, line: false }); } } }

@@ -32,14 +32,19 @@ def lufs(path):                                                    # интег�
 
 def master(src, out, target=-14.0, peak=-2.5):                     # подгон громкости: усиление + лимитер, 2 прохода (лимитер съедает часть громкости)
     I, _ = lufs(src); g = target - I; tmp = Path(out).with_suffix('.master.wav')
-    lim = f'alimiter=limit={10 ** (peak / 20):.4f}:attack=1:release=60:level=0'
-    for _ in range(3):
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-af', f'volume={g:.2f}dB,{lim}', '-ar', '48000', '-c:a', 'pcm_f32le', str(tmp)], check=True)
-        I2, _ = lufs(tmp)
-        if abs(I2 - target) < 0.3: break
-        g += target - I2
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(tmp), '-af', lim, '-c:a', 'aac', '-b:a', '192k', str(out)], check=True); tmp.unlink()
-    return lufs(out)
+    for _ in range(4):                                             # 040: пик после AAC вышел +2 дБ → лимитер с передискретизацией ×4 и повтор, пока true peak > −1 дБ
+        lim = f'aresample=192000,alimiter=limit={10 ** (peak / 20):.4f}:attack=1:release=60:level=0,aresample=48000'
+        for _ in range(3):
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-af', f'volume={g:.2f}dB,{lim}', '-ar', '48000', '-c:a', 'pcm_f32le', str(tmp)], check=True)
+            I2, _ = lufs(tmp)
+            if abs(I2 - target) < 0.3: break
+            g += target - I2
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(tmp), '-af', lim, '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', str(out)], check=True)
+        I, pk = lufs(out)
+        if pk <= -1.0: break
+        peak -= pk + 1.3
+    tmp.unlink()
+    return I, pk
 
 
 def main(ep, vfdir='vf', outname='audio.m4a'):

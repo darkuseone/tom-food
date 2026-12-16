@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/041-bolognese/vf/s9.wav",
+    "duration": 5.96
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.31, "value": "B" },
+    { "start": 0.31, "end": 0.57, "value": "C" },
+    { "start": 0.57, "end": 0.99, "value": "B" },
+    { "start": 0.99, "end": 1.12, "value": "X" },
+    { "start": 1.12, "end": 1.21, "value": "B" },
+    { "start": 1.21, "end": 1.32, "value": "A" },
+    { "start": 1.32, "end": 1.42, "value": "B" },
+    { "start": 1.42, "end": 1.49, "value": "F" },
+    { "start": 1.49, "end": 1.56, "value": "G" },
+    { "start": 1.56, "end": 2.19, "value": "B" },
+    { "start": 2.19, "end": 2.26, "value": "E" },
+    { "start": 2.26, "end": 2.61, "value": "B" },
+    { "start": 2.61, "end": 2.89, "value": "F" },
+    { "start": 2.89, "end": 2.96, "value": "C" },
+    { "start": 2.96, "end": 3.04, "value": "A" },
+    { "start": 3.04, "end": 3.10, "value": "B" },
+    { "start": 3.10, "end": 3.30, "value": "C" },
+    { "start": 3.30, "end": 3.38, "value": "A" },
+    { "start": 3.38, "end": 3.45, "value": "B" },
+    { "start": 3.45, "end": 3.59, "value": "C" },
+    { "start": 3.59, "end": 3.73, "value": "B" },
+    { "start": 3.73, "end": 3.87, "value": "A" },
+    { "start": 3.87, "end": 3.97, "value": "B" },
+    { "start": 3.97, "end": 4.11, "value": "C" },
+    { "start": 4.11, "end": 4.21, "value": "A" },
+    { "start": 4.21, "end": 4.29, "value": "C" },
+    { "start": 4.29, "end": 5.44, "value": "B" },
+    { "start": 5.44, "end": 5.52, "value": "A" },
+    { "start": 5.52, "end": 5.87, "value": "B" },
+    { "start": 5.87, "end": 5.95, "value": "A" },
+    { "start": 5.95, "end": 5.96, "value": "X" }
+  ]
+}

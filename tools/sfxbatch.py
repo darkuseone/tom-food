@@ -27,7 +27,7 @@ for it in todo:
     if n not in ok: continue
     harsh = any(l.startswith(n + '.mp3') and 'HARSH' in l for l in chk.splitlines())
     (out / f'{n}.mp3').rename(ROOT / 'assets/sfx' / f'{n}.mp3')
-    rows.append(f'| {n} | {it[1]} | {it[3] if len(it) > 3 else it[2]}{" — HARSH, только тихо" if harsh else ""} |')
+    rows.append(f'| {n} | {it[1]} | {it[3] if len(it) > 3 else it[2]}{" — HARSH, только тихо" if harsh else ""} ({ep[:3]}) |')   # пометка выпуска — её считает qa.py
 head = f'\n## ТОМ НА ВКУС — выпуск {ep} ({datetime.date.today():%d.%m.%Y})\n| файл | с | что |\n|---|---|---|\n'
 text = cat.read_text()
 cat.write_text(text + ('' if f'выпуск {ep}' in text else head) + '\n'.join(rows) + '\n')

@@ -79,7 +79,7 @@
     for (let i = 0; i < 8; i++) { if (t < EV.gl_gull) break; const r = rng(43330 + i), ph = clamp((t - EV.gl_gull - r() * 0.3) / 1.2); push(500 + (r() - 0.5) * 120 + ph * (r() - 0.5) * 200, 1360 - ph * 140, 1, r() * 6 + ph * 4); ell(0, 0, 10, 3, { wash: '#ffffff', washA: 0.9 * (1 - ph), w: 0.8, col: '#8a8a9a' }); pop(); }   // перья
   }
   function bubbles(t) {                                                     // пузыри «КВАРК!» над тремя чайками
-    if (t < EV.gl_gull - 0.05) return; const B = [[380, 1110, -0.08, 0], [650, 900, 0.06, 0.12], [460, 990, -0.04, 0.24]];
+    if (t < EV.gl_gull - 0.05) return; const B = [[402, 1110, -0.08, 0], [672, 938, 0.06, 0.12], [460, 990, -0.04, 0.24]];
     B.forEach(([x, y, rot, d], i) => { const k = popK(t, EV.gl_gull - 0.05 + d, 0.35); if (k <= 0) return; push(x, y, k * 0.86, rot); blob([[-96, -40], [96, -40], [100, 30], [20, 30], [0, 58], [-10, 30], [-100, 30]], { wash: '#ffffff', washA: 1, w: 3, col: '#1a1a2a', key: 43340 + i });
       txt('КВАРК!', 0, 6, fitSize('КВАРК!', 48, 'Osw', 170), { font: 'Osw', col: '#c82a2a', align: 'center' }); hudBox('gl_b' + i, -100, -40, 100, 58); pop(); });
   }

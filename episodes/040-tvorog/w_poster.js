@@ -48,7 +48,7 @@
       txt('МЯСА МАЛО', 0, 2, fitSize('МЯСА МАЛО', 40, 'Hand', 200), { font: 'Hand', col: '#f4f4ec', align: 'center' }); hudBox('ps_meat', -110, -40, 110, 40); pop(); }
     // ПЛАКАТ 1918: миска творога в каске отдаёт честь ложкой
     const L = live(t), bob = L * Math.abs(Math.sin((t - EV.ps_eat) * 7)) * 14 * (1 - clamp((t - EV.ps_eat - 1.2) / 0.6));
-    push(470, 927, 0.95, -0.02); ctx.save(); ctx.shadowColor = 'rgba(30,10,4,0.4)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8; const pf = rect(-180, -220, 360, 440, { wash: '#f0e4c4', washA: 1, w: 3, col: '#3a2a1a', key: 42400 }); ctx.restore(); shadeG(pf.path, -180, -220, 180, 220, '#c8b088', 0.3);
+    push(470, 954, 0.82, -0.02); ctx.save(); ctx.shadowColor = 'rgba(30,10,4,0.4)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8; const pf = rect(-180, -220, 360, 440, { wash: '#f0e4c4', washA: 1, w: 3, col: '#3a2a1a', key: 42400 }); ctx.restore(); shadeG(pf.path, -180, -220, 180, 220, '#c8b088', 0.3);
     rect(-166, -206, 332, 412, { wash: 'rgba(0,0,0,0)', washA: 0, w: 8, col: '#1e3a78' }); rect(-156, -196, 312, 392, { wash: 'rgba(0,0,0,0)', washA: 0, w: 4, col: '#b8241e' });
     ell(0, -40, 120, 120, { wash: '#f8d890', washA: 0.9, line: false });   // солнце-фон плаката
     for (let i = 0; i < 14; i++) { const an = i / 14 * 6.283 + L * t * 0.5; pencil([[Math.cos(an) * 126, -40 + Math.sin(an) * 126], [Math.cos(an) * 150, -40 + Math.sin(an) * 150]], { w: 6, col: '#e8a838', a: 0.8, pass2: false }); }

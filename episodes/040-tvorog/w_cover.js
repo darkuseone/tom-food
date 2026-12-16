@@ -1,3 +1,3 @@
-/* Обложка 040: блюдо — герой кадра крупно, Том с реакцией; 2–3 слова; плашка с названием блюда. */
-const COVER = { scene: 'hook', t: 2.0, cam: { x: 560, y: 1060, z: 0.4 }, pose: { expr: 'shock', expr2: 'shock', ek: 1, tailUp: true },
-  title: [['TODO', '#f4e6c8'], ['TODO?!', '#d9482b']], size: 150, ty: 360, badge: 'ТВОРОГ', sub: 'история за минуту' };
+/* Обложка 040: ночная лаборатория физиков, на доске «p = uud», Том-физик в шоке с огромной ложкой творога, рядом ведёрко QUARK с биркой «ТВОРОГ» (блюдо + интрига); 2 строки; плашка ТВОРОГ. */
+const COVER = { scene: 'hook', t: 5.2, cam: { x: 600, y: 1120, z: 0.4 }, pose: { expr: 'shock', expr2: 'shock', ek: 1, noBlink: true, tailUp: true, squint: 0, prop: 'spoonBigP' },
+  title: [['Я ЕМ', '#fff2e0'], ['КВАРК?!', '#ff5a4a']], size: 150, ty: 360, badge: 'ТВОРОГ', sub: 'история за минуту' };

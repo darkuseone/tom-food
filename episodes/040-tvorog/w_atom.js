@@ -46,11 +46,11 @@
     const ab = blob([[-500, 1500], [-200, 1450], [200, 1470], [600, 1440], [1000, 1460], [1500, 1500], [1500, 2200], [-500, 2200]], { wash: CTV.curd, washA: 1, w: 3, col: CTV.curdD, key: 43720 }); shadeG(ab.path, 1500, 1440, -500, 1440, '#5a5a8a', 0.5); hatch(ab.path, -500, 1440, 2000, 400, 0.6, '#8a8aaa', 0.2, 43721);
     for (let i = 0; i < 40; i++) { const r = rng(43730 + i); curdGrain(-400 + r() * 1800, 1470 + r() * 120, 10 + r() * 16, { key: 43740 + i, w: 1.2 }); }
     for (let i = 0; i < 5; i++) { const r = rng(43800 + i), cx = -200 + i * 360 + r() * 80; ell(cx, 1540 + r() * 40, 50 + r() * 30, 12, { wash: '#c8c0b0', washA: 0.8, w: 1.6, col: CTV.curdD }); ell(cx + 6, 1536 + r() * 40, 36, 6, { wash: '#8a8aa0', washA: 0.5, line: false }); }
-    push(330, 1488, 1); for (const sd of [-1, 1]) { pencil([[sd * 50, -40], [sd * 100, 10]], { w: 6, col: '#8a8a9a', pass2: false }); ell(sd * 100, 12, 20, 6, { wash: '#6a6a7a', washA: 1, w: 1.2, col: '#2a2a3a' }); }   // корабль-ведёрко на опорах
+    push(346, 1488, 1); for (const sd of [-1, 1]) { pencil([[sd * 50, -40], [sd * 100, 10]], { w: 6, col: '#8a8a9a', pass2: false }); ell(sd * 100, 12, 20, 6, { wash: '#6a6a7a', washA: 1, w: 1.2, col: '#2a2a3a' }); }   // корабль-ведёрко на опорах
     quarkTub(0, -30, 0.55, t, { key: 43810, label: 'QUARK', hb: 'at_ship' }); for (let k = 0; k < 3; k++) { const ph = (t * 1.5 + k / 3) % 1; ell(-20 + k * 20, -10 + ph * 30, 8 + ph * 10, 6, { wash: '#a8c8ff', washA: 0.5 * (1 - ph), line: false }); } ell(0, -130, 30, 14, { wash: '#a8e8ff', washA: 0.6, w: 1.4, col: '#2a4a6a' }); pop();   // иллюминатор, пар из сопел
   }
   function loupe(t) {                                                       // лупа: зерно → атом → протон из трёх кварков
-    const k = lupK(t); if (k <= 0.01) return; const X = 430, Y = 1100, Rr = 150 * k, st = t < EV.at_q - 0.05 ? 0 : t < EV.at_q + 0.75 ? 1 : 2, zk = st === 0 ? clamp((t - EV.at_spoon) / 1.2) : st === 1 ? clamp((t - EV.at_q + 0.05) / 0.8) : clamp((t - EV.at_q - 0.75) / 0.8);
+    const k = lupK(t); if (k <= 0.01) return; const X = 446, Y = 1100, Rr = 150 * k, st = t < EV.at_q - 0.05 ? 0 : t < EV.at_q + 0.75 ? 1 : 2, zk = st === 0 ? clamp((t - EV.at_spoon) / 1.2) : st === 1 ? clamp((t - EV.at_q + 0.05) / 0.8) : clamp((t - EV.at_q - 0.75) / 0.8);
     const sp = sp0(t); pencil([[sp[0], sp[1]], [X + Rr * 0.7, Y + Rr * 0.7]], { w: 2, col: '#a8c8ff', a: 0.5 * k, pass2: false }); pencil([[sp[0], sp[1]], [X + Rr, Y - Rr * 0.1]], { w: 2, col: '#a8c8ff', a: 0.5 * k, pass2: false });
     ctx.save(); const P = new Path2D(); P.arc(X, Y, Math.max(1, Rr), 0, 6.283); ctx.clip(P); ctx.fillStyle = '#0a0e24'; ctx.fillRect(X - Rr, Y - Rr, Rr * 2, Rr * 2);
     push(X, Y, 1 + zk * 0.35);
@@ -113,6 +113,6 @@
     afterCat: (t, u, P) => { if (t < EV.bt_clink) return; const k = popK(t, EV.bt_clink, 0.3), hx = P.x - 40 * P.s, hy = P.y - 400 * P.s;   // творог на стекле шлема + звёздочки звона
       push(hx, hy, k); for (let i = 0; i < 7; i++) { const r = rng(44050 + i); curdGrain((r() - 0.5) * 70, (r() - 0.5) * 50 + clamp(t - EV.bt_clink) * 20, 12 + r() * 8, { key: 44060 + i, w: 1.4 }); } pop();
       const s2 = clamp((t - EV.bt_clink) / 0.5); if (s2 < 1) for (let i = 0; i < 5; i++) { const a = i * 1.26; pencil([[hx + Math.cos(a) * (40 + s2 * 40), hy + Math.sin(a) * (40 + s2 * 40)], [hx + Math.cos(a) * (60 + s2 * 60), hy + Math.sin(a) * (60 + s2 * 60)]], { w: 4, col: '#ffffff', a: 1 - s2, pass2: false }); } },
-    hud: t => { infoPlate(t, EV.bt_q - 0.1, DUR - 2.5, { kind: 'list', title: 'А КАК У ТЕБЯ ДОМА?', rows: [['твОрог', 'ударение на О', '#2a5aa8'], ['творОг', 'ударение на второе О', '#d83a3a']], y: 520 }); },
+    hud: t => { infoPlate(t, EV.bt_q - 0.1, DUR - 2.35, { kind: 'list', title: 'А КАК У ТЕБЯ ДОМА?', rows: [['твОрог', 'ударение на О', '#2a5aa8'], ['творОг', 'ударение на второе О', '#d83a3a']], y: 520 }); },
     cam: () => { const L = DIR.atom.cam().slice(-1)[0]; return [[S0.button, L[1], L[2], L[3]], [DUR, L[1], L[2] + 20, L[3] + 0.03]]; } });
 })();

@@ -555,6 +555,29 @@
 - `flatbread(x, y, s, t, o = {})` — лепёшка из творога и яиц: золотая, с подпалинами и травами
 - `blender40(x, y, s, t, o = {})` — блендер: колба с розовым творожным «мороженым», o.spin — крутится
 
+### food_041.js
+041 — еда выпуска «Спагетти болоньезе»: спагетти и тальятелле с рагу, золотая тальятелле-эталон, сковорода рагу, пармезан,
+
+- `spagStr(pts, w = 6, o = {})` — одна макаронина: тень + тело + блик; o.c/o.d — цвет, o.a — прозрачность
+- `raguTop(x, y, rx, ry, t = 0, key = 41000)` — шапка рагу: глянцевый соус, крошки мяса, морковь, блики, пузыри
+- `parmSnow(x, y, w, h, n, key = 41020, t = 0, fall = 0)` — снег пармезана (fall>0 — летит сверху)
+- `basil(x, y, s = 1, rot = 0, key = 41030)` — листик базилика
+- `steamW(x, y, h, t, n = 3, key = 41040, a = 0.35)` — пар: волнистые струйки
+- `plateBo(x, y, s, o = {})` — тарелка: белая с терракотовым кантом
+- `spagNest(x, y, s = 1, t = 0, o = {})` — гнездо спагетти с рагу, пармезан, базилик, пар
+- `forkBolo(x, y, s = 1, rot = 0, t = 0, o = {})` — вилка с накрученными спагетти и рагу
+- `ragoutPan(x, y, s = 1, t = 0, o = {})` — чугунная сковорода с рагу (вид сверху наискось), пузыри, пар
+- `goldTag(pts, w, t = 0, o = {})` — золотая тальятелле-лента по кривой: тело, края, блики, искры
+- `tagNest(x, y, s = 1, t = 0, o = {})` — гнездо тальятелле с рагу (лапша жёлтая, не золотая)
+- `tomatoF(x, y, r = 30, key = 41300, o = {})` — томат
+- `basketBo(x, y, s = 1, o = {})` — плетёная корзина с ценником (o.label), o.full — с томатами
+- `milkBottle(x, y, s = 1, key = 41350)` — стеклянная бутылка молока с крышкой из фольги
+- `flourSack(x, y, s = 1, o = {})` — мешок муки FARINA
+- `cinnJar(x, y, s = 1, o = {})` — банка корицы CANNELLA с палочками
+- `bookCun(x, y, s = 1, t = 0, o = {})` — книга 1917: «PRACTICAL ITALIAN RECIPES FOR AMERICAN KITCHENS»; o.open 0..1, o.hl — подсветка строки
+- `spagBox(x, y, s = 1, o = {})` — синяя бумажная пачка спагетти 1917
+- PROPS (pose.prop): caliperBigP, noteBoP, cinnP, milkP, spagBoxP, stampBoP
+
 ### props.js
 003 (из 002) — общие детали, туннель времени и реквизит, которые могут брать все миры выпуска. */
 
@@ -2439,4 +2462,40 @@
 | `counter(t)` | w_today.js:54 | мраморная столешница: блендер, лоток мороженого, плитка со сковородой и лепёшками, ведёрко творога |
 | `hearts(t)` | w_today.js:69 | сердечки и лайки взлетают от телефона на лампе |
 | `front(t)` | w_today.js:73 | передний план: монстера слева внизу, кружка капучино с паром справа |
+
+## 041-bolognese
+
+| функция | где | что |
+|---|---|---|
+| `back(t)` | w_artusi.js:9 | дальний план: небо/стена, окна, вывески |
+| `mid(t)` | w_artusi.js:12 | люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'dow |
+| `table(t)` | w_artusi.js:14 | стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь |
+| `back(t)` | w_book.js:9 | дальний план: небо/стена, окна, вывески |
+| `mid(t)` | w_book.js:12 | люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'dow |
+| `table(t)` | w_book.js:14 | стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь |
+| `back(t)` | w_cardinal.js:9 | дальний план: небо/стена, окна, вывески |
+| `mid(t)` | w_cardinal.js:12 | люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'dow |
+| `table(t)` | w_cardinal.js:14 | стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь |
+| `back(t)` | w_chamber.js:9 | дальний план: небо/стена, окна, вывески |
+| `mid(t)` | w_chamber.js:12 | люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'dow |
+| `table(t)` | w_chamber.js:14 | стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь |
+| `macro(t)` | w_hook.js:18 | ВАУ: сковорода рагу во весь кадр, вилка крутит спагетти, подъём в камеру |
+| `sky(t)` | w_hook.js:37 | ночное небо, звёзды, две башни Болоньи |
+| `portico(t)` | w_hook.js:46 | красные портики: арки, колонны, фонари, люди |
+| `farTables(t)` | w_hook.js:62 | дальние столики со свечами и парочкой |
+| `neighbor(t)` | w_hook.js:68 | синьор с газетой: на «мэр Болоньи» опускает её, на «фейк» — штамп FAKE |
+| `table(t)` | w_hook.js:78 | столик Тома: клетчатая скатерть, тарелка, хлеб, сыр, тёрка, графин |
+| `front(t)` | w_hook.js:88 | передний план: герань в горшке, плющ, мотыльки у фонаря |
+| `back(t)` | w_mayor.js:9 | дальний план: небо/стена, окна, вывески |
+| `mid(t)` | w_mayor.js:12 | люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'dow |
+| `table(t)` | w_mayor.js:14 | стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь |
+| `back(t)` | w_tagli.js:9 | дальний план: небо/стена, окна, вывески |
+| `mid(t)` | w_tagli.js:12 | люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'dow |
+| `table(t)` | w_tagli.js:14 | стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь |
+| `back(t)` | w_today.js:9 | дальний план: небо/стена, окна, вывески |
+| `mid(t)` | w_today.js:12 | люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'dow |
+| `table(t)` | w_today.js:14 | стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь |
+| `back(t)` | w_update.js:9 | дальний план: небо/стена, окна, вывески |
+| `mid(t)` | w_update.js:12 | люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'dow |
+| `table(t)` | w_update.js:14 | стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь |
 

@@ -25,6 +25,8 @@ DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$E/final.mp4")
 VB=$(python3 -c "print(int(29.4*1024*1024*8/$DUR/1000 - 140))")
 # в чат (и на выкладку): H.265 из мастера, а не из final.mp4 (без двойного сжатия); hvc1 — играет на iPhone, принимают TikTok и YouTube
 X265=(-c:v libx265 -preset slow -b:v ${VB}k -pix_fmt yuv420p -tag:v hvc1)
+rm -f "$B"/x265.log*   # 040: старая статистика 2-pass → «slice=P but 2pass stats say B» и обрезанный chat.mp4 (25 с вместо 62)
 ffmpeg -y -v error "${VIN[@]}" "${VMAP[@]}" "${X265[@]}" -x265-params pass=1:stats="$B/x265.log":log-level=error -an -f mp4 /dev/null
 ffmpeg -y -v error "${VIN[@]}" "${VMAP[@]}" -map 1:a "${X265[@]}" -x265-params pass=2:stats="$B/x265.log":log-level=error -c:a aac -b:a 128k -movflags +faststart "$B/chat.mp4"
+CD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$B/chat.mp4"); python3 -c "import sys; d,c=$DUR,$CD; sys.exit(0 if abs(d-c)<0.5 else (print(f'⚠ chat.mp4 {c:.1f} с ≠ final {d:.1f} с — перекодировать') or 1))" || exit 1
 ls -la "$E/final.mp4" "$B/chat.mp4"
