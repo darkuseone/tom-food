@@ -43,6 +43,18 @@ def sound(T):
         ('citrus_peel', e('td_peel'), 3), ('zest_spray', e('td_peel', 0.3), -20), *[('tiny_tuk', e('td_count', i * 0.13), -10) for i in range(10)],
         ('quiz_ding', e('td_q'), -12), ('teleport_pop', e('td_sub'), -12), ('sleigh_bells', e('td_sub', 0.2), -14), ('juice_sac_squish', e('td_more'), -4), ('citrus_peel', e('td_more', 0.3), -6),
     ]
+    # монтаж 22.12.2026: у каждой склейки — свой звук по смыслу вставки (ровный мягкий свист под ним)
+    c = lambda n, dt=0.0: E['cut_' + n] + dt
+    for k in [q for q in E if q.startswith('cut_')]: sfx.append(('whip_whoosh', E[k] - 0.06, -19))
+    sfx += [
+        ('paper_whoosh', c('hook1'), -8), ('shimmer', c('hook1', 0.1), -14), ('clock_tick_heavy', c('hook2'), -10), ('clock_tick_heavy', c('hook2', 0.45), -10),
+        ('scroll_unroll', c('book1'), -10), ('bubble_pop_soft', c('book1', 0.25), -8), ('chalk_write', c('book2', 0.05), -10), ('drip_plop', c('book2', 1.0), -12), ('stamp_thud', c('book4', 0.15), -10),
+        ('wood_bonk', c('port1'), -8), ('teleport_pop', c('port1', 0.3), -10), ('wood_bonk', c('port2', 0.45), -8), ('wood_bonk', c('port2', 1.0), -8), ('wood_bonk', c('port2', 1.45), -8),
+        ('goblet_clink', c('port3', 0.05), -10), ('gavel_bang', c('port3', 0.5), -8), ('camera_flash', c('lineup2'), -6), ('stamp_thud', c('barbados1', 1.1), -4), ('paper_whoosh', c('barbados1'), -8),
+        ('knife_tuk', c('barbados3'), -4), ('bird_flutter', c('algeria1'), -12), ('bubble_pop_soft', c('algeria1', 0.3), -8), ('teleport_pop', c('algeria3', 0.1), -8), ('watch_click', c('algeria4'), -4), ('crowd_ooh', c('algeria4', 0.2), -14),
+        ('coin_ring', c('reveal3'), -10), ('tiny_tuk', c('reveal3', 0.2), -8), ('shimmer', c('reveal4'), -14), ('bubbles_burst', c('inside1'), -12), ('knife_chop', c('inside2', 0.1), -14), ('juice_sac_squish', c('inside2', 1.1), -4),
+        ('dust_whoosh', c('today1'), -12), ('steamer_horn', c('today1', 0.4), -20), ('gong_hit', c('today2'), -10), ('coins_pouch', c('today3', 0.3), -6), ('fireworks', c('today3', 0.35), -14), ('bubble_pop_soft', c('button1'), -8),
+    ]
     beds = [('restaurant_loop', E['hk_out'], S1['hook']), ('crickets_loop', S0['book'], S1['book']), ('harbor_loop', S0['port'], S1['port']),
             ('metro_loop', S0['lineup'], S1['lineup']), ('harbor_loop', S0['barbados'], S1['barbados']), ('bazaar_loop', S0['algeria'], S1['algeria']),
             ('space_station_loop', S0['reveal'], S1['reveal']), ('cave_drip_loop', S0['inside'], S1['inside']), ('campfire_loop', S0['today'], DUR)]

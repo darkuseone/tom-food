@@ -63,6 +63,9 @@ def main(ep):
         hc = subprocess.run(['node', str(ROOT / 'tools/hudcheck.cjs'), ep], capture_output=True, text=True, cwd=ROOT, timeout=900).stdout.strip().splitlines()
         hw = [l for l in hc if l.startswith('⚠') or l.startswith('ERR')]
         chk(not hw and any('hudcheck: OK' in l for l in hc), "плашки: не наслаиваются, в кадре, текст влезает (tools/hudcheck.cjs)" + (' — ' + '; '.join(w[2:] for w in hw[:6]) if hw else ''))
+    if (ROOT / 'build' / ep / 'film' / 'index.html').exists() and int(ep[:3]) >= 42:   # 22.12.2026: монтаж — планы меняются каждые 1–3 с (tools/shotcheck.cjs)
+        has = 'SHOTS' in (d / 'scenes.js').read_text(); sc = subprocess.run(['node', str(ROOT / 'tools/shotcheck.cjs'), ep], capture_output=True, text=True, cwd=ROOT, timeout=300).stdout.strip().splitlines() if has else []
+        chk(has and any('shotcheck: OK' in l for l in sc), 'монтаж: план меняется каждые 1–3 с (SHOTS, tools/shotcheck.cjs)' + (' — ' + '; '.join(sc[-6:]) if sc else ' — нет SHOTS'))
     if (ROOT / 'build' / ep / 'film' / 'index.html').exists():   # 14.12.2026: анатомия Тома — руки не удлиняются/не схлопываются (tools/anatomycheck.cjs)
         ac = subprocess.run(['node', str(ROOT / 'tools/anatomycheck.cjs'), ep], capture_output=True, text=True, cwd=ROOT, timeout=600).stdout.strip().splitlines()
         aw = [l for l in ac if l.startswith('⚠') or l.startswith('ERR')]

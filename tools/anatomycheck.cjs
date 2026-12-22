@@ -12,7 +12,7 @@ const puppeteer = require('puppeteer-core'); const path = require('path');
   const res = await p.evaluate((MAX, MIN) => {
     const out = [], dt = 1 / 15, st = {}; let worst = { d: 0 };
     const inTr = t => TRANS.some(q => t >= q.t - q.a - 0.05 && t < q.t + q.b + 0.05);
-    for (let t = 0.05; t < DUR - 0.2; t += dt) { const i = sceneAt(t), name = SC[i][0], u = t - SC[i][1], P = catPose(name, t, u); if (inTr(t) || P.hidden) continue;
+    for (let t = 0.05; t < DUR - 0.2; t += dt) { const i = sceneAt(t), name = SC[i][0], u = t - SC[i][1], P = catPose(name, t, u); if (inTr(t) || P.hidden || (typeof shotAt === 'function' && (shotAt(name, t) || {}).draw)) continue;
       for (const [arm, sh, h] of [['ближняя', [64, -232], P.hand || [82, -138]], ['дальняя', [-64, -232], P.handF || [-82, -140]]]) { const d = Math.hypot(h[0] - sh[0], h[1] - sh[1]), k = name + arm; if (d > worst.d) worst = { d, name, t, arm };
         const bad = d > MAX ? 'long' : d < MIN ? 'short' : null;
         if (bad) { st[k] = st[k] || { t0: t, bad, d, n: 0 }; st[k].n++; st[k].d = bad === 'long' ? Math.max(st[k].d, d) : Math.min(st[k].d, d); st[k].t1 = t; }

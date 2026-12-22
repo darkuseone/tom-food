@@ -3,6 +3,8 @@
  "city": "Мандарин",
  "title": "Мандарин: кто на самом деле мать апельсина",
  "hook": "Апельсин — сын мандарина! Я видел тест ДНК. А кто же мать?",
+ "voice_tempo": 1.18,
+ "cap_align": true,
  "timeline": {
   "scene_gap": 0.05,
   "tail": 0.6,
@@ -106,6 +108,7 @@
   "w_reveal.js",
   "w_inside.js",
   "w_today.js",
+  "cuts.js",
   "w_cover.js"
  ],
  "scenes": [

@@ -22,7 +22,8 @@ const puppeteer = require('puppeteer-core'); const path = require('path');
       const B = HUDB.filter(q => q.a > 0.5 && q.x1 > 0 && q.x0 < 1080 && q.y1 > 0 && q.y0 < 1920);   // целиком за кадром — не видно, не считаем
       for (let i = 0; i < B.length; i++) { const q = B[i];
         const bad = q.x0 < (/СОСТАВ/.test(q.id) ? 39 : 96) || q.x1 > 984 || q.y0 < 250 || q.y1 > 1640 || (q.y1 > 900 && q.x1 > 900 && !/СОСТАВ/.test(q.id));
-        if (bad && !seen.has('E' + q.id)) { seen.add('E' + q.id); out.push(`⚠ ЗА КРАЕМ ${q.id} ${t.toFixed(1)} с (x ${q.x0 | 0}–${q.x1 | 0}, y ${q.y0 | 0}–${q.y1 | 0})`); }
+        const cs = typeof shotAt === 'function' && shotAt(SC[sceneAt(t)][0], t), crop = cs && cs.cam && cs.bare && !cs.draw;   // крупный план: вывески мира обрезаны кадром — это нормально
+        if (bad && !crop && !seen.has('E' + q.id)) { seen.add('E' + q.id); out.push(`⚠ ЗА КРАЕМ ${q.id} ${t.toFixed(1)} с (x ${q.x0 | 0}–${q.x1 | 0}, y ${q.y0 | 0}–${q.y1 | 0})`); }
         for (let j = i + 1; j < B.length; j++) { const r = B[j], ox = Math.min(q.x1, r.x1) - Math.max(q.x0, r.x0), oy = Math.min(q.y1, r.y1) - Math.max(q.y0, r.y0), key = q.id + '|' + r.id;
           if (ox > 8 && oy > 8 && !seen.has(key)) { seen.add(key); out.push(`⚠ НАЛОЖЕНИЕ ${q.id} × ${r.id} ${t.toFixed(1)} с (${ox | 0}×${oy | 0} px)`); } } }
     }

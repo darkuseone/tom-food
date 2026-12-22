@@ -26,8 +26,9 @@ for s in names:
     else: n += 1; k = [f's{n}']
     scenes.append([s, k])
 scenes.append(['button', ['x1']])
-worlds = shared + [f'w_{s}.js' for s in names] + ['w_cover.js']
+worlds = shared + [f'w_{s}.js' for s in names] + ['cuts.js', 'w_cover.js']
 (d / 'episode.json').write_text(json.dumps({'num': ep[:3], 'city': dish, 'title': 'TODO', 'hook': 'TODO', 'timeline': {'scene_gap': 0.05, 'tail': 0.6, 'tunnel': 0.0},
+    'voice_tempo': 1.18, 'cap_align': True,
     'worlds': worlds, 'scenes': scenes}, ensure_ascii=False, indent=1))
 L = {'h1': '[shocked, loud] TODO шок-слово первым', 'h2': '[smug, playful] Отку́сим исто́рию!'}
 for s, k in scenes[1:-1]:
@@ -53,7 +54,7 @@ const EV = {{ h2: LS('h2'), hookEnd: Math.min(2.6, LE('h1') - 0.1) }};
 const SHAKES = [];
 const YEARS = {{}};
 const KEYW = ['историю!', 'откусим!'];
-const DIR = {{}}, WORLD = {{}}, TRANS_IN = {{}};
+const DIR = {{}}, WORLD = {{}}, TRANS_IN = {{}}, SHOTS = {{}};   // SHOTS — монтажный лист, заполняет cuts.js
 const WT = (k, w) => {{ const n = s => s.toLowerCase().replace(/[^а-яёa-z0-9-]/g, ''); const c = CAPS.find(c => c.key === k && c.words.some(x => n(x) === n(w))) || CAPS.find(c => c.key === k && c.words.some(x => n(x).startsWith(n(w)))); return c ? c.t0 : LS(k); }};
 /* карточка рецепта: [строка, когда дописать, когда зачеркнуть, метка ('?' | 'new')]; видно последние 6 */
 const RECIPE = [
@@ -75,6 +76,12 @@ for s, k in scenes[:-1]:
   DIR.button = Object.assign({}, DIR.today, { act: () => [[S0.button, 'grin'], [LF('x1', 0.7), 'wink']], cam: () => { const L = DIR.today.cam().slice(-1)[0]; return [[S0.button, L[1], L[2], L[3]], [DUR, L[1], L[2] + 30, L[3] + 0.04]]; } });   // 14.11.2026: продолжение кадра today без скачка; ПОДПИШИСЬ всплывает поверх
 })();
 """ if s == 'today' else ''))
+(d / 'cuts.js').write_text(f'''/* {ep[:3]} — МОНТАЖНЫЙ ЛИСТ (владелец, 22.12.2026): план меняется по смыслу каждые 1,5–3 с. Образец — episodes/042-mandarin/cuts.js. */
+(() => {{
+  // SHOTS.<сцена> = [{{ t: S0.<сцена> }}, {{ t: EV.<слово> - 0.05, draw: (t, u) => {{ /* вставка на весь экран */ }} }}, {{ t: …, cam: [x0, y0, z0, x1, y1, z1], bare: 1 }}];
+  for (const k in SHOTS) {{ SHOTS[k].sort((a, b) => a.t - b.t); SHOTS[k].forEach((q, i) => {{ if (i) EV['cut_' + k + i] = q.t; }}); }}   // склейки → ev.json → sound.py
+}})();
+''')
 (d / 'w_cover.js').write_text(f"/* Обложка {ep[:3]}: блюдо — герой кадра крупно, Том с реакцией; 2–3 слова; плашка с названием блюда. */\nconst COVER = {{ scene: 'hook', t: 2.0, cam: {{ x: 560, y: 1060, z: 0.4 }}, pose: {{ expr: 'shock', expr2: 'shock', ek: 1, tailUp: true }},\n  title: [['TODO', '#f4e6c8'], ['TODO?!', '#d9482b']], size: 150, ty: 360, badge: '{dish.upper()}', sub: 'история за минуту' }};\n")
 (d / 'sound.py').write_text(f'''"""Звук {ep[:3]} — {dish}: SFX от событий картинки (T.EV из ev.json). SFX: (файл, время, дБ). BEDS: (луп, начало, конец). Новые звуки — tools/sfxbatch.py."""
 

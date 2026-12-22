@@ -15,9 +15,10 @@ def dur(p):
 def main(ep, keys):
     d = ROOT / 'episodes' / ep; vf = ROOT / 'build' / ep / 'vf'; lips = d / 'lips'
     vf.mkdir(parents=True, exist_ok=True); lips.mkdir(exist_ok=True)
+    ej = d / 'episode.json'; tempo = (json.load(open(ej)).get('voice_tempo') if ej.exists() else None) or CFG['tempo']   # темп выпуска (владелец, 22.12.2026: речь быстрее)
     s = CFG['silence']; th = s['threshold_db']
     af = (f"silenceremove=start_periods=1:start_threshold={th}dB:stop_periods=-1:stop_duration={s['inner_pause']}:stop_threshold={th}dB:stop_silence={s['keep']},"
-          f"areverse,silenceremove=start_periods=1:start_threshold={th}dB,areverse,atempo={CFG['tempo']}")
+          f"areverse,silenceremove=start_periods=1:start_threshold={th}dB,areverse,atempo={tempo}")
     L = json.load(open(d / 'lines.json')); dp = d / 'durs.json'
     D = json.load(open(dp)) if dp.exists() else {}
     for k in L:

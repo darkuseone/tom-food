@@ -17,19 +17,19 @@ const puppeteer = require('puppeteer-core'); const path = require('path');
       const sx = x => 540 + (x - c.x) / d, sy = y => 960 + (y - c.y) / d; return { hx: sx(P.x), hy: sy(P.y - 372 * P.s), by: sy(P.y - 200 * P.s), c, d }; };
     let off = null, vPrev = null, lastScene = -1;
     for (let t = 0.05; t < DUR - 0.5; t += dt) {
-      const i = sceneAt(t), name = SC[i][0], u = t - SC[i][1]; if (i !== lastScene) { vPrev = null; lastScene = i; }
+      const i = sceneAt(t), name = SC[i][0], u = t - SC[i][1]; const key = i * 100 + (typeof shotIdx === 'function' ? shotIdx(name, t) : 0); if (key !== lastScene) { vPrev = null; lastScene = key; } const ins = typeof shotAt === 'function' && shotAt(name, t), cutaway = !!(ins && (ins.draw || ins.detail));   // склейка (SHOTS) — не рывок; вставка без Тома — длину держит shotcheck
       const H_ = head(name, t), tr = inTr(t), speak = talking(t);
-      const bad = speak && !tr && (H_.hx < 150 || H_.hx > 930 || H_.hy < 180 || H_.hy > 1660 || H_.by > 1760);
+      const bad = speak && !tr && !cutaway && (H_.hx < 150 || H_.hx > 930 || H_.hy < 180 || H_.hy > 1660 || H_.by > 1760);
       if (bad) { if (!off) off = { t0: t, name, hx: H_.hx, hy: H_.hy }; } else if (off) { if (t - off.t0 > 0.8) out.push(`⚠ ТОМ ВНЕ КАДРА ${off.name} ${off.t0.toFixed(2)}–${t.toFixed(2)} с (голова x ${off.hx | 0}, y ${off.hy | 0})`); off = null; }
-      if (u > dt) { const pc = camFor(name, t - dt), v = Math.hypot(H_.c.x - pc.x, H_.c.y - pc.y) / H_.d + Math.abs(H_.c.z - pc.z) * 1500;
+      if (u > dt && vPrev !== undefined && (typeof shotIdx !== 'function' || shotIdx(name, t - dt) === shotIdx(name, t))) { const pc = camFor(name, t - dt), v = Math.hypot(H_.c.x - pc.x, H_.c.y - pc.y) / H_.d + Math.abs(H_.c.z - pc.z) * 1500;
         if (!tr && u > 0.45 && vPrev != null && (v - vPrev > 22 || v > 45)) out.push(`⚠ РЫВОК камеры ${name} ${t.toFixed(2)} с (${vPrev | 0} → ${v | 0} px/кадр)`); vPrev = v; }
     }
     // 'x'-ключи с 14.11.2026 плавные (easeInOutCubic) — их скорость проверяет РЫВОК
     // ДЁРГАНИЕ (владелец, 14.12.2026: «быстрое приближение — хоп — отдаление — приближение за секунду: выглядит как баг»):
     // по каждому каналу (z / экранные x, y) ищем развороты направления с гистерезисом; два разворота ближе 1.6 с — ⚠ (осознанный наезд — одно направление за сцену, ключи реже 1.2 с)
     for (let si = 0; si < SC.length; si++) { const name = SC[si][0], a = SC[si][1], b = si + 1 < SC.length ? SC[si + 1][1] : DUR;
-      for (const [ch, TH] of [['z', 0.035], ['x', 110], ['y', 110]]) { let dir = 0, hi = null, lo = null, lastT = -9, n = 0;
-        for (let t = a + 0.3; t < Math.min(b, DUR) - 0.1; t += dt) { if (inTr(t)) { dir = 0; hi = lo = null; continue; } const c = camFor(name, t), d = Math.max(0.05, 1 - c.z), v = ch === 'z' ? c.z : ch === 'x' ? c.x / d : c.y / d;
+      for (const [ch, TH] of [['z', 0.035], ['x', 110], ['y', 110]]) { let dir = 0, hi = null, lo = null, lastT = -9, n = 0, sh0 = -9;
+        for (let t = a + 0.3; t < Math.min(b, DUR) - 0.1; t += dt) { const sh1 = typeof shotIdx === 'function' ? shotIdx(name, t) : 0; if (inTr(t) || sh1 !== sh0) { sh0 = sh1; lastT = -9; dir = 0; hi = lo = null; continue; } const c = camFor(name, t), d = Math.max(0.05, 1 - c.z), v = ch === 'z' ? c.z : ch === 'x' ? c.x / d : c.y / d;
           if (hi === null) { hi = lo = v; continue; } hi = Math.max(hi, v); lo = Math.min(lo, v);
           if (dir >= 0 && hi - v > TH) { if (t - lastT < 1.6) n++; lastT = t; dir = -1; hi = lo = v; }
           else if (dir <= 0 && v - lo > TH) { if (t - lastT < 1.6) n++; lastT = t; dir = 1; hi = lo = v; } }
