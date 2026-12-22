@@ -7,8 +7,8 @@ const SAFE = true;                                          // безопасн�
 const CAM_SMOOTH = true;                                    // 19.11.2026: плавная кинокамера — сплайн через ключи, без панч-зумов (lib/direct.js)
 const ENDCARD = true;                                       // владелец 03.11.2026: плашка «ПОДПИШИСЬ» в конце обязательна (тает перед петлёй)
 const LOOP = 0.4;                                           // тест v1: последние 0.4 с перетекают в первый кадр — ролик зацикливается
-const HOOK_LINES = ['TODO', 'TODO?!'];                     // текст-хук первых ~2.5 с, ≤3 слов в строке
-const YR = { hook: ['', ''], book: ['TODO', 'TODO'], port: ['TODO', 'TODO'], lineup: ['TODO', 'TODO'], barbados: ['TODO', 'TODO'], algeria: ['TODO', 'TODO'], reveal: ['TODO', 'TODO'], inside: ['TODO', 'TODO'], today: ['TODO', 'TODO'], button: ['', ''] };
+const HOOK_LINES = ['АПЕЛЬСИН —', 'ЧЕЙ СЫН?!'];                     // текст-хук первых ~2.5 с, ≤3 слов в строке
+const YR = { hook: ['', ''], book: ['1178', 'КИТАЙ'], port: ['XVI ВЕК', 'ЮГ КИТАЯ'], lineup: ['ВЕРСИЯ 1', 'ЛИМОН'], barbados: ['XVIII ВЕК', 'БАРБАДОС'], algeria: ['КОНЕЦ XIX', 'АЛЖИР'], reveal: ['ТЕСТ ДНК', 'ЛАБОРАТОРИЯ'], inside: ['ВНУТРИ', 'КЛЕТКА МАНДАРИНА'], today: ['СЕГОДНЯ', 'ПО МИРУ'], button: ['', ''] };
 const SC = SCN.map(([n, a, b]) => [n, a, b, YR[n][0], YR[n][1]]);
 const S0 = {}, S1 = {}; SC.forEach(s => { S0[s[0]] = s[1]; S1[s[0]] = Math.min(s[2], DUR); });
 const LS = k => VO[k], LE = k => VO[k] + VD[k], LF = (k, f) => VO[k] + VD[k] * f;
@@ -18,14 +18,27 @@ const YEARS = {};
 const KEYW = ['историю!', 'откусим!'];
 const DIR = {}, WORLD = {}, TRANS_IN = {};
 const WT = (k, w) => { const n = s => s.toLowerCase().replace(/[^а-яёa-z0-9-]/g, ''); const c = CAPS.find(c => c.key === k && c.words.some(x => n(x) === n(w))) || CAPS.find(c => c.key === k && c.words.some(x => n(x).startsWith(n(w)))); return c ? c.t0 : LS(k); };
-/* карточка рецепта: [строка, когда дописать, когда зачеркнуть, метка ('?' | 'new')]; видно последние 6 */
+const wtS = (k, w) => { const n = s => s.toLowerCase().replace(/[^а-яёa-z0-9-]/g, ''); const c = CAPS.find(c => c.key === k && c.words.some(x => n(x) === n(w))) || CAPS.find(c => c.key === k && c.words.some(x => n(x).startsWith(n(w)))); if (!c) return LS(k);
+  const i = c.words.findIndex(x => n(x).startsWith(n(w))), L = c.words.map(x => x.length + 1), tot = L.reduce((a, b) => a + b, 0), pre = L.slice(0, i).reduce((a, b) => a + b, 0); return c.t0 + (c.t1 - c.t0) * pre / tot; };
+/* карточка рецепта — «дело об отцовстве»: [строка, когда дописать, когда зачеркнуть, метка] */
 const RECIPE = [
-  // ['ингредиент', WT('s1', 'слово'), null, 'new'],
+  ['отец: мандарин, Китай', wtS('s1', 'Китая.'), null, 'new'],
+  ['1178: книга о 27 сортах', wtS('s1', 'сортов!'), null, 'new'],
+  ['мандарин = «советник» (санскр.)', wtS('s3', '«советник».'), null, 'new'],
+  ['лимон — внук мандарина', wtS('s4', 'внук!'), null, 'new'],
+  ['грейпфрут — сын апельсина', wtS('s5', 'апельсина!'), null, 'new'],
+  ['клементин — и сын, и внук', wtS('s6', 'дед!'), null, 'new'],
+  ['★ мать апельсина — помело', wtS('s7', 'помело!'), null, 'new'],
+  ['клементин: 1/5 генов — помело', wtS('s8', 'пятая'), null, 'new'],
 ];
-/* шкала ингредиентов слева (17.11.2026, engine/core.js ingrStrip; docs/ref-api.md §Инфографика) — раскомментировать: [иконка, подпись, появилась, зачёркнута|null, эпоха]
+/* шкала «СЕМЬЯ»: отец → подозреваемые (зачёркиваются с алиби) → мать */
 const INGR = [
-  ['beet', 'свёкла', WT('s2', 'свёкла'), null, 'XVIII'],
-  ['kvas', 'квас', WT('s1', 'квас'), WT('s4', 'томат'), ''],
+  [INGR_C42_F('mandarin'), 'отец', wtS('s1', 'Отец'), null, ''],
+  [INGR_C42_F('lemon'), 'лимон?', wtS('s4', 'Лимон?'), wtS('s4', 'внук!'), 'МАТЬ?'],
+  [INGR_C42_F('grapefruit'), 'грейпфрут?', wtS('s5', 'Грейпфрут?'), wtS('s5', 'апельсина!'), ''],
+  [INGR_C42_F('clementine'), 'клементин?', wtS('s6', 'Клементин?'), wtS('s6', 'дед!'), ''],
+  [INGR_C42_F('pomelo'), 'помело!', wtS('s7', 'помело!'), null, 'МАТЬ'],
+  [INGR_C42_F('orange'), 'сын', wtS('s7', 'помело!') + 0.5, null, ''],
 ];
-const INGR_OPT = { from: S0.<вторая сцена> };   // необязательно
-   инфо-плашка «было → стало»: в DIR.<сцена> — hud: t => infoPlate(t, t0, t1, { kind: 'swap', title: 'КИСЛИНКА', a: 'КВАС', b: 'ТОМАТ', ia: 'kvas', ib: 'tomato', tb }) */
+function INGR_C42_F(k) { return (s, t) => INGR_C42.m(k)(s, t); }
+const INGR_OPT = { from: S0.book + 0.1, title: 'СЕМЬЯ' };

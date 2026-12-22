@@ -1,34 +1,60 @@
-/* ВЫПУСК — `port`: «TODO реплика s2». Что видно: 3–4 плана (фон lay 14–30, середина 3–5 с людьми через human(), стол/пол lay 1.2–1.6, Том lay 1, передний план 0.5–0.9).
-   По словам: TODO (событие на каждое ключевое слово). Переход В сцену: TODO (физический, кухонный, не повторять в ролике и не брать из прошлого выпуска — docs/dishes.md).
-   Раскладка кадра (SAFE): карточка рецепта x 96–470, y 336–700 — туда ничего важного; субтитры y≈1580; важное — в x 96–880 ниже y 900; Том ≈ x 560–800, y 1700–1780, s 1.1–1.2. */
+/* 042 — `port`: «А имя дали европейцы: мандаринами они звали китайских чиновников. А слово — из санскрита: „советник“. У тебя на столе — килограмм советников!»
+   Порт на юге Китая, закат: каракка с красными крестами на парусах, джонки, рынок на пристани. Слева — чиновник эпохи Мин в чёрной шапке с «крыльями»;
+   Том — европеец-мореход: на «чиновников» снимает шляпу в поклоне, на мандаринах на весах вырастают такие же шапки; плашка-цепочка
+   mantrin → menteri → mandarim; на «килограмм» гиря плюхается, чаша с «советниками» подпрыгивает, все в шапках кивают.
+   Свет: закатное солнце справа за парусом, фонарь лавки — второй. Переход В сцену: капля туши падает и расплывается кляксой — в кляксе порт. */
 (() => {
-  EV.port_a = wtw('s2', 'TODO');                                  // время слова (wtw — точнее, WT — начало фрагмента субтитра)
-  SHAKES.push([EV.port_a + 0.1, 0.2, 8]);
-  KEYW.push('TODO');                                                // ровно как в субтитре, с пунктуацией: 'курицу!'
-
-  function back(t) {                                                // дальний план: небо/стена, окна, вывески
-    vgrad(-600, 1600, ['#2a1a10', '#6a4a30', '#8a6a48']);
+  EV.pt_euro = wtw('s2', 'европейцы:'); EV.pt_mand = wtw('s2', 'мандаринами'); EV.pt_off = wtw('s2', 'чиновников.'); EV.pt_skr = wtw('s3', 'санскрита:'); EV.pt_sov = wtw('s3', '«советник».'); EV.pt_table = wtw('s3', 'столе'); EV.pt_kg = wtw('s3', 'килограмм'); EV.pt_nod = wtw('s3', 'советников!');
+  SHAKES.push([EV.pt_kg + 0.05, 0.22, 7]); KEYW.push('чиновников.', '«советник».', 'советников!');
+  const hatK = t => popK(t, EV.pt_off, 0.4), dip = t => t < EV.pt_kg ? 0 : Math.exp(-(t - EV.pt_kg) * 3) * Math.cos((t - EV.pt_kg) * 13);
+  function wing(r, t, k = 1) {                                              // шапка ушамао с «крыльями» (для фруктов)
+    push(0, -r * 0.8, k); rect(-r * 0.52, -r * 0.34, r * 1.04, r * 0.36, { wash: '#16161e', washA: 1, w: 2, col: '#000000' }); blob([[-r * 0.36, -r * 0.32], [-r * 0.26, -r * 0.72], [r * 0.26, -r * 0.72], [r * 0.36, -r * 0.32]], { wash: '#24242e', washA: 1, w: 2, col: '#000000' }); for (const s of [-1, 1]) blob([[s * r * 0.5, -r * 0.2], [s * r * 1.1, -r * 0.32 + Math.sin(t * 7) * r * 0.05], [s * r * 1.2, -r * 0.14], [s * r * 0.5, -r * 0.06]], { wash: '#24242e', washA: 1, w: 1.8, col: '#000000' }); pop();
   }
-  function mid(t) {                                                 // люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'down|up|point|hips|hold|wave|swing', prop, seed, flip: -1, look, beard, hat });
+  function sea(t) {                                                         // закат, море, острова, флот джонок
+    vgrad(-700, 1000, ['#2a3a6a', '#8a4a78', '#f0784a', '#ffc860']); for (let i = 0; i < 6; i++) { const r = rng(43500 + i); blob(ellPts(-300 + i * 340 + r() * 90, 360 + r() * 330, 210 + r() * 90, 24 + r() * 18, 0, 0, 10), { wash: i % 2 ? '#ffb070' : '#d0607a', washA: 0.6, line: false, key: 43501 + i }); } glow(790, 800, 330, 'rgba(255,214,130,1)', 0.35); ell(790, 800, 96, 96, { wash: '#fff0b0', washA: 1, line: false });
+    for (let j = 0; j < 2; j++) blob([[-600, 900], [-300, 760 + j * 50], [0, 830], [240, 720 + j * 70], [520, 860], [900, 850], [1300, 760 + j * 40], [1800, 900]], { wash: j ? '#6a4068' : '#9a5a78', washA: 0.9, line: false, key: 43510 + j }); const s = rect(-700, 880, 2600, 500, { wash: '#3a5a84', washA: 1, line: false, key: 43514 }); shadeG(s.path, 0, 1300, 0, 880, '#12284a', 0.7);
+    for (let i = 0; i < 30; i++) { const r = rng(43520 + i), y = 890 + r() * 280, w = 30 + r() * 80, x = 790 + (r() - 0.5) * (y - 850) * 2.2 + Math.sin(t * 2 + i) * 8; pencil([[x - w / 2, y], [x + w / 2, y]], { w: 4, col: '#ffd890', a: 0.75, pass2: false }); }
+    for (let i = 0; i < 3; i++) { push(-80 + i * 270 + Math.sin(t * 0.6 + i) * 8, 940 + i * 14, 0.6 + i * 0.08); blob([[-80, 0], [-60, 24], [60, 24], [90, -10]], { wash: '#3a2030', washA: 1, w: 1.6 }); poly([[-34, -4], [-24, -130], [40, -108], [34, -4]], { wash: '#8a3a3a', washA: 1, w: 1.8, col: '#2a0a10' }); for (let k = 0; k < 4; k++) pencil([[-32 + k * 2, -26 - k * 26], [35, -24 - k * 22]], { w: 1.6, col: '#2a0a10', pass2: false }); pop(); }
   }
-  function table(t) {                                               // стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь
-    rect(-300, 1340, 1700, 700, { wash: '#6a4a2a', washA: 1, w: 3, col: '#1a0a04', key: 9000 });
+  function carrack(t) {                                                     // герой-корабль: каракка с резной кормой, крестами на парусах, вымпелом
+    const bob = Math.sin(t * 1.1) * 6; push(760, 1130 + bob, 1.25, Math.sin(t * 0.9) * 0.012); for (const [x, h, w] of [[-150, 480, 190], [30, 560, 230], [180, 420, 150]]) { pencil([[x, 0], [x, -h]], { w: 13, col: '#3a2010', pass2: false }); for (let j = 0; j < 2; j++) { const y = -h + 60 + j * 190, ww = w * (0.7 + j * 0.3); const sl = blob([[x - ww / 2, y], [x + ww / 2, y], [x + ww / 2 + 18, y + 90], [x + ww / 2 - 6, y + 160], [x - ww / 2 + 6, y + 160], [x - ww / 2 + 18, y + 80]], { wash: '#f8ead0', washA: 1, w: 2.4, col: '#4a3418', key: 43540 + x + j }); shadeG(sl.path, x - ww / 2, 0, x + ww / 2, 0, '#c88a5a', 0.55); if (j === 1 || x === 30) { pencil([[x + 8, y + 30], [x + 10, y + 136]], { w: 20, col: '#c8281a', pass2: false }); pencil([[x - 40, y + 80], [x + 58, y + 80]], { w: 20, col: '#c8281a', pass2: false }); } pencil([[x - ww / 2 - 10, y], [x + ww / 2 + 10, y]], { w: 7, col: '#3a2010', pass2: false }); } poly([[x, -h], [x + 70 + Math.sin(t * 6) * 10, -h + 14], [x, -h + 30]], { wash: '#c8281a', washA: 1, w: 1.8, col: '#4a0a04' }); }
+    for (let i = 0; i < 9; i++) pencil([[-260 + i * 60, -20], [30, -540]], { w: 1.4, col: '#2a180a', a: 0.6, pass2: false }); const hl = blob([[-330, -70], [-260, 60], [-150, 110], [170, 110], [270, 40], [320, -150], [240, -150], [210, -40], [-200, -30], [-230, -100]], { wash: '#7a4220', washA: 1, w: 3, col: '#1e0c04', key: 43550 }); shadeG(hl.path, 0, 110, 0, -80, '#2a0e04', 0.65); hatch(hl.path, hl.bb, { gap: 12, a: 0.25, col: '#2a0e04', ang: 0.03, key: 43551, w: 1.6 }); for (let i = 0; i < 7; i++) { rect(-190 + i * 58, 10, 26, 24, { wash: '#1a0a04', washA: 1, w: 2, col: '#e8b53a' }); } pencil([[-250, -20], [220, -34]], { w: 8, col: '#e8b53a', pass2: false }); pop();
+  }
+  function quay(t) {                                                        // лавки с навесами, фонарь, толпа: грузчик, торговка, матрос
+    const g = rect(-700, 1290, 2600, 700, { wash: '#a87a52', washA: 1, w: 2.4, col: '#2a180a', key: 43560 }); shadeG(g.path, 0, 1700, 0, 1290, '#4a2814', 0.6); for (let i = 0; i < 24; i++) pencil([[-700 + i * 110, 1290], [-820 + i * 124, 2000]], { w: 2.4, col: '#5a3820', a: 0.7, pass2: false });
+    push(150, 1300, 1); for (const x of [-150, 150]) pencil([[x, 0], [x, -420]], { w: 13, col: '#5a2a18', pass2: false }); const rf = poly([[-220, -400], [220, -400], [170, -500], [-170, -500]], { wash: '#2a6a62', washA: 1, w: 3, col: '#08241e', key: 43566 }); shadeG(rf.path, 0, -400, 0, -500, '#08302a', 0.5); for (let i = 0; i < 9; i++) blob([[-220 + i * 49, -402], [-196 + i * 49, -372], [-171 + i * 49, -402]], { wash: i % 2 ? '#f0dca8' : '#c8402a', washA: 1, w: 1.6, col: '#3a1408' }); pop();
+    human(560, 1390, 0.95, t, { body: '#c8a868', legs: '#4a5a6a', hair: '#14100e', face: t > EV.pt_nod ? 'grin' : 'smile', armL: 'up', armR: 'hold', seed: 43580 }); push(500, 1110, 1); blob([[-52, 0], [52, 0], [40, 56], [-40, 56]], { wash: '#c89a54', washA: 1, w: 2, col: '#4a2c0a' }); mandPile(0, 6, 16, 3, t, { key: 43584 }); pop();
+    human(950, 1380, 1.05, t, { body: '#3a4a7a', trim: '#d8c080', legs: '#c8b088', hair: '#a86a2a', beard: 'short', face: t > EV.pt_off ? 'shock' : 'talk', armL: 'point', armR: 'hips', seed: 43590, hat: 'cap', hatCol: '#a83a2a' });
+  }
+  function official(t) {                                                    // чиновник Мин: красный халат, нагрудник с журавлём, шапка с крыльями; кивает на «чиновников»
+    const bow = t > EV.pt_off && t < EV.pt_off + 1 ? Math.sin(clamp((t - EV.pt_off)) * 3.14) * 0.12 : 0; push(342, 1452, 1.32, bow); human(0, 0, 1, t, { body: '#c42a24', bodyD: '#5a0c0c', long: true, belt: '#2a5a8a', hair: '#14100e', beard: 'long', face: t > EV.pt_kg ? 'shock' : t > EV.pt_off ? 'smile' : 'calm', armL: 'hold', armR: t > EV.pt_sov - 0.1 && t < EV.pt_table ? 'point' : 'hold', seed: 43600 });
+    rect(-28, -206, 56, 54, { wash: '#1e4a7a', washA: 1, w: 2.4, col: '#e8b53a' }); pencil(spline([[-18, -164], [0, -188], [18, -176]], false, 5), { w: 5, col: '#ffffff', pass2: false }); ell(14, -190, 5, 5, { wash: '#ffffff', washA: 1, line: false }); push(0, -290, 1); rect(-36, -34, 72, 26, { wash: '#14141c', washA: 1, w: 2, col: '#000000' }); blob([[-28, -32], [-20, -62], [20, -62], [28, -32]], { wash: '#24242e', washA: 1, w: 2, col: '#000000' }); for (const s of [-1, 1]) blob([[s * 34, -28], [s * 92, -34 + Math.sin(t * 5) * 4], [s * 100, -20], [s * 34, -16]], { wash: '#24242e', washA: 1, w: 2, col: '#000000' }); pop(); pop();
+  }
+  function scales(t) {                                                      // герой-предмет: весы с чашей «советников» и гирей 1 КГ
+    const d = dip(t) * 26, on = t > EV.pt_kg; push(400, 1500, 1); const b = poly([[-90, 40], [90, 40], [60, 0], [-60, 0]], { wash: '#c8902a', washA: 1, w: 3, col: '#3a2004', key: 43620 }); shadeG(b.path, 90, 0, -50, 0, '#6a3e08', 0.6); pencil([[0, 4], [0, -230]], { w: 20, col: '#c8902a', pass2: false }); pencil([[-4, 0], [-4, -226]], { w: 5, col: '#ffe08a', pass2: false }); ell(0, -236, 18, 18, { wash: '#e8b53a', washA: 1, w: 2.4, col: '#3a2004' });
+    const a = on ? -0.03 + dip(t) * 0.1 : 0.1; push(0, -226, 1, a); pencil([[-190, 0], [190, 0]], { w: 13, col: '#c8902a', pass2: false }); pop(); const lx = -186, ly = -226 - Math.sin(a) * 190, rx = 186, ry = -226 + Math.sin(a) * 190;
+    for (const [x, y, k] of [[lx, ly, 0], [rx, ry, 1]]) { for (const s of [-1, 1]) pencil([[x, y], [x + s * 86, y + 128]], { w: 2.6, col: '#5a3a08', pass2: false }); const c = blob([[x - 100, y + 126], [x + 100, y + 126], [x + 62, y + 168], [x - 62, y + 168]], { wash: '#d8a03a', washA: 1, w: 2.6, col: '#3a2004', key: 43630 + k }); shadeG(c.path, x + 100, 0, x - 60, 0, '#6a3e08', 0.5); }
+    const nod = i => t > EV.pt_nod ? Math.sin(t * 9 + i) * 0.14 : 0; [[-46, 98, 38], [44, 98, 38], [0, 38, 36]].forEach(([x, y, r], i) => { push(lx + x, ly + y - (on ? Math.max(0, d) : 0), 1, nod(i)); citrus(0, 0, r, t, { leaf: hatK(t) > 0.1 ? 0 : 1, stem: 0, face: t > EV.pt_kg ? 'grin' : t > EV.pt_off ? 'smug' : 'smile', look: [0.4, 0], key: 43640 + i * 5 }); if (t > EV.pt_off) wing(r, t, hatK(t)); pop(); });
+    if (on) { const q = clamp((t - EV.pt_kg) / 0.12); push(rx, ry + 128 - (1 - q) * 220, 1); const w = blob([[-40, 0], [-46, -52], [-26, -70], [26, -70], [46, -52], [40, 0]], { wash: '#4a4e5a', washA: 1, w: 2.6, col: '#0a0c12' }); metalG(w.path, -14, -50, 80, '#a8b0c0', '#4a4e5a', '#1a1c24', 0.8); ell(0, -78, 15, 12, { wash: 'rgba(0,0,0,0)', washA: 0, w: 7, col: '#3a3e4a' }); txt('1 КГ', 0, -18, 32, { font: 'Osw', col: '#ffe8b0', align: 'center' }); pop(); } pop();
+  }
+  function front(t) {                                                       // прилавок с ящиком, бухта каната, фонарь
+    push(150, 1690, 1.15); const c = rect(-190, -90, 330, 190, { wash: '#9a6a3a', washA: 1, w: 3, col: '#2a1606', key: 43660 }); shadeG(c.path, 0, 100, 0, -90, '#3a1c08', 0.5); for (let i = 0; i < 3; i++) pencil([[-190, -44 + i * 52], [140, -46 + i * 52]], { w: 3, col: '#2a1606', pass2: false }); mandPile(-30, -84, 38, 3, t, { key: 43670 }); pop();
+    push(960, 420, 1.2, Math.sin(t * 1.2) * 0.05); pencil([[0, -400], [0, -60]], { w: 5, col: '#1a0a04', pass2: false }); const l = ell(0, 0, 66, 76, { wash: '#f0563a', washA: 1, w: 3, col: '#4a0a06' }); shadeG(l.path, -60, 0, 60, 0, '#8a180c', 0.5); for (const q of [-34, 0, 34]) pencil(spline([[q * 0.6, -72], [q * 1.4, 0], [q * 0.6, 72]], false, 5), { w: 2.4, col: '#ffd07a', pass2: false }); pop();
   }
   WORLD.port = (t, u, cat) => {
-    lay(16, () => { back(t); }); lay(3.6, () => { mid(t); });
-    lay(1.3, () => { table(t); });
-    lay(1, () => { cat(); });
-    lay(0.7, () => { /* ПЕРЕДНИЙ ПЛАН (обязательно, скил scene §Детализация): край утвари, травы, пар, занавеска у края кадра */ });
-    // атмосфера: haze()/motes()/rays()/glow() — минимум 2 приёма; 20+ мелких предметов эпохи; без пустых плоских стен
+    lay(20, () => { sea(t); haze('#ff9a70', 0.05); }); lay(6, () => { carrack(t); haze('#e88a60', 0.05); }); lay(3, () => { quay(t); }); lay(1.5, () => { official(t); });
+    lay(1, () => { lightPool(560, 1640, 480, 90, 'rgba(255,190,110,1)', 0.35); cat(); castShadow(740, 1665, 250, 190, -0.8, 0.32); scales(t); }); lay(0.7, () => { front(t); });
+    scr(() => { shaft(980, 560, 260, 1300, 0.7, 'rgba(255,200,120,1)', 0.13); }); motes(16, [150, 450, 950, 1500], '#ffe0a0', t, 43690, { sp: 0.35, vx: 14, sz: 2.4, a: 0.5, wob: 18 }); moodDark(570, 1080, 560, 1280, '#1c1038', 0.45);
   };
   DIR.port = {
-    outfit: 'chef', light: { side: -1, rim: '#ffd0a0' }, grade: ['#ff9050', 0.1],
-    act: () => [[S0.port, 'talk'], [EV.port_a, 'shock']],         // эмоции: neutral talk shock awe smug sideeye annoyed grin laugh scared cold proud suspicious wink
-    pose: (t, u, b) => Object.assign(b, { x: 760, y: 1740, s: 1.2, flip: true, look: [0.5, 0], hand: [100, -260], handF: [-90, -220] }),
-    // afterCat: (t, u, P) => { /* рисовать у лапы: x = P.x ∓ hand[0]*P.s (минус при flip), y = P.y + hand[1]*P.s */ },
-    cam: () => [[S0.port, 560, 1100, 0.2], [EV.port_a, 600, 1000, 0.3, 'x'], [S1.port, 620, 1000, 0.34]]
+    outfit: 'seaM', light: { side: 1, rim: '#ffc070' }, grade: ['#ff8a50', 0.06], act: () => [[S0.port, 'talk'], [EV.pt_euro, 'proud'], [EV.pt_mand, 'sideeye'], [EV.pt_off, 'grin'], [EV.pt_skr - 0.3, 'talk'], [EV.pt_sov, 'smug'], [EV.pt_table - 0.3, 'suspicious'], [EV.pt_kg, 'shock'], [EV.pt_nod, 'laugh']],
+    pose: (t, u, b) => { const bow = t > EV.pt_off - 0.1 && t < EV.pt_off + 0.9, tk = t > EV.pt_skr - 0.4 && t < EV.pt_table, kg = t > EV.pt_kg - 0.3; return Object.assign(b, { x: 732, y: 1650, s: 1.13, flip: true, look: kg ? [-0.9, 0.5] : tk ? [0, 0] : [-0.8, 0], hand: kg ? [140, t < EV.pt_kg ? -330 : -200] : tk ? [128, -290 + Math.sin(t * 6) * 14] : bow ? [90, -180] : [140, -260], handF: bow ? [-60, -150] : kg ? [-130, -300] : [-105, -185], tilt: bow ? 0.14 : 0, prop: tk ? 'mandP' : null, tailUp: kg, squash: t > EV.pt_kg && t < EV.pt_kg + 0.2 ? 0.05 : 0 }); },
+    hud: t => infoPlate(t, EV.pt_skr - 0.05, EV.pt_table + 0.1, { kind: 'list', title: 'ОТКУДА СЛОВО', rows: [['mantrin', 'санскрит', '#e8902a'], ['menteri', 'малайский', '#2f8a5a'], ['mandarim', 'португальский', '#c8281a']] }),
+    cam: () => [[S0.port, 560, 1080, 0.18], [EV.pt_off, 565, 1100, 0.23], [EV.pt_sov, 575, 1110, 0.26], [EV.pt_kg, 565, 1130, 0.29], [S1.port, 560, 1140, 0.31]]
   };
-  TRANS_IN.port = { a: 0.15, b: 0.45, runA: 1, fx(k, t, A, B) {    // A — прошлая сцена, B — эта; k 0→1
-    drawBuf(A, 1, 540, 960); inCircle(540, 960, k * 1200, () => drawBuf(B, 1, 540, 960));
+  TRANS_IN.port = { a: 0.15, b: 0.55, runA: 1, fx(k, t, A, B) {            // капля туши падает и расплывается кляксой
+    drawBuf(A, 1, 540, 960); if (k < 0.22) { scr(() => { const y = lerp(-60, 960, (k / 0.22) ** 2); blob([[540, y - 90], [580, y - 10], [540, y + 34], [500, y - 10]], { wash: '#12100e', washA: 1, line: false }); }); return; } const e = sm((k - 0.22) / 0.78), R = e * 1450;
+    const mk = m => { const P = new Path2D(); for (let i = 0; i <= 90; i++) { const a = i / 90 * 6.283, rr = R * m * (1 + 0.1 * Math.sin(a * 5 + 1) + 0.07 * Math.sin(a * 11 + 2) + 0.05 * Math.sin(a * 23)); i ? P.lineTo(540 + Math.cos(a) * rr, 960 + Math.sin(a) * rr) : P.moveTo(540 + Math.cos(a) * rr, 960 + Math.sin(a) * rr); } P.closePath(); return P; };
+    scr(() => { ctx.fillStyle = '#12100e'; ctx.fill(mk(1)); for (let i = 0; i < 18; i++) { const r = rng(43700 + i), a = r() * 6.283, d = R * (1.12 + r() * 0.3); ell(540 + Math.cos(a) * d, 960 + Math.sin(a) * d, 8 + r() * 26, 8 + r() * 22, { wash: '#12100e', washA: 1, line: false }); } }); inPath(mk(0.84), () => drawBuf(B, 1, 540, 960));
   } };
 })();

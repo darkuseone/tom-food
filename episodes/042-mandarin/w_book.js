@@ -1,34 +1,61 @@
-/* ВЫПУСК — `book`: «TODO реплика s1». Что видно: 3–4 плана (фон lay 14–30, середина 3–5 с людьми через human(), стол/пол lay 1.2–1.6, Том lay 1, передний план 0.5–0.9).
-   По словам: TODO (событие на каждое ключевое слово). Переход В сцену: TODO (физический, кухонный, не повторять в ролике и не брать из прошлого выпуска — docs/dishes.md).
-   Раскладка кадра (SAFE): карточка рецепта x 96–470, y 336–700 — туда ничего важного; субтитры y≈1580; важное — в x 96–880 ниже y 900; Том ≈ x 560–800, y 1700–1780, s 1.1–1.2. */
+/* 042 — `book`: «Отец — из Китая. В 1178-м о его родне пишут целую книгу: 27 сортов!»
+   Павильон в мандариновом саду под Вэньчжоу, утро, туман на реке: Том-книжник с кистью; на столе позирует отец-мандарин в шапочке учёного;
+   за спиной свиток «ЦЗЮЙ ЛУ»: на «27» в клетках один за другим выскакивают 27 сортов, на «сортов!» — красная печать.
+   Мальчик с корзиной, служанка с чайником, старик-садовник; главный свет — солнце слева из проёма, второй — нефритовая тень сада.
+   Переход В сцену: спираль кожуры раскручивается от центра — внутри витков уже сад. */
 (() => {
-  EV.book_a = wtw('s1', 'TODO');                                  // время слова (wtw — точнее, WT — начало фрагмента субтитра)
-  SHAKES.push([EV.book_a + 0.1, 0.2, 8]);
-  KEYW.push('TODO');                                                // ровно как в субтитре, с пунктуацией: 'курицу!'
-
-  function back(t) {                                                // дальний план: небо/стена, окна, вывески
-    vgrad(-600, 1600, ['#2a1a10', '#6a4a30', '#8a6a48']);
+  EV.bk_dad = wtw('s1', 'Отец'); EV.bk_china = wtw('s1', 'Китая.'); EV.bk_write = wtw('s1', 'пишут'); EV.bk_book = wtw('s1', 'книгу:'); EV.bk_27 = wtw('s1', '27'); EV.bk_seal = wtw('s1', 'сортов!') + 0.1;
+  SHAKES.push([EV.bk_seal + 0.05, 0.16, 5]); KEYW.push('1178-м', '27', 'сортов!');
+  const HX = 706, HY = 640;
+  function sky(t) {                                                         // утро: солнце, слоистые горы, река, джонка, журавли
+    vgrad(-700, 1100, ['#8ab8b0', '#cfe0c0', '#ffe8b8', '#ffd890']); glow(250, 520, 300, 'rgba(255,236,170,1)', 0.35); ell(250, 520, 70, 70, { wash: '#fff6d0', washA: 1, line: false });
+    for (let j = 0; j < 4; j++) { const r = rng(43100 + j), P = [[-700, 1100]]; for (let i = 0; i <= 14; i++) P.push([-700 + i * 180, 620 + j * 90 - Math.abs(Math.sin(i * 1.3 + j * 2)) * (190 - j * 34) - r() * 40]); P.push([1900, 1100]); const m = blob(P, { wash: ['#9cc0b4', '#78a89c', '#548c80', '#357064'][j], washA: 0.92, line: false, key: 43101 + j }); shadeG(m.path, 0, 1000, 0, 560, '#eaf0d0', 0.45); }
+    const w = rect(-700, 960, 2600, 260, { wash: '#a8d0c4', washA: 1, line: false }); shadeG(w.path, 0, 1200, 0, 960, '#4a8478', 0.5); for (let i = 0; i < 20; i++) { const r = rng(43110 + i), x = -500 + r() * 2100, y = 985 + r() * 170; pencil([[x + Math.sin(t + i) * 10, y], [x + 60 + r() * 90, y]], { w: 2.4, col: '#fff8dc', a: 0.7, pass2: false }); }
+    push(420 + u0(t) * 30, 1010, 0.9); blob([[-90, 0], [-70, 26], [70, 26], [100, -8], [40, 4]], { wash: '#5a3a22', washA: 1, w: 2, col: '#1a0e06' }); for (let i = 0; i < 2; i++) { const s = poly([[-46 + i * 60, -4], [-40 + i * 60, -120], [14 + i * 56, -104], [10 + i * 58, -4]], { wash: '#c86a3a', washA: 1, w: 2, col: '#4a1a08' }); for (let k = 0; k < 4; k++) pencil([[-44 + i * 60, -24 - k * 24], [12 + i * 58, -22 - k * 21]], { w: 1.6, col: '#5a2408', pass2: false }); } pop();
+    for (let i = 0; i < 5; i++) { const x = ((t * 46 + i * 130) % 1500) - 200, y = 420 + i * 28 + Math.sin(t * 2 + i) * 8, f = Math.sin(t * 7 + i) * 12; pencil([[x - 26, y - f], [x, y], [x + 26, y - f]], { w: 4, col: '#fffdf4', pass2: false }); }
   }
-  function mid(t) {                                                 // люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'down|up|point|hips|hold|wave|swing', prop, seed, flip: -1, look, beard, hat });
+  const u0 = t => clamp((t - S0.book) / 7);
+  function garden(t) {                                                      // сад: деревья с плодами, садовник на лестнице, мальчик с корзиной
+    const g = rect(-700, 1210, 2600, 700, { wash: '#7a9a4a', washA: 1, line: false, key: 43130 }); hatch(g.path, g.bb, { gap: 13, a: 0.2, col: '#2f5a24', ang: 1.4, key: 43131, w: 1.6 }); mandTree(150, 1290, 1.25, t, { key: 43140, n: 15 }); mandTree(980, 1300, 1.35, t, { key: 43160, n: 15 }); mandTree(520, 1240, 0.8, t, { key: 43180, n: 10 });
+    pencil([[300, 1330], [330, 960]], { w: 9, col: '#8a6238', pass2: false }); pencil([[360, 1330], [372, 960]], { w: 9, col: '#8a6238', pass2: false }); for (let i = 0; i < 7; i++) pencil([[304 + i * 4, 1300 - i * 50], [362 + i * 2, 1300 - i * 50]], { w: 6, col: '#8a6238', pass2: false });
+    human(338, 1170, 0.8, t, { body: '#4a6a8a', legs: '#e0d4b8', hair: '#d8d8d8', beard: 'long', face: t > EV.bk_27 ? 'shock' : 'smile', armL: 'up', armR: 'hold', seed: 43190 });
   }
-  function table(t) {                                               // стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь
-    rect(-300, 1340, 1700, 700, { wash: '#6a4a2a', washA: 1, w: 3, col: '#1a0a04', key: 9000 });
+  function people(t) {                                                      // мальчик с корзиной мандаринов и служанка с чайником
+    human(436, 1400, 0.82, t, { body: '#c8543a', trim: '#e8c060', legs: '#e8dcc0', hair: '#1a1410', face: t > EV.bk_27 ? 'grin' : 'smile', armL: 'hold', armR: 'hold', seed: 43200 }); push(436, 1296, 1); blob([[-50, 0], [50, 0], [38, 48], [-38, 48]], { wash: '#c89a54', washA: 1, w: 2, col: '#4a2c0a' }); for (let i = 0; i < 5; i++) pencil([[-44 + i * 22, 2], [-34 + i * 17, 46]], { w: 1.6, col: '#6a4418', pass2: false }); mandPile(0, 6, 15, 3, t, { key: 43210 }); pop();
+    human(940, 1400, 1.05, t, { body: '#5a9a86', long: true, trim: '#f0e0b0', hair: '#14100e', face: t > EV.bk_seal ? 'shock' : 'calm', armL: 'hold', armR: 'hold', seed: 43220, flip: -1 }); push(940, 1396 - 320, 1); ell(0, -8, 24, 18, { wash: '#14100e', washA: 1, line: false }); pencil([[-34, -14], [34, -2]], { w: 4, col: '#e8b53a', pass2: false }); pop();
+  }
+  function pavilion(t) {                                                    // колонны, резной карниз, фонари, занавес из бамбука
+    for (const x of [-10, 1010]) { const c = rect(x - 34, 100, 68, 1400, { wash: '#a83224', washA: 1, w: 3, col: '#2a0806', key: 43230 + x }); shadeG(c.path, x + 34, 0, x - 20, 0, '#3a0a08', 0.6); rect(x - 46, 1440, 92, 60, { wash: '#8a8a80', washA: 1, w: 2.4, col: '#2a2a26' }); }
+    const b = rect(-300, 250, 1700, 74, { wash: '#1f6a5a', washA: 1, w: 3, col: '#06241e', key: 43236 }); shadeG(b.path, 0, 324, 0, 250, '#06302a', 0.5); for (let i = 0; i < 17; i++) { const x = -280 + i * 100; poly([[x, 287], [x + 32, 262], [x + 64, 287], [x + 32, 312]], { wash: '#e8b53a', washA: 1, w: 1.8, col: '#5a3a08' }); ell(x + 32, 287, 8, 8, { wash: '#c8342a', washA: 1, line: false }); } for (let i = 0; i < 34; i++) poly([[-300 + i * 50, 324], [-262 + i * 50, 324], [-281 + i * 50, 352]], { wash: i % 2 ? '#c8342a' : '#e8d8a8', washA: 1, w: 1.2, col: '#2a0806' });
+    for (const [x, k] of [[560, 0], [900, 1]]) { push(x, 352, 0.8, Math.sin(t * 1.3 + k * 2) * 0.05); pencil([[0, 0], [0, 40]], { w: 3, col: '#2a0806', pass2: false }); const l = ell(0, 92, 48, 54, { wash: '#e0402a', washA: 1, w: 2.4, col: '#4a0a06' }); shadeG(l.path, 48, 0, -30, 0, '#7a140a', 0.5); for (const q of [-24, 0, 24]) pencil(spline([[q * 0.6, 40], [q * 1.3, 92], [q * 0.6, 144]], false, 5), { w: 1.6, col: '#ffcf7a', pass2: false }); rect(-22, 34, 44, 10, { wash: '#e8b53a', washA: 1, w: 1.4 }); pencil([[0, 146], [0, 190]], { w: 5, col: '#e8b53a', pass2: false }); pop(); }
+  }
+  function scroll(t) {                                                      // герой: свиток «Цзюй лу» — 27 сортов в клетках
+    const e = 0.35 + 0.65 * sm(clamp((t - EV.bk_write + 0.2) / 0.9)), H = 370 * e; push(HX, HY - 170, 1, 0.012 * Math.sin(t)); rect(-262, -22, 524, 24, { wash: '#6a3a1a', washA: 1, w: 2.4, col: '#1a0a04' }); for (const k of [-1, 1]) ell(k * 268, -10, 13, 19, { wash: '#e8b53a', washA: 1, w: 2, col: '#4a2c04' });
+    const p = rect(-244, 0, 488, H, { wash: '#f8ecc8', washA: 1, w: 2.4, col: '#4a3418', key: 43250 }); shadeG(p.path, 244, 0, -120, 0, '#d0a860', 0.4); for (const k of [-1, 1]) rect(k * 232 - 12, 0, 24, H, { wash: '#2f7a6a', washA: 1, line: false }); rect(-256, H - 6, 512, 26, { wash: '#6a3a1a', washA: 1, w: 2.4, col: '#1a0a04' });
+    if (e > 0.5) { hudBox('bk_scroll', -262, -22, 262, H + 20); txt('橘 錄', -118, 66, 62, { col: '#1a120a', font: 'Hand', align: 'center' }); txt('«ЦЗЮЙ ЛУ», 1178', 84, 60, fitSize('«ЦЗЮЙ ЛУ», 1178', 38, 'Osw', 250), { font: 'Osw', col: '#a82a1a', align: 'center' }); pencil([[-210, 88], [210, 88]], { w: 2, col: '#a82a1a', pass2: false }); }
+    if (e > 0.95) for (let i = 0; i < 27; i++) { const cx = -188 + (i % 9) * 47, cy = 142 + Math.floor(i / 9) * 82, t0 = EV.bk_27 - 0.05 + i * 0.026, k = popK(t, t0, 0.25); rect(cx - 21, cy - 34, 42, 68, { wash: '#fff8e2', washA: 1, w: 1, col: '#b89a60', key: 43260 + i }); if (t > t0) { const q = rng(43300 + i); push(cx, cy - 6, k); const rx = 12 + q() * 6, ry = 11 + q() * 6, c = ['#f7861a', '#f2a62a', '#e8661a', '#f6c23a', '#d8502a'][i % 5]; ell(0, 0, rx, ry, { wash: c, washA: 1, w: 1.6, col: '#6a2404' }); ell(-rx * 0.35, -ry * 0.4, 4, 3, { wash: '#fff2c8', washA: 0.9, line: false }); blob([[0, -ry], [9, -ry - 9], [17, -ry - 4], [8, -ry + 1]], { wash: CMA.leaf, washA: 1, line: false }); pop(); pencil([[cx - 12, cy + 22], [cx + 12, cy + 20]], { w: 2.4, col: '#2a1a0a', pass2: false }); } }
+    if (t > EV.bk_seal) { const k = popK(t, EV.bk_seal, 0.25); push(178, 330, 1.9 - 0.9 * k, -0.12); rect(-46, -32, 92, 64, { wash: '#c8281a', washA: 0.92, w: 3, col: '#7a0a04' }); txt('27', 0, 21, 58, { font: 'Osw', col: '#fff0d8', align: 'center' }); pop(); } pop();
+  }
+  function desk(t) {                                                        // стол книжника: тушь, кисти, пиала с паром, отец-мандарин позирует на подушке
+    const d = rect(-300, 1430, 1700, 110, { wash: '#7a3a1e', washA: 1, w: 3, col: '#1a0804', key: 43350 }); shadeG(d.path, 0, 1540, 0, 1430, '#2a0c04', 0.6); hatch(d.path, d.bb, { gap: 10, a: 0.2, col: '#2a0c04', ang: 0.03, key: 43351, w: 1.6 }); rect(-300, 1540, 1700, 500, { wash: '#4a1e10', washA: 1, w: 2, col: '#1a0804' }); for (let i = 0; i < 8; i++) { rect(-280 + i * 210, 1570, 180, 200, { wash: '#5e2a16', washA: 1, w: 2.4, col: '#1a0804' }); ell(-190 + i * 210, 1660, 40, 40, { wash: 'rgba(0,0,0,0)', washA: 0, w: 4, col: '#a86a2a' }); }
+    lightPool(330, 1450, 330, 46, 'rgba(255,232,160,1)', 0.35); const h = popK(t, EV.bk_dad - 0.1, 0.35); push(372, 1432, 1); ell(0, 2, 110, 22, { wash: '#2f7a9a', washA: 1, w: 2.4, col: '#0a2a3a' }); pencil(ellPts(0, 2, 98, 16, 0, 0, 20), { w: 2, col: '#e8d090', pass2: false }); citrus(0, -92 * h, 84, t, { face: t > EV.bk_seal ? 'grin' : 'proud', look: [0.7, -0.4], leaf: 0, limbs: t < EV.bk_china + 0.6 ? 'wave' : 'hips', stem: 0, key: 43360, shoe: '#1a1a22', deco: r => { rect(-r * 0.5, -r * 1.26, r, r * 0.42, { wash: '#16161e', washA: 1, w: 2, col: '#000000' }); rect(-r * 0.34, -r * 1.5, r * 0.68, r * 0.3, { wash: '#22222c', washA: 1, w: 2, col: '#000000' }); for (const k of [-1, 1]) blob([[k * r * 0.5, -r * 1.06], [k * r * 1.06, -r * 1.16 + Math.sin(t * 6) * 4], [k * r * 1.12, -r * 1.02], [k * r * 0.5, -r * 0.92]], { wash: '#22222c', washA: 1, w: 1.8, col: '#000000' }); ell(0, -r * 1.06, r * 0.1, r * 0.1, { wash: '#4ac8a8', washA: 1, w: 1.4, col: '#0a4a3a' }); } }); pop();
+    push(880, 1432, 1); ell(0, 0, 60, 12, { wash: '#2a2a30', washA: 1, w: 2 }); rect(-56, -20, 112, 20, { wash: '#34343c', washA: 1, w: 2, col: '#08080c' }); ell(0, -20, 48, 9, { wash: '#0a0a0e', washA: 1, w: 1.4 }); pop(); push(520, 1436, 0.9); blob([[-36, -40], [36, -40], [24, 0], [-24, 0]], { wash: '#e8f4f0', washA: 1, w: 2, col: '#2a5a6a' }); ell(0, -40, 36, 9, { wash: '#b88a3a', washA: 1, w: 1.8, col: '#2a5a6a' }); for (let i = 0; i < 3; i++) { const q = (t * 0.5 + i / 3) % 1; pencil(spline([[-12 + i * 12, -46 - q * 60], [-6 + i * 12, -66 - q * 60], [-14 + i * 12, -86 - q * 60]], false, 5), { w: 5, col: '#ffffff', a: 0.5 * (1 - q), pass2: false }); } pop();
+    const s = rect(560, 1420, 260, 22, { wash: '#f8ecc8', washA: 1, w: 2, col: '#4a3418' }); const n = Math.floor(clamp((t - EV.bk_write) / 1.4) * 9); for (let i = 0; i < n; i++) pencil([[580 + i * 25, 1426], [588 + i * 25, 1436]], { w: 4, col: '#1a120a', pass2: false });
   }
   WORLD.book = (t, u, cat) => {
-    lay(16, () => { back(t); }); lay(3.6, () => { mid(t); });
-    lay(1.3, () => { table(t); });
-    lay(1, () => { cat(); });
-    lay(0.7, () => { /* ПЕРЕДНИЙ ПЛАН (обязательно, скил scene §Детализация): край утвари, травы, пар, занавеска у края кадра */ });
-    // атмосфера: haze()/motes()/rays()/glow() — минимум 2 приёма; 20+ мелких предметов эпохи; без пустых плоских стен
+    lay(22, () => { sky(t); haze('#fff0c8', 0.06); }); lay(6, () => { garden(t); haze('#e0ecc8', 0.07); }); lay(3, () => { people(t); }); lay(1.9, () => { pavilion(t); }); lay(1.3, () => { scroll(t); });
+    lay(1, () => { cat(); castShadow(760, 1660, 240, 150, -0.6, 0.24); }); lay(0.96, () => { desk(t); });
+    lay(0.7, () => { citBranch(1130, 520, 1.3, t, { fx: -1, key: 43400, n: 2, rot: -0.2 }); push(70, 1640, 1.1); for (let i = 0; i < 4; i++) { pencil([[i * 14, 0], [i * 26 - 20, -150 - i * 14]], { w: 9, col: '#8a5a2a' }); blob([[i * 26 - 28, -146 - i * 14], [i * 26 - 20, -196 - i * 14], [i * 26 - 12, -146 - i * 14]], { wash: '#1a1410', washA: 1, w: 1.4 }); } blob([[-26, 0], [70, 0], [60, 120], [-16, 120]], { wash: '#dff0ec', washA: 1, w: 2.4, col: '#2a5a7a' }); pencil(spline([[-20, 50], [20, 30], [64, 56]], false, 6), { w: 4, col: '#3a7ab0', pass2: false }); pop(); });
+    scr(() => { shaft(120, 300, 300, 1500, -0.75, 'rgba(255,236,170,1)', 0.16); }); motes(18, [150, 400, 950, 1500], '#fff4d0', t, 43420, { sp: 0.3, sz: 2.6, a: 0.55, wob: 22 }); moodDark(580, 1040, 560, 1300, '#143830', 0.4);
   };
   DIR.book = {
-    outfit: 'chef', light: { side: -1, rim: '#ffd0a0' }, grade: ['#ff9050', 0.1],
-    act: () => [[S0.book, 'talk'], [EV.book_a, 'shock']],         // эмоции: neutral talk shock awe smug sideeye annoyed grin laugh scared cold proud suspicious wink
-    pose: (t, u, b) => Object.assign(b, { x: 760, y: 1740, s: 1.2, flip: true, look: [0.5, 0], hand: [100, -260], handF: [-90, -220] }),
-    // afterCat: (t, u, P) => { /* рисовать у лапы: x = P.x ∓ hand[0]*P.s (минус при flip), y = P.y + hand[1]*P.s */ },
-    cam: () => [[S0.book, 560, 1100, 0.2], [EV.book_a, 600, 1000, 0.3, 'x'], [S1.book, 620, 1000, 0.34]]
+    outfit: 'songM', light: { side: -1, rim: '#ffe8b0' }, grade: ['#ffd890', 0.06], act: () => [[S0.book, 'talk'], [EV.bk_china, 'proud'], [EV.bk_write - 0.1, 'talk'], [EV.bk_27, 'awe'], [EV.bk_seal, 'grin']],
+    pose: (t, u, b) => { const wr = t > EV.bk_write - 0.1 && t < EV.bk_27, up = t >= EV.bk_27; return Object.assign(b, { x: 716, y: 1650 + (wr ? 8 : 0), s: 1.14, flip: true, look: wr ? [-0.2, 0.8] : up ? [-0.1, -0.8] : [-0.8, 0.3], hand: wr ? [70 + Math.sin(t * 13) * 26, -190 + Math.cos(t * 9) * 8] : up ? [120, -350] : [130, -230], handF: [-100, -180], prop: 'brushInkP', propAng: wr ? 0.1 : up ? 2.6 : 0.5, nod: wr ? 0.08 : 0 }); },
+    cam: () => [[S0.book, 575, 1090, 0.2], [EV.bk_write, 585, 1070, 0.23], [EV.bk_27, 595, 1040, 0.26], [S1.book, 600, 1030, 0.28]]
   };
-  TRANS_IN.book = { a: 0.15, b: 0.45, runA: 1, fx(k, t, A, B) {    // A — прошлая сцена, B — эта; k 0→1
-    drawBuf(A, 1, 540, 960); inCircle(540, 960, k * 1200, () => drawBuf(B, 1, 540, 960));
+  TRANS_IN.book = { a: 0.15, b: 0.65, runA: 1, fx(k, t, A, B) {            // спираль кожуры раскручивается от центра наружу
+    drawBuf(A, 1, 540, 960); const e = sm(k), T = 3.2 * e, W0 = 190, P = new Path2D(), N = 90, pt = (q, off) => { const a = q * T * 6.283 - 1.57 + e * 2, rr = Math.max(0, q * T * W0 * 2.05 + off); return [540 + Math.cos(a) * rr, 960 + Math.sin(a) * rr]; }; if (T < 0.02) return;
+    for (let i = 0; i <= N; i++) { const [x, y] = pt(i / N, W0 * 1.1); i ? P.lineTo(x, y) : P.moveTo(x, y); } for (let i = N; i >= 0; i--) { const [x, y] = pt(i / N, -W0 * 1.1); P.lineTo(x, y); } P.closePath(); inPath(P, () => drawBuf(B, 1, 540, 960)); if (e > 0.75) inCircle(540, 960, (e - 0.75) * 5200, () => drawBuf(B, 1, 540, 960));
+    scr(() => { ctx.lineCap = 'round'; const al = 1 - clamp((e - 0.82) / 0.18), dr = (off, w, c) => { ctx.beginPath(); for (let i = 0; i <= N; i++) { const [x, y] = pt(i / N, off); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.strokeStyle = c; ctx.lineWidth = w; ctx.globalAlpha = al; ctx.stroke(); }; dr(W0 * 1.1, 74, '#a83c04'); dr(W0 * 1.1, 64, '#f7861a'); dr(W0 * 1.1 + 12, 12, '#ffc864'); dr(W0 * 1.1 - 32, 14, '#fff0d4'); ctx.globalAlpha = 1; });
   } };
 })();
