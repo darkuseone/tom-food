@@ -1,34 +1,46 @@
-/* ВЫПУСК — `inside`: «TODO реплика s7». Что видно: 3–4 плана (фон lay 14–30, середина 3–5 с людьми через human(), стол/пол lay 1.2–1.6, Том lay 1, передний план 0.5–0.9).
-   По словам: TODO (событие на каждое ключевое слово). Переход В сцену: TODO (физический, кухонный, не повторять в ролике и не брать из прошлого выпуска — docs/dishes.md).
-   Раскладка кадра (SAFE): карточка рецепта x 96–470, y 336–700 — туда ничего важного; субтитры y≈1580; важное — в x 96–880 ниже y 900; Том ≈ x 560–800, y 1700–1780, s 1.1–1.2. */
+/* 042 — `inside` · ТОМ-МАЛЫШ внутри дольки мандарина: «И в самом мандарине помело наследило: в клементине его — пятая часть!»
+   Том-малыш-водолаз плывёт среди гигантских мешочков сока (как янтарные рыбы-капли), задевает — один лопается; на «помело» раздвигает плёнку и находит
+   клеточное ядро с гигантской спиралью ДНК; на «наследило» по спирали — зелёные следы помело; на «пятая» верхняя пятая вспыхивает зелёным, 21 %.
+   Свет: солнце сквозь плёнку дольки сверху, янтарь внутри. Переход В сцену: нырок сквозь мембрану — она прогибается, рвётся, брызги. */
 (() => {
-  EV.inside_a = wtw('s7', 'TODO');                                  // время слова (wtw — точнее, WT — начало фрагмента субтитра)
-  SHAKES.push([EV.inside_a + 0.1, 0.2, 8]);
-  KEYW.push('TODO');                                                // ровно как в субтитре, с пунктуацией: 'курицу!'
-
-  function back(t) {                                                // дальний план: небо/стена, окна, вывески
-    vgrad(-600, 1600, ['#2a1a10', '#6a4a30', '#8a6a48']);
+  EV.in_pom = wtw('s8', 'помело'); EV.in_trace = wtw('s8', 'наследило:'); EV.in_clem = wtw('s8', 'клементине'); EV.in_fifth = wtw('s8', 'пятая');
+  SHAKES.push([EV.in_pom - 0.05, 0.16, 5], [EV.in_fifth + 0.05, 0.2, 6]); KEYW.push('наследило:', 'пятая');
+  function sac(x, y, s, rot, key, a = 1, d = 0) {                           // мешочек сока: капля с ножкой, блик, тень, пузырёк
+    push(x, y, s, rot); const b = blob([[0, -150], [26, -110], [54, -30], [62, 50], [36, 112], [0, 128], [-36, 112], [-62, 50], [-54, -30], [-26, -110]], { wash: d ? '#d8660c' : '#ff9a22', washA: a, w: 2.4, col: '#a84404', key }); if (a > 0.7) metalG(b.path, -22, -10, 170, d ? '#ffa03a' : '#ffdc82', d ? '#e0700e' : '#ff9a22', d ? '#8a3404' : '#c85206', 0.9); shadeG(b.path, 60, 120, -10, -20, '#a83c04', 0.4);
+    pencil(spline([[-34, 40], [-36, -14], [-16, -84]], false, 6), { w: 11, col: '#fff4cc', a: 0.75, pass2: false }); ell(20, 66, 9, 9, { wash: '#ffe8a8', washA: 0.8, line: false }); pencil([[0, -148], [Math.sin(key) * 14, -200]], { w: 9, col: '#ffe0a0', pass2: false }); pop();
   }
-  function mid(t) {                                                 // люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'down|up|point|hips|hold|wave|swing', prop, seed, flip: -1, look, beard, hat });
+  function deep(t) {                                                        // дальние мешочки в дымке, светящаяся плёнка-потолок
+    vgrad(-900, 2100, ['#fff0b0', '#ffc24a', '#f78a1a', '#b84a06', '#5a1c02']); for (let i = 0; i < 5; i++) shaft(-40 + i * 290, -200, 120, 1900, 0.14 - i * 0.06 + Math.sin(t * 0.5 + i) * 0.02, 'rgba(255,246,190,1)', 0.15); for (let i = 0; i < 26; i++) { const r = rng(44800 + i); sac(-400 + r() * 1900, 160 + r() * 1700, 0.7 + r() * 0.5, (r() - 0.5) * 0.9 + Math.sin(t * 0.7 + i) * 0.04, 44801 + i, 0.55, 1); }
   }
-  function table(t) {                                               // стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь
-    rect(-300, 1340, 1700, 700, { wash: '#6a4a2a', washA: 1, w: 3, col: '#1a0a04', key: 9000 });
+  function midSacs(t) {                                                     // стены из мешочков слева и справа, качаются
+    const L = [[60, 560, 1.25, 0.5], [-10, 960, 1.5, 0.9], [110, 1330, 1.35, 1.2], [20, 1700, 1.6, 0.4], [1010, 480, 1.4, -0.6], [1080, 900, 1.5, -1], [980, 1300, 1.3, -1.3], [1070, 1660, 1.6, -0.5], [560, 1790, 1.5, 1.57], [320, 1840, 1.4, 1.4], [800, 1820, 1.4, 1.8]]; L.forEach(([x, y, s, r], i) => sac(x + Math.sin(t * 0.9 + i) * 8, y + Math.cos(t * 0.8 + i * 2) * 8, s, r + Math.sin(t * 0.7 + i) * 0.05, 44840 + i));
+    for (let i = 0; i < 7; i++) pencil(spline([[-200 + i * 220, 240 + Math.sin(i * 2) * 60], [-120 + i * 230, 380 + (i % 2) * 90], [-60 + i * 230, 330], [20 + i * 230, 470]], false, 7), { w: 9, col: '#fff4d8', a: 0.75, pass2: false });   // нити мякоти
+  }
+  function nucleus(t) {                                                     // герой: ядро клетки, внутри — спираль; верхняя пятая зеленеет
+    const k = popK(t, S0.inside + 0.35, 0.6), f = 0.2 * sm(clamp((t - EV.in_trace + 0.1) / 0.6)), hot = t > EV.in_fifth ? 1 + 0.03 * Math.sin(t * 14) : 1; push(502, 1110, k * hot * 0.96); const c = blob(ellPts(0, 0, 236, 440, 0, 0, 18).map(([x, y], i) => [x + Math.sin(t * 1.6 + i * 1.7) * 9, y + Math.cos(t * 1.4 + i * 2.1) * 9]), { wash: '#fff0c0', washA: 0.5, w: 6, col: '#fff8e0', key: 44860 }); shadeG(c.path, 200, 400, -160, -300, '#e07a14', 0.35); hatch(c.path, c.bb, { gap: 26, a: 0.12, col: '#ffffff', ang: 0.5, key: 44861, w: 2 }); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + t * 0.12; ell(Math.cos(a) * 212, Math.sin(a) * 410, 11, 11, { wash: '#ffd06a', washA: 0.9, w: 1.6, col: '#c86a10' }); }
+    dnaHelix(0, 0, 230, 760, t, { frac: f, n: 25, turns: 1.9, lw: 15, sp: 1.1 }); if (t > EV.in_trace) { const e = clamp((t - EV.in_trace) / 0.9); for (let i = 0; i < 5; i++) { if (i / 5 > e) break; const q = popK(t, EV.in_trace + i * 0.16, 0.25); push(-150 + (i % 2) * 40 + i * 8, -330 + i * 30, q, 0.5 + (i % 2) * 0.5); ell(0, 0, 15, 20, { wash: '#6a8a1a', washA: 1, w: 1.8, col: '#2a3a08' }); for (let j = 0; j < 3; j++) ell(-12 + j * 12, -24, 5, 6, { wash: '#6a8a1a', washA: 1, w: 1.4, col: '#2a3a08' }); pop(); } }
+    if (t > EV.in_fifth - 0.1) { const q = popK(t, EV.in_fifth - 0.1, 0.35); pencil([[-140, -228], [140, -228]], { w: 6, col: '#2a3a08', pass2: false }); push(150, -300, q); const p = blob([[-6, 0], [34, -40], [150, -40], [150, 40], [34, 40]], { wash: '#eef4a8', washA: 1, w: 3, col: '#2a3a08' }); shadeG(p.path, 0, 40, 0, -40, '#b8c84a', 0.5); txt('21 %', 90, 2, 52, { font: 'Osw', col: '#3a5a08', align: 'center' }); pop(); } pop();
+    if (t > EV.in_pom - 0.05) { const q = popK(t, EV.in_pom - 0.05, 0.4); push(320, 1386 + Math.sin(t * 3) * 6, q, -0.14); citrus(0, 0, 52, t, { kind: 'pomelo', face: 'smug', key: 44870, leaf: 1 }); pop(); }   // помело-проказник выглядывает из ядра
+  }
+  const swim = t => { const q = sm(clamp((t - S0.inside - 0.1) / (EV.in_pom - S0.inside + 0.3))); return [lerp(880, 736, q), lerp(1120, 1420, q)]; };
+  function bubbles(t) { for (let i = 0; i < 22; i++) { const r = rng(44880 + i), q = (t * (0.16 + r() * 0.2) + r()) % 1, x = 220 + r() * 720 + Math.sin(t * 2 + i) * 14, rr = 6 + r() * 17; ell(x, 1750 - q * 1400, rr, rr, { wash: '#fff6d0', washA: 0.35, w: 2.4, col: '#fffbe8' }); ell(x - rr * 0.35, 1750 - q * 1400 - rr * 0.35, rr * 0.25, rr * 0.25, { wash: '#ffffff', washA: 0.95, line: false }); } }
+  function burst(t) {                                                       // мешочек лопается, когда Том раздвигает мякоть
+    const q = (t - EV.in_pom + 0.05) / 0.7; if (q < 0) { sac(560, 1480, 0.95, 0.5 + Math.sin(t * 3) * 0.05, 44910); return; } if (q > 1) return; for (let i = 0; i < 34; i++) { const r = rng(44911 + i), a = r() * 6.283, d = (60 + r() * 260) * Math.sqrt(q); ell(560 + Math.cos(a) * d, 1480 + Math.sin(a) * d + q * q * 80, 7 + r() * 15, 7 + r() * 13, { wash: i % 3 ? '#ffb63a' : '#fff0b0', washA: 0.95 * (1 - q), w: 1.4, col: '#c85a08' }); }
   }
   WORLD.inside = (t, u, cat) => {
-    lay(16, () => { back(t); }); lay(3.6, () => { mid(t); });
-    lay(1.3, () => { table(t); });
-    lay(1, () => { cat(); });
-    lay(0.7, () => { /* ПЕРЕДНИЙ ПЛАН (обязательно, скил scene §Детализация): край утвари, травы, пар, занавеска у края кадра */ });
-    // атмосфера: haze()/motes()/rays()/glow() — минимум 2 приёма; 20+ мелких предметов эпохи; без пустых плоских стен
+    lay(16, () => { deep(t); haze('#ffb040', 0.07); }); lay(3.4, () => { midSacs(t); }); lay(1.35, () => { nucleus(t); });
+    lay(1, () => { burst(t); cat(); const [x, y] = swim(t); for (let i = 0; i < 6; i++) { const q = (t * 0.8 + i / 6) % 1; ell(x + 40 + Math.sin(i * 3 + t * 4) * 14, y - 340 - q * 260, 6 + q * 12, 6 + q * 12, { wash: '#fff8dc', washA: 0.5 * (1 - q), w: 2, col: '#ffffff' }); } lightPool(x, 1660, 260, 60, 'rgba(255,236,160,1)', 0.25); });
+    lay(0.94, () => { bubbles(t); }); lay(0.7, () => { sac(20, 1800, 1.6, 0.9 + Math.sin(t) * 0.04, 44930); sac(1100, 1780, 1.8, -0.8 + Math.sin(t * 0.8) * 0.04, 44931); sac(1130, 240, 1.4, -2.3, 44932); });
+    motes(24, [100, 250, 980, 1650], '#fffbe0', t, 44940, { sp: 0.5, sz: 3, a: 0.6, wob: 30 }); moodDark(540, 1040, 640, 1300, '#6a1e02', 0.42);
   };
   DIR.inside = {
-    outfit: 'chef', light: { side: -1, rim: '#ffd0a0' }, grade: ['#ff9050', 0.1],
-    act: () => [[S0.inside, 'talk'], [EV.inside_a, 'shock']],         // эмоции: neutral talk shock awe smug sideeye annoyed grin laugh scared cold proud suspicious wink
-    pose: (t, u, b) => Object.assign(b, { x: 760, y: 1740, s: 1.2, flip: true, look: [0.5, 0], hand: [100, -260], handF: [-90, -220] }),
-    // afterCat: (t, u, P) => { /* рисовать у лапы: x = P.x ∓ hand[0]*P.s (минус при flip), y = P.y + hand[1]*P.s */ },
-    cam: () => [[S0.inside, 560, 1100, 0.2], [EV.inside_a, 600, 1000, 0.3, 'x'], [S1.inside, 620, 1000, 0.34]]
+    outfit: 'diveM', light: { side: -1, rim: '#fff0b0' }, grade: ['#ffb040', 0.05], act: () => [[S0.inside, 'awe'], [EV.in_pom, 'shock'], [EV.in_trace, 'suspicious'], [EV.in_clem, 'talk'], [EV.in_fifth, 'awe']],
+    pose: (t, u, b) => { const [x, y] = swim(t), sw = t < EV.in_pom + 0.2, pt = t > EV.in_trace; return Object.assign(b, { x: x + Math.sin(t * 1.8) * 8, y: y + 90 + Math.cos(t * 2.2) * 12, s: 0.86, flip: true, rot: sw ? -0.2 * (1 - sm(clamp((t - S0.inside) / 1))) : Math.sin(t * 1.6) * 0.04, walk: t * (sw ? 9 : 4), look: pt ? [-0.7, -0.6] : [-0.8, 0.1], hand: sw ? [130 + Math.sin(t * 8) * 20, -250 + Math.cos(t * 8) * 40] : pt ? [146, -324] : [148, -240], handF: sw ? [-130 - Math.sin(t * 8) * 16, -240 - Math.cos(t * 8) * 40] : [-120, -210 + Math.sin(t * 4) * 20], point: pt, tailUp: t > EV.in_fifth }); },
+    cam: () => [[S0.inside, 590, 1080, 0.14], [EV.in_pom, 580, 1090, 0.18], [EV.in_clem, 570, 1090, 0.21], [S1.inside, 565, 1085, 0.24]]
   };
-  TRANS_IN.inside = { a: 0.15, b: 0.45, runA: 1, fx(k, t, A, B) {    // A — прошлая сцена, B — эта; k 0→1
-    drawBuf(A, 1, 540, 960); inCircle(540, 960, k * 1200, () => drawBuf(B, 1, 540, 960));
+  TRANS_IN.inside = { a: 0.2, b: 0.5, runA: 1, fx(k, t, A, B) {           // нырок сквозь мембрану дольки: наезд, плёнка рвётся зубцами, брызги сока
+    drawBuf(A, 1 + k * 1.1, 420, 1180); scr(() => { ctx.globalAlpha = clamp(k * 3) * (1 - clamp((k - 0.7) / 0.3)); const g = ctx.createRadialGradient(540, 960, 40, 540, 960, 1150); g.addColorStop(0, '#ffe08a'); g.addColorStop(0.6, '#ff9a22'); g.addColorStop(1, '#d85e06'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920); ctx.globalAlpha = 1; });
+    const e = sm(clamp((k - 0.28) / 0.72)), R = e * 1450, mk = m => { const P = new Path2D(); for (let i = 0; i <= 28; i++) { const a = i / 28 * 6.283, rr = R * m * (i % 2 ? 0.76 : 1.08); i ? P.lineTo(540 + Math.cos(a) * rr, 960 + Math.sin(a) * rr) : P.moveTo(540 + Math.cos(a) * rr, 960 + Math.sin(a) * rr); } P.closePath(); return P; }; if (R > 2) { scr(() => { ctx.fillStyle = '#fff4d8'; ctx.fill(mk(1.09)); }); inPath(mk(1), () => drawBuf(B, 1, 540, 960)); }
+    scr(() => { for (let i = 0; i < 44; i++) { const r = rng(44950 + i), a = r() * 6.283, d = R * 0.7 + r() * 460 * e; ell(540 + Math.cos(a) * d, 960 + Math.sin(a) * d, 8 + r() * 22, 8 + r() * 20, { wash: i % 3 ? '#ffb63a' : '#fff0b0', washA: 0.95 * (1 - e), line: false }); } });
   } };
 })();

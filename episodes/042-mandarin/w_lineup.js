@@ -1,34 +1,54 @@
-/* ВЫПУСК — `lineup`: «TODO реплика s3». Что видно: 3–4 плана (фон lay 14–30, середина 3–5 с людьми через human(), стол/пол lay 1.2–1.6, Том lay 1, передний план 0.5–0.9).
-   По словам: TODO (событие на каждое ключевое слово). Переход В сцену: TODO (физический, кухонный, не повторять в ролике и не брать из прошлого выпуска — docs/dishes.md).
-   Раскладка кадра (SAFE): карточка рецепта x 96–470, y 336–700 — туда ничего важного; субтитры y≈1580; важное — в x 96–880 ниже y 900; Том ≈ x 560–800, y 1700–1780, s 1.1–1.2. */
+/* 042 — `lineup`: «Так кто же мать? Лимон? Алиби: он мандарину внук!»
+   Ночной полицейский участок, опознание: стена-ростомер, под лампой потеет лимон с табличкой №1, рядом в тени — ещё трое подозреваемых;
+   детективная доска с фото и красными нитками; два полицейских. Том-сыщик: на «Лимон?» светит фонарём в лицо, на «Алиби» лимон
+   разворачивает родословную (мандарин → горький апельсин → лимон), на «внук!» выскакивает очкастый «внук» с шариком, красный штамп АЛИБИ.
+   Свет: допросная лампа сверху — главный, синяя мигалка в окне — второй. Переход В сцену: срез лимона-колесо проворачивается, дольки-клинья открывают участок. */
 (() => {
-  EV.lineup_a = wtw('s3', 'TODO');                                  // время слова (wtw — точнее, WT — начало фрагмента субтитра)
-  SHAKES.push([EV.lineup_a + 0.1, 0.2, 8]);
-  KEYW.push('TODO');                                                // ровно как в субтитре, с пунктуацией: 'курицу!'
-
-  function back(t) {                                                // дальний план: небо/стена, окна, вывески
-    vgrad(-600, 1600, ['#2a1a10', '#6a4a30', '#8a6a48']);
+  EV.ln_lem = wtw('s4', 'Лимон?'); EV.ln_ali = wtw('s4', 'Алиби:'); EV.ln_kid = wtw('s4', 'внук!');
+  SHAKES.push([EV.ln_kid + 0.12, 0.2, 7]); KEYW.push('Лимон?', 'внук!');
+  function wall(t) {                                                        // стена участка: линейка роста, окно с жалюзи и мигалкой, трубы, часы
+    vgrad(-700, 1600, ['#141c2c', '#2c3e54', '#40566a', '#2a3a4a']); const w = rect(-700, 300, 2600, 1060, { wash: '#4a6276', washA: 0.7, line: false, key: 43800 }); hatch(w.path, w.bb, { gap: 18, a: 0.12, col: '#0e1a28', ang: 1.2, key: 43801, w: 1.4 });
+    for (let i = 0; i < 11; i++) { const y = 470 + i * 82; pencil([[-700, y], [1900, y]], { w: i % 2 ? 2 : 5, col: '#c8d8e0', a: i % 2 ? 0.35 : 0.6, pass2: false }); if (!(i % 2)) { txt(String(24 - i * 2) + ' СМ', 1010, y - 8, 30, { font: 'Osw', col: '#c8d8e0', align: 'center', a: 0.8 }); txt(String(24 - i * 2) + ' СМ', 60, y - 8, 30, { font: 'Osw', col: '#c8d8e0', align: 'center', a: 0.8 }); } }
+    const bl = Math.floor(t * 3) % 2; push(930, 560, 1); rect(-150, -180, 300, 260, { wash: bl ? '#3a7ae0' : '#a83a4a', washA: 1, w: 9, col: '#141c26' }); for (let i = 0; i < 11; i++) pencil([[-146, -168 + i * 24], [146, -164 + i * 24]], { w: 11, col: '#22303e', pass2: false }); pop();
+    pencil([[-300, 360], [1500, 360]], { w: 22, col: '#22303e', pass2: false }); pencil([[-300, 354], [1500, 354]], { w: 5, col: '#7a96a8', a: 0.6, pass2: false }); for (let i = 0; i < 8; i++) rect(-240 + i * 220, 342, 22, 38, { wash: '#3a4c5c', washA: 1, w: 2, col: '#0a121a' });
+    push(330, 470, 1); ell(0, 0, 54, 54, { wash: '#f0ead8', washA: 1, w: 7, col: '#141c26' }); pencil([[0, 0], [0, -34]], { w: 5, col: '#141c26' }); pencil([[0, 0], [Math.sin(t) * 24, 20]], { w: 4, col: '#c8241e' }); pop();
   }
-  function mid(t) {                                                 // люди с руками и мимикой: human(x, y, s, t, { body, hair, face: 'calm|smile|grin|shock|angry', armL, armR: 'down|up|point|hips|hold|wave|swing', prop, seed, flip: -1, look, beard, hat });
+  function board(t) {                                                       // доска расследования: фото подозреваемых, красные нитки, записки
+    push(650, 830, 1, -0.01); const b = rect(-200, -190, 460, 330, { wash: '#a87a48', washA: 1, w: 9, col: '#3a2010', key: 43810 }); hatch(b.path, b.bb, { gap: 8, a: 0.2, col: '#5a3a1a', ang: 0.7, key: 43811, w: 1.2 }); const P = [[-130, -110, 'lemon'], [20, -124, 'grapefruit'], [170, -104, 'clementine'], [-70, 46, 'mandarin'], [110, 50, 'orange']];
+    for (const [a, c] of [[0, 3], [1, 4], [2, 3], [3, 4], [0, 4]]) pencil([[P[a][0], P[a][1] - 40], [P[c][0], P[c][1] - 40]], { w: 3, col: '#e0281e', pass2: false }); P.forEach(([x, y, k], i) => { push(x, y, 1, (i % 2 ? 0.07 : -0.06)); rect(-46, -48, 92, 100, { wash: '#fbf6e8', washA: 1, w: 1.8, col: '#3a3024' }); rect(-38, -40, 76, 66, { wash: '#8aa4b0', washA: 1, line: false }); citrus(0, -8, 26, t, { kind: k, leaf: 0, key: 43815 + i, face: 'smile' }); ell(0, -48, 7, 7, { wash: '#e0281e', washA: 1, w: 1.4, col: '#5a0a08' }); pop(); }); txt('ДЕЛО № 42', 30, 126, 34, { font: 'Osw', col: '#fff4dc', align: 'center' }); pop();
   }
-  function table(t) {                                               // стол/пол перед Томом: еда эпохи (nug.js / food.js), утварь
-    rect(-300, 1340, 1700, 700, { wash: '#6a4a2a', washA: 1, w: 3, col: '#1a0a04', key: 9000 });
+  function cops(t) {                                                        // полицейские и адвокат-цитрон у стены
+    const s = t > EV.ln_kid; human(930, 1430, 1.18, t, { body: '#24365a', trim: '#c8a840', belt: '#14141a', legs: '#1a2438', hair: '#3a2414', beard: 'short', face: s ? 'shock' : 'calm', armL: 'hold', armR: s ? 'up' : 'hips', seed: 43830, flip: -1 }); push(930, 1430 - 338, 1.1); rect(-40, -22, 80, 18, { wash: '#14141a', washA: 1, w: 2 }); blob([[-46, -20], [-34, -56], [34, -56], [46, -20]], { wash: '#24365a', washA: 1, w: 2.4, col: '#08101e' }); ell(0, -38, 11, 11, { wash: '#e8c040', washA: 1, w: 1.6 }); pop();
+    human(560, 1410, 1.0, t, { body: '#8a7a5a', trim: '#3a2a1a', legs: '#4a4030', hair: '#8a4a1a', face: s ? 'grin' : t > EV.ln_ali ? 'shock' : 'calm', armL: 'hold', armR: 'hold', seed: 43840 }); push(560, 1240, 1); rect(-30, -26, 60, 46, { wash: '#fbf6e4', washA: 1, w: 2, col: '#3a3024' }); for (let i = 0; i < 4; i++) pencil([[-22, -16 + i * 9], [20, -16 + i * 9]], { w: 1.6, col: '#3a4a6a', pass2: false }); pop();
   }
+  function lemon(t) {                                                       // герой: лимон на табурете — пот, табличка, лампа в лицо
+    const hot = t > EV.ln_lem, ok = t > EV.ln_ali, sh = hot && !ok ? Math.sin(t * 34) * 3 : 0; push(392, 1500, 1); rect(-104, -40, 208, 26, { wash: '#6a7a88', washA: 1, w: 3, col: '#10161c' }); for (const k of [-1, 1]) pencil([[k * 80, -16], [k * 104, 120]], { w: 13, col: '#4a5a66', pass2: false }); pencil([[-92, 60], [92, 60]], { w: 8, col: '#4a5a66', pass2: false });
+    citrus(sh, -146, 104, t, { kind: 'lemon', face: ok ? (t > EV.ln_kid ? 'grin' : 'smug') : hot ? 'shock' : 'sad', look: ok ? [0.7, 0] : [0.8, -0.3], limbs: ok ? 'wave' : 'hips', key: 43850, leaf: 1, shoe: '#22303e' }); if (!ok) for (let i = 0; i < 5; i++) { const q = (t * 1.3 + i * 0.2) % 1; ell(-90 + i * 44, -230 + q * 130 + Math.abs(i - 2) * 26, 6, 10, { wash: '#c8f0ff', washA: 0.95 * (1 - q), w: 1.4, col: '#3a8ab0' }); }
+    push(0, -58, 1, sh * 0.006); rect(-72, -34, 144, 64, { wash: '#14181e', washA: 1, w: 3, col: '#e8f0f0' }); txt('№ 1', 0, 1, 46, { font: 'Osw', col: '#ffffff', align: 'center' }); pop(); pop();
+  }
+  function lamp(t) {                                                        // допросная лампа, конус света
+    const a = Math.sin(t * 2.2) * 0.06; push(396, 905, 0.8, a); pencil([[0, -900], [0, -60]], { w: 6, col: '#0a0e14', pass2: false }); const s = poly([[-92, 34], [92, 34], [44, -62], [-44, -62]], { wash: '#2f8a5a', washA: 1, w: 3, col: '#08241a', key: 43860 }); shadeG(s.path, 92, 0, -60, 0, '#08301e', 0.6); ell(0, 36, 80, 16, { wash: '#fff8d0', washA: 1, w: 2, col: '#8a7a3a' }); shaft(0, 40, 380, 560, 0, 'rgba(255,244,190,1)', 0.24); pop();
+  }
+  function tree(t) {                                                        // родословная-свиток на «Алиби»: мандарин → горький апельсин → лимон
+    if (t < EV.ln_ali - 0.05) return; const k = popK(t, EV.ln_ali - 0.05, 0.35); push(745, 560, k, 0.02); hudBox('ln_tree', -205, -130, 205, 150); const p = rect(-205, -130, 410, 280, { wash: '#fbf2d8', washA: 1, w: 3, col: '#3a2a14', key: 43870 }); shadeG(p.path, 0, 150, 0, -60, '#d8b878', 0.4); rect(-205, -130, 410, 46, { wash: '#d9482b', washA: 1, line: false }); txt('АЛИБИ: РОДОСЛОВНАЯ', 0, -96, fitSize('АЛИБИ: РОДОСЛОВНАЯ', 32, 'Osw', 380), { font: 'Osw', col: '#fff8ec', align: 'center' });
+    [['mandarin', 'дед', -136, 0], ['sour', 'горький апельсин', 0, 0.25], ['lemon', 'внук', 136, 0.5]].forEach(([q, n, x, d], i) => { const kk = popK(t, EV.ln_ali + 0.1 + d, 0.3); if (t < EV.ln_ali + 0.1 + d) return; push(x, 10, kk); citrus(0, 0, 40, t, { kind: q, key: 43875 + i, leaf: i < 2 ? 1 : 0, face: 'smile' }); pop(); txt(n, x, 104, fitSize(n, 32, 'Hand', 128), { font: 'Hand', col: '#2b2622', align: 'center' }); if (i) { pencil([[x - 88, 10], [x - 60, 10]], { w: 6, col: '#2b2622', pass2: false }); poly([[x - 64, -4], [x - 46, 10], [x - 64, 24]], { wash: '#2b2622', washA: 1, line: false }); } });
+    if (t > EV.ln_kid + 0.1) { const q = popK(t, EV.ln_kid + 0.1, 0.25); push(70, -14, 2 - q, -0.16); rect(-110, -36, 220, 72, { wash: 'rgba(0,0,0,0)', washA: 0, w: 7, col: '#2f8a3a' }); txt('НЕ ВИНОВЕН', 0, 3, fitSize('НЕ ВИНОВЕН', 46, 'Osw', 200), { font: 'Osw', col: '#2f8a3a', align: 'center' }); pop(); } pop();
+  }
+  function floor(t) { const f = rect(-700, 1400, 2600, 700, { wash: '#26323e', washA: 1, w: 3, col: '#080c12', key: 43880 }); shadeG(f.path, 0, 1980, 0, 1400, '#060a10', 0.7); for (let i = 0; i < 20; i++) pencil([[-700 + i * 130, 1400], [-900 + i * 150, 2060]], { w: 2.4, col: '#5a7082', a: 0.5, pass2: false }); for (let i = 0; i < 4; i++) pencil([[-700, 1450 + i * i * 34 + i * 40], [1900, 1450 + i * i * 34 + i * 40]], { w: 2.4, col: '#5a7082', a: 0.5, pass2: false }); lightPool(420, 1630, 360, 100, 'rgba(255,240,180,1)', 0.45); }
   WORLD.lineup = (t, u, cat) => {
-    lay(16, () => { back(t); }); lay(3.6, () => { mid(t); });
-    lay(1.3, () => { table(t); });
-    lay(1, () => { cat(); });
-    lay(0.7, () => { /* ПЕРЕДНИЙ ПЛАН (обязательно, скил scene §Детализация): край утвари, травы, пар, занавеска у края кадра */ });
-    // атмосфера: haze()/motes()/rays()/glow() — минимум 2 приёма; 20+ мелких предметов эпохи; без пустых плоских стен
+    lay(14, () => { wall(t); haze('#1a2a3a', 0.06); }); lay(5, () => { board(t); }); lay(2.8, () => { cops(t); }); lay(1.5, () => { lamp(t); });
+    lay(1, () => { floor(t); castShadow(400, 1610, 220, 120, 0.4, 0.4); lemon(t); cat(); castShadow(740, 1665, 250, 190, 0.7, 0.36); });
+    lay(0.7, () => { push(110, 1700, 1.2); rect(-160, -60, 300, 180, { wash: '#3a2a20', washA: 1, w: 3, col: '#0c0604' }); for (let i = 0; i < 4; i++) rect(-130 + i * 14, -80 - i * 13, 200, 22, { wash: ['#d8b878', '#c8a060', '#e0c890', '#b88a4a'][i], washA: 1, w: 2, col: '#3a2410' }); push(108, -74, 0.8); rect(-28, -50, 56, 56, { wash: '#f4f0e8', washA: 1, w: 2.4, col: '#2a2a34' }); ell(0, -50, 28, 8, { wash: '#4a2a14', washA: 1, w: 2 }); pop(); pop(); for (let i = 0; i < 3; i++) pencil([[1060 + i * 46, -100], [1060 + i * 46, 2000]], { w: 18, col: '#0e141c', pass2: false }); });
+    motes(20, [200, 500, 760, 1500], '#fff4c8', t, 43890, { sp: 0.2, sz: 2.4, a: 0.5, wob: 20 }); moodDark(500, 1080, 480, 1180, '#060c1c', 0.6);
   };
   DIR.lineup = {
-    outfit: 'chef', light: { side: -1, rim: '#ffd0a0' }, grade: ['#ff9050', 0.1],
-    act: () => [[S0.lineup, 'talk'], [EV.lineup_a, 'shock']],         // эмоции: neutral talk shock awe smug sideeye annoyed grin laugh scared cold proud suspicious wink
-    pose: (t, u, b) => Object.assign(b, { x: 760, y: 1740, s: 1.2, flip: true, look: [0.5, 0], hand: [100, -260], handF: [-90, -220] }),
-    // afterCat: (t, u, P) => { /* рисовать у лапы: x = P.x ∓ hand[0]*P.s (минус при flip), y = P.y + hand[1]*P.s */ },
-    cam: () => [[S0.lineup, 560, 1100, 0.2], [EV.lineup_a, 600, 1000, 0.3, 'x'], [S1.lineup, 620, 1000, 0.34]]
+    outfit: 'copM', light: { side: -1, rim: '#fff0b8' }, grade: ['#4a80b0', 0.06], act: () => [[S0.lineup, 'suspicious'], [EV.ln_lem, 'annoyed'], [EV.ln_ali, 'sideeye'], [EV.ln_kid, 'shock']],
+    pose: (t, u, b) => { const li = t > EV.ln_lem - 0.15 && t < EV.ln_ali + 0.1, k = t > EV.ln_kid; return Object.assign(b, { x: li ? 726 : 742, y: 1650, s: 1.14, flip: true, look: k ? [-0.3, -0.7] : [-0.9, 0.2], hand: k ? [130, -320] : li ? [150, -250] : [122, -262], handF: k ? [-130, -310] : [-104, -180], prop: k ? null : 'lampP', propAng: li ? 1.25 : 0.9, tilt: li ? 0.05 : 0, tailUp: k }); },
+    afterCat: (t, u, P) => { if (t > EV.ln_lem - 0.1 && t < EV.ln_ali + 0.1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const x = P.x - 235, y = P.y - 300; const g = ctx.createLinearGradient(x, y, 330, 1360); g.addColorStop(0, 'rgba(255,248,200,0.5)'); g.addColorStop(1, 'rgba(255,240,180,0.08)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, y - 14); ctx.lineTo(300, 1230); ctx.lineTo(300, 1480); ctx.lineTo(x, y + 18); ctx.fill(); ctx.restore(); } },
+    hud: t => tree(t), cam: () => [[S0.lineup, 560, 1110, 0.2], [EV.ln_ali, 565, 1120, 0.25], [S1.lineup, 570, 1125, 0.28]]
   };
-  TRANS_IN.lineup = { a: 0.15, b: 0.45, runA: 1, fx(k, t, A, B) {    // A — прошлая сцена, B — эта; k 0→1
-    drawBuf(A, 1, 540, 960); inCircle(540, 960, k * 1200, () => drawBuf(B, 1, 540, 960));
+  TRANS_IN.lineup = { a: 0.15, b: 0.5, runA: 1, fx(k, t, A, B) {          // колесо лимона вкатывается, дольки-клинья раскрывают кадр
+    drawBuf(A, 1, 540, 960); const e = sm(k), n = 9, rot = e * 2.2, R = 1300 * Math.min(1, e * 1.6), op = clamp((e - 0.25) / 0.75); if (R < 4) return; scr(() => { push(540, 960, 1, rot); ell(0, 0, R, R, { wash: '#f6d22a', washA: 1, line: false }); ell(0, 0, R * 0.94, R * 0.94, { wash: '#fffbe0', washA: 1, line: false }); pop(); });
+    const mk = m => { const P = new Path2D(); for (let i = 0; i < n; i++) { const a = rot + i / n * 6.283, w = 3.1416 / n * m; P.moveTo(540 + Math.cos(a) * R * 0.05 * (1 - op), 960 + Math.sin(a) * R * 0.05 * (1 - op)); P.arc(540, 960, R * (0.86 + 0.3 * op), a - w, a + w); P.closePath(); } return P; }; scr(() => { ctx.fillStyle = '#fbe45a'; ctx.fill(mk(0.88)); }); if (op > 0) inPath(mk(Math.min(1.02, op * 1.05)), () => drawBuf(B, 1, 540, 960));
   } };
 })();
