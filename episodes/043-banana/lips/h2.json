@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/043-banana/vf/h2.wav",
+    "duration": 1.31
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.10, "value": "X" },
+    { "start": 0.10, "end": 0.20, "value": "B" },
+    { "start": 0.20, "end": 0.48, "value": "F" },
+    { "start": 0.48, "end": 0.62, "value": "B" },
+    { "start": 0.62, "end": 0.70, "value": "A" },
+    { "start": 0.70, "end": 0.76, "value": "B" },
+    { "start": 0.76, "end": 1.02, "value": "F" },
+    { "start": 1.02, "end": 1.09, "value": "E" },
+    { "start": 1.09, "end": 1.30, "value": "B" },
+    { "start": 1.30, "end": 1.31, "value": "X" }
+  ]
+}
