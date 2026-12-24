@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/045-avocado/vf/h2.wav",
+    "duration": 1.19
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.13, "value": "B" },
+    { "start": 0.13, "end": 0.41, "value": "F" },
+    { "start": 0.41, "end": 0.55, "value": "B" },
+    { "start": 0.55, "end": 0.62, "value": "F" },
+    { "start": 0.62, "end": 0.83, "value": "B" },
+    { "start": 0.83, "end": 0.97, "value": "E" },
+    { "start": 0.97, "end": 1.04, "value": "B" },
+    { "start": 1.04, "end": 1.18, "value": "F" },
+    { "start": 1.18, "end": 1.19, "value": "X" }
+  ]
+}
