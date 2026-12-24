@@ -3,7 +3,7 @@
    ДНК: рисунок на двойках (12 рисунков/с при 24 fps), линии кипят (зерно = номер рисунка), рваная линия-лента с нажимом,
    штриховка вместо заливки, потёртая крафт-бумага, строительные линии в начале сцен, цвет — только акценты по ролям.
    Всё считается от времени t; случайность только из генератора с зерном. Звук — готовый микс серии (ElevenLabs). */
-const W = 1080, H = 1920, DFPS = 12;
+const W = window.FW || 1080, H = window.FH || 1920, DFPS = 12, CX = W / 2, CY = H / 2;   // размер кадра: шортс 1080×1920, длинные 1920×1080 (episode.json "size", mkpage.py)
 const PAL = {                       // палитра «крафт»: бумага + роли цветов
   paper: '#c4a983', line: '#2b1d14', soft: 'rgba(43,29,20,0.45)', guide: 'rgba(43,29,20,0.18)',
   a1: '#f4efe3',   // акцент 1: снег, пар, блики (мел)
@@ -64,7 +64,7 @@ const grain = document.createElement('canvas'); grain.width = 512; grain.height 
 })();
 
 // ------------------------------------------------------------------ transform stack (stroke widths stay in screen px)
-function push(x, y, s = 1, r = 0, fx = 1) { ctx.save(); SS.push(S); ctx.translate(x, y); if (r) ctx.rotate(r); ctx.scale(s * fx, s); S *= s; }
+function push(x, y, s = 1, r = 0, fx = 1) { ctx.save(); SS.push(S); ctx.translate(x, y); if (r) ctx.rotate(r); ctx.scale(s * fx, s); S *= Math.abs(s) || 1e-3; }
 function pop() { ctx.restore(); S = SS.pop(); }
 function cam(cx, cy, z, wob = 0) {
   const r = rng(hsh(FRAME, 99)); const wx = wob ? (r() - 0.5) * wob : 0, wy = wob ? (r() - 0.5) * wob : 0;

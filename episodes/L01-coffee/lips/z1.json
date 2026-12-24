@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/L01-coffee/vf/z1.wav",
+    "duration": 0.53
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.17, "value": "B" },
+    { "start": 0.17, "end": 0.31, "value": "F" },
+    { "start": 0.31, "end": 0.52, "value": "B" },
+    { "start": 0.52, "end": 0.53, "value": "X" }
+  ]
+}

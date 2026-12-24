@@ -46,7 +46,7 @@ def main(ep):
         t0 = 0 if prev_end is None else prev_end + T['scene_gap']
         SCN.append([name, round(t0, 3)])
         if not keys:
-            prev_end = t0 + T['tunnel']; continue
+            prev_end = t0 + T.get('pause', {}).get(name, T['tunnel']); continue
         if prev_end is not None: t = t0 + T['scene_gap']
         for i, k in enumerate(keys):
             if i: t += T['line_gap']

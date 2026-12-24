@@ -76,9 +76,15 @@ def main(ep, vfdir='vf', outname='audio.m4a'):
     for n, a, e in S['beds']:
         f = SF / f'{n}.mp3'; g = gain(f, M['bed_db']); i = add(f); du = e - a; ms = int(a * 1000)
         fl.append(f'[{i}]aloop=loop=-1:size=2e9,atrim=0:{du:.3f},lowpass=f=9000,volume={g:.2f}dB,afade=t=in:d=0.35,afade=t=out:st={du - 0.45:.3f}:d=0.45,adelay={ms}|{ms}[b{i}]'); bl.append(f'[b{i}]')
-    f = SF / f"{S['music']}.mp3"; g = gain(f, M['music_db']); i = add(f)
-    fi, fo = (0.05, 0.3) if S.get('loop') else (0.6, 1.4)          # петля: музыка не затухает к концу, стык с началом не слышен
-    fl.append(f'[{i}]aloop=loop=-1:size=2e9,atrim=0:{DUR},volume={g:.2f}dB,afade=t=in:d={fi},afade=t=out:st={DUR - fo}:d={fo}[mus]'); bl.append('[mus]')
+    mus = S['music'] if isinstance(S['music'], list) else None        # длинный ролик: [(трек, начало, конец), …], стык — кроссфейд 1 с
+    for mi, (mn, a, e) in enumerate(mus or []):
+        f = SF / f'{mn}.mp3'; g = gain(f, M['music_db']); i = add(f); last_ = mi == len(mus) - 1
+        a = max(0.0, a - (0.5 if mi else 0)); e = min(DUR, e + (0.5 if not last_ else 0)); du = e - a; ms = int(a * 1000); fi_, fo_ = (0.6 if mi == 0 else 1.0), (1.4 if last_ else 1.0)
+        fl.append(f'[{i}]aloop=loop=-1:size=2e9,atrim=0:{du:.3f},volume={g:.2f}dB,afade=t=in:d={fi_},afade=t=out:st={du - fo_:.3f}:d={fo_},adelay={ms}|{ms}[mus{mi}]'); bl.append(f'[mus{mi}]')
+    if not mus:
+        f = SF / f"{S['music']}.mp3"; g = gain(f, M['music_db']); i = add(f)
+        fi, fo = (0.05, 0.3) if S.get('loop') else (0.6, 1.4)      # петля: музыка не затухает к концу, стык с началом не слышен
+        fl.append(f'[{i}]aloop=loop=-1:size=2e9,atrim=0:{DUR},volume={g:.2f}dB,afade=t=in:d={fi},afade=t=out:st={DUR - fo}:d={fo}[mus]'); bl.append('[mus]')
     fl.append(''.join(vl) + f'amix=inputs={len(vl)}:normalize=0,asplit=2[vo][vsc]')
     fl.append(''.join(bl) + f'amix=inputs={len(bl)}:normalize=0[bed]')
     fl.append('[bed][vsc]sidechaincompress=threshold=0.04:ratio=5:attack=25:release=350[bedd]')

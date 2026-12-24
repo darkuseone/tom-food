@@ -19,8 +19,9 @@ const puppeteer = require('puppeteer-core'); const path = require('path'); const
   const SAFEG = process.env.SAFE_GUIDES === '0' ? '' : ',drawbox=x=32:y=83:w=296:h=464:color=red@0.7:t=2,drawbox=x=293:y=300:w=35:h=247:color=orange@0.7:t=2';
   if (files.length) {
     const cols = Math.min(4, files.length), rows = Math.ceil(files.length / cols), inp = [], fl = [];
-    files.forEach((f, i) => { inp.push('-i', f); fl.push(`[${i}]scale=360:-1,drawtext=text='${path.basename(f, '.png').slice(1)}':x=8:y=8:fontsize=28:fontcolor=yellow:box=1:boxcolor=black@0.6${SAFEG}[v${i}]`); });
-    for (let i = files.length; i < rows * cols; i++) { fl.push(`color=black:s=360x640[v${i}]`); }
+    const mm = fs.readFileSync(path.join(film, 'index.html'), 'utf8').match(/window\.FW = (\d+); window\.FH = (\d+)/), LAND = !!mm && +mm[1] > +mm[2];   // 16:9 — длинный ролик
+    files.forEach((f, i) => { inp.push('-i', f); fl.push(LAND ? `[${i}]scale=560:-1,drawtext=text='${path.basename(f, '.png').slice(1)}':x=8:y=8:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6[v${i}]` : `[${i}]scale=360:-1,drawtext=text='${path.basename(f, '.png').slice(1)}':x=8:y=8:fontsize=28:fontcolor=yellow:box=1:boxcolor=black@0.6${SAFEG}[v${i}]`); });
+    for (let i = files.length; i < rows * cols; i++) { fl.push(LAND ? `color=black:s=560x315[v${i}]` : `color=black:s=360x640[v${i}]`); }
     const rowsF = []; for (let r = 0; r < rows; r++) { const ins = Array.from({ length: cols }, (_, c) => `[v${r * cols + c}]`).join(''); rowsF.push(cols > 1 ? `${ins}hstack=${cols}[r${r}]` : `${ins}null[r${r}]`); }
     const fin = rows > 1 ? `${Array.from({ length: rows }, (_, r) => `[r${r}]`).join('')}vstack=${rows}[o]` : `[r0]null[o]`;
     try { execFileSync('ffmpeg', ['-v', 'error', '-y', ...inp, '-filter_complex', [...fl, ...rowsF, fin].join(';'), '-map', '[o]', '-frames:v', '1', path.join(out, 'sheet.jpg')]); } catch (e) { console.log('sheet: ошибка ffmpeg', e.message.slice(0, 200)); }

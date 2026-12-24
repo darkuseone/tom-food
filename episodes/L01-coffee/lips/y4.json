@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/L01-coffee/vf/y4.wav",
+    "duration": 6.27
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.59, "value": "B" },
+    { "start": 0.59, "end": 0.67, "value": "A" },
+    { "start": 0.67, "end": 0.83, "value": "E" },
+    { "start": 0.83, "end": 0.92, "value": "A" },
+    { "start": 0.92, "end": 1.85, "value": "B" },
+    { "start": 1.85, "end": 2.13, "value": "F" },
+    { "start": 2.13, "end": 2.55, "value": "B" },
+    { "start": 2.55, "end": 2.65, "value": "F" },
+    { "start": 2.65, "end": 2.69, "value": "E" },
+    { "start": 2.69, "end": 2.83, "value": "H" },
+    { "start": 2.83, "end": 2.95, "value": "A" },
+    { "start": 2.95, "end": 3.13, "value": "F" },
+    { "start": 3.13, "end": 3.41, "value": "B" },
+    { "start": 3.41, "end": 3.55, "value": "C" },
+    { "start": 3.55, "end": 3.69, "value": "B" },
+    { "start": 3.69, "end": 3.76, "value": "C" },
+    { "start": 3.76, "end": 4.25, "value": "B" },
+    { "start": 4.25, "end": 4.33, "value": "A" },
+    { "start": 4.33, "end": 4.48, "value": "C" },
+    { "start": 4.48, "end": 5.07, "value": "B" },
+    { "start": 5.07, "end": 5.21, "value": "C" },
+    { "start": 5.21, "end": 5.28, "value": "E" },
+    { "start": 5.28, "end": 5.42, "value": "C" },
+    { "start": 5.42, "end": 6.05, "value": "B" },
+    { "start": 6.05, "end": 6.12, "value": "G" },
+    { "start": 6.12, "end": 6.26, "value": "B" },
+    { "start": 6.26, "end": 6.27, "value": "X" }
+  ]
+}
