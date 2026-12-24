@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/047-strawberry/vf/s2.wav",
+    "duration": 6.11
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.15, "value": "B" },
+    { "start": 0.15, "end": 0.29, "value": "E" },
+    { "start": 0.29, "end": 0.43, "value": "C" },
+    { "start": 0.43, "end": 0.99, "value": "B" },
+    { "start": 0.99, "end": 1.06, "value": "C" },
+    { "start": 1.06, "end": 1.27, "value": "B" },
+    { "start": 1.27, "end": 1.40, "value": "A" },
+    { "start": 1.40, "end": 1.60, "value": "B" },
+    { "start": 1.60, "end": 1.67, "value": "E" },
+    { "start": 1.67, "end": 2.09, "value": "B" },
+    { "start": 2.09, "end": 2.17, "value": "A" },
+    { "start": 2.17, "end": 2.38, "value": "B" },
+    { "start": 2.38, "end": 2.45, "value": "C" },
+    { "start": 2.45, "end": 2.73, "value": "B" },
+    { "start": 2.73, "end": 3.01, "value": "F" },
+    { "start": 3.01, "end": 3.12, "value": "A" },
+    { "start": 3.12, "end": 3.33, "value": "B" },
+    { "start": 3.33, "end": 3.47, "value": "F" },
+    { "start": 3.47, "end": 3.68, "value": "B" },
+    { "start": 3.68, "end": 3.76, "value": "A" },
+    { "start": 3.76, "end": 3.86, "value": "F" },
+    { "start": 3.86, "end": 4.28, "value": "B" },
+    { "start": 4.28, "end": 4.55, "value": "F" },
+    { "start": 4.55, "end": 4.76, "value": "B" },
+    { "start": 4.76, "end": 4.88, "value": "A" },
+    { "start": 4.88, "end": 4.98, "value": "B" },
+    { "start": 4.98, "end": 5.12, "value": "C" },
+    { "start": 5.12, "end": 5.33, "value": "B" },
+    { "start": 5.33, "end": 5.47, "value": "F" },
+    { "start": 5.47, "end": 5.61, "value": "B" },
+    { "start": 5.61, "end": 5.68, "value": "C" },
+    { "start": 5.68, "end": 5.82, "value": "B" },
+    { "start": 5.82, "end": 6.10, "value": "F" },
+    { "start": 6.10, "end": 6.11, "value": "X" }
+  ]
+}

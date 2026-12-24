@@ -76,8 +76,8 @@
   }
   SHOTS.hook = [{ t: 0 }, { t: EV.hk_seeds - 0.35, draw: cDish }, { t: EV.hk_pulp - 0.05, draw: cBin }, { t: Math.min(EV.hk_what + 0.22, LS('h2') - 0.75) }, { t: LS('h2') - 0.04, cam: [670, 1230, 0.42, 670, 1220, 0.48], bare: 1 }];
   SHOTS.sahara = [{ t: s('sahara') }, { t: EV.sa_6 - 0.08, draw: cGlass, cam: still }, { t: EV.sa_shep - 0.08 }, { t: EV.sa_seed - 0.15, draw: cTeeth }, { t: EV.sa_in - 0.15 }, { t: EV.sa_white + 0.1, cam: [420, 1360, 0.42, 420, 1350, 0.5], bare: 1, detail: 1 }];
-  SHOTS.nile = [{ t: s('nile') }, { t: s('nile') + 0.8, draw: cFound }, { t: EV.ni_kin - 0.1 }, { t: EV.ni_not - 0.3, cam: [560, 1290, 0.36, 560, 1280, 0.42], bare: 1, detail: 1 }, { t: EV.ni_move - 0.35, draw: cRiver, cam: still }];
-  SHOTS.tomb = [{ t: s('tomb') }, { t: EV.to_seed - 0.1, draw: cPour }, { t: EV.to_tut - 0.25 }, { t: EV.to_king - 0.05, cam: [420, 1220, 0.36, 420, 1210, 0.43], bare: 1, detail: 1 }, { t: EV.to_what - 0.3 }, { t: EV.to_that - 0.08, draw: cAfter, cam: still }];
+  SHOTS.nile = [{ t: s('nile') }, { t: s('nile') + 0.8, draw: cFound }, { t: Math.max(EV.ni_kin - 0.1, s('nile') + 1.6) }, { t: EV.ni_not - 0.3, cam: [560, 1290, 0.36, 560, 1280, 0.42], bare: 1, detail: 1 }, { t: EV.ni_move - 0.35, draw: cRiver, cam: still }];
+  SHOTS.tomb = [{ t: s('tomb') }, { t: EV.to_seed - 0.1, draw: cPour }, { t: EV.to_tut - 0.25 }, { t: EV.to_king - 0.05, cam: [420, 1220, 0.36, 420, 1210, 0.43], bare: 1, detail: 1 }, { t: EV.to_what - 0.18 }, { t: EV.to_that - 0.08, draw: cAfter, cam: still }];
   SHOTS.flask = [{ t: s('flask') }, { t: EV.fl_drip - 0.1, draw: cBounce }, { t: EV.fl_in - 0.12 }, { t: EV.fl_way - 0.55, draw: cCaravan }];
   SHOTS.art = [{ t: s('art') }, { t: EV.ar_pic - 0.05, draw: cCanvas, cam: still }, { t: EV.ar_pale + 0.05, cam: [430, 1240, 0.34, 430, 1230, 0.41], bare: 1, detail: 1 }, { t: EV.ar_pra - 0.3 }, { t: EV.ar_blu - 0.25, draw: cBlush }];
   SHOTS.square = [{ t: s('square') }, { t: EV.sq_jp - 0.1, draw: cGrow }, { t: EV.sq_sq - 0.05 }, { t: EV.sq_roll - 0.15, draw: cShelf }, { t: EV.sq_pity - 0.1 }, { t: EV.sq_bad - 0.1, cam: [670, 1240, 0.42, 665, 1240, 0.48], bare: 1, detail: 1 }];
