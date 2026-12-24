@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/046-watermelon/vf/s1.wav",
+    "duration": 5.79
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.07, "value": "B" },
+    { "start": 0.07, "end": 0.14, "value": "C" },
+    { "start": 0.14, "end": 0.42, "value": "D" },
+    { "start": 0.42, "end": 0.49, "value": "C" },
+    { "start": 0.49, "end": 0.70, "value": "X" },
+    { "start": 0.70, "end": 0.86, "value": "B" },
+    { "start": 0.86, "end": 0.93, "value": "C" },
+    { "start": 0.93, "end": 1.63, "value": "B" },
+    { "start": 1.63, "end": 1.70, "value": "C" },
+    { "start": 1.70, "end": 1.77, "value": "B" },
+    { "start": 1.77, "end": 1.96, "value": "A" },
+    { "start": 1.96, "end": 2.04, "value": "B" },
+    { "start": 2.04, "end": 2.17, "value": "A" },
+    { "start": 2.17, "end": 2.21, "value": "B" },
+    { "start": 2.21, "end": 2.32, "value": "F" },
+    { "start": 2.32, "end": 2.60, "value": "B" },
+    { "start": 2.60, "end": 2.67, "value": "E" },
+    { "start": 2.67, "end": 3.23, "value": "B" },
+    { "start": 3.23, "end": 3.37, "value": "C" },
+    { "start": 3.37, "end": 3.45, "value": "A" },
+    { "start": 3.45, "end": 3.54, "value": "E" },
+    { "start": 3.54, "end": 3.61, "value": "F" },
+    { "start": 3.61, "end": 3.68, "value": "B" },
+    { "start": 3.68, "end": 3.90, "value": "E" },
+    { "start": 3.90, "end": 3.97, "value": "B" },
+    { "start": 3.97, "end": 4.04, "value": "C" },
+    { "start": 4.04, "end": 4.12, "value": "A" },
+    { "start": 4.12, "end": 4.66, "value": "B" },
+    { "start": 4.66, "end": 4.73, "value": "D" },
+    { "start": 4.73, "end": 4.80, "value": "C" },
+    { "start": 4.80, "end": 5.22, "value": "B" },
+    { "start": 5.22, "end": 5.43, "value": "C" },
+    { "start": 5.43, "end": 5.78, "value": "B" },
+    { "start": 5.78, "end": 5.79, "value": "X" }
+  ]
+}
