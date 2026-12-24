@@ -15,7 +15,7 @@ def main(ep):
         tl = NS(EV=ev, VO=VO, VD=VD, DUR=t['DUR'], S0={s[0]: s[1] for s in SC}, S1={s[0]: min(s[2], t['DUR']) for s in SC}, LS=lambda k: VO[k], LE=lambda k: VO[k] + VD[k], LF=lambda k, f: VO[k] + VD[k] * f)
     sp = importlib.util.spec_from_file_location('snd', E / 'sound.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
     d = m.sound(tl); have = {p.stem for p in (R / 'assets/sfx').iterdir()}; bad = 0
-    for n in sorted({x[0] for x in d['sfx']} | {x[0] for x in d['beds']} | {d['music']}):
+    for n in sorted({x[0] for x in d['sfx']} | {x[0] for x in d['beds']} | ({x[0] for x in d['music']} if isinstance(d['music'], list) else {d['music']})):
         if n not in have and not list((R / 'assets').rglob(n + '.*')): print('⚠ НЕТ ЗВУКА', n); bad += 1
     for x in d['sfx']:
         if not -0.5 <= x[1] <= tl.DUR: print('⚠ ВНЕ РОЛИКА', x[0], round(x[1], 2)); bad += 1
