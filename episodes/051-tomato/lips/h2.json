@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/051-tomato/vf/h2.wav",
+    "duration": 1.02
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.36, "value": "F" },
+    { "start": 0.36, "end": 0.43, "value": "B" },
+    { "start": 0.43, "end": 0.51, "value": "A" },
+    { "start": 0.51, "end": 0.66, "value": "B" },
+    { "start": 0.66, "end": 0.73, "value": "E" },
+    { "start": 0.73, "end": 0.87, "value": "C" },
+    { "start": 0.87, "end": 0.94, "value": "B" },
+    { "start": 0.94, "end": 1.01, "value": "F" },
+    { "start": 1.01, "end": 1.02, "value": "X" }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/051-tomato/vf/s5.wav",
+    "duration": 5.61
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.15, "value": "B" },
+    { "start": 0.15, "end": 0.29, "value": "G" },
+    { "start": 0.29, "end": 0.36, "value": "F" },
+    { "start": 0.36, "end": 0.64, "value": "E" },
+    { "start": 0.64, "end": 0.72, "value": "A" },
+    { "start": 0.72, "end": 1.37, "value": "B" },
+    { "start": 1.37, "end": 1.48, "value": "A" },
+    { "start": 1.48, "end": 1.55, "value": "C" },
+    { "start": 1.55, "end": 1.62, "value": "B" },
+    { "start": 1.62, "end": 1.69, "value": "C" },
+    { "start": 1.69, "end": 1.76, "value": "B" },
+    { "start": 1.76, "end": 1.83, "value": "G" },
+    { "start": 1.83, "end": 1.92, "value": "A" },
+    { "start": 1.92, "end": 1.97, "value": "C" },
+    { "start": 1.97, "end": 2.22, "value": "B" },
+    { "start": 2.22, "end": 2.29, "value": "F" },
+    { "start": 2.29, "end": 2.50, "value": "B" },
+    { "start": 2.50, "end": 2.64, "value": "C" },
+    { "start": 2.64, "end": 2.78, "value": "A" },
+    { "start": 2.78, "end": 2.97, "value": "B" },
+    { "start": 2.97, "end": 3.11, "value": "E" },
+    { "start": 3.11, "end": 3.25, "value": "C" },
+    { "start": 3.25, "end": 3.53, "value": "B" },
+    { "start": 3.53, "end": 3.61, "value": "A" },
+    { "start": 3.61, "end": 4.04, "value": "B" },
+    { "start": 4.04, "end": 4.27, "value": "A" },
+    { "start": 4.27, "end": 4.34, "value": "H" },
+    { "start": 4.34, "end": 4.41, "value": "D" },
+    { "start": 4.41, "end": 4.48, "value": "C" },
+    { "start": 4.48, "end": 4.69, "value": "B" },
+    { "start": 4.69, "end": 4.90, "value": "C" },
+    { "start": 4.90, "end": 5.60, "value": "B" },
+    { "start": 5.60, "end": 5.61, "value": "X" }
+  ]
+}
