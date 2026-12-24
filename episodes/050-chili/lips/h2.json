@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-food/build/050-chili/vf/h2.wav",
+    "duration": 1.23
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.10, "value": "B" },
+    { "start": 0.10, "end": 0.38, "value": "F" },
+    { "start": 0.38, "end": 0.87, "value": "B" },
+    { "start": 0.87, "end": 1.01, "value": "E" },
+    { "start": 1.01, "end": 1.08, "value": "B" },
+    { "start": 1.08, "end": 1.22, "value": "F" },
+    { "start": 1.22, "end": 1.23, "value": "X" }
+  ]
+}
