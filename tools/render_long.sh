@@ -30,6 +30,6 @@ fi
 VIN=(-i "$B/video.mp4" -i "$B/audio.m4a")
 # final.mp4 — для загрузки на YouTube: H.264 1080p30, CRF 19 с потолком 8 Мбит/с (один проход: 2 прохода на 7 мин — вдвое дольше)
 ffmpeg -y -v error "${VIN[@]}" -map 0:v -map 1:a -c:v libx264 -preset medium -crf 19 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a copy -shortest -movflags +faststart "$E/final.mp4"
-# chat.mp4 — копия для телефона: H.265 CRF 26, потолок 2,2 Мбит/с (≈ 100 МБ на 7 мин), hvc1 — играет на iPhone
-ffmpeg -y -v error "${VIN[@]}" -map 0:v -map 1:a -c:v libx265 -preset fast -crf 26 -maxrate 2200k -bufsize 4400k -pix_fmt yuv420p -tag:v hvc1 -x265-params log-level=error -c:a aac -b:a 160k -shortest -movflags +faststart "$B/chat.mp4"
+# chat.mp4 — копия для телефона: H.265 CRF 26, потолок 1,6 Мбит/с (≈ 95 МБ на 7 мин), hvc1 — играет на iPhone
+ffmpeg -y -v error "${VIN[@]}" -map 0:v -map 1:a -c:v libx265 -preset fast -crf 26 -maxrate 1600k -bufsize 3200k -pix_fmt yuv420p -tag:v hvc1 -x265-params log-level=error -c:a aac -b:a 160k -shortest -movflags +faststart "$B/chat.mp4"
 ls -la "$E/final.mp4" "$B/chat.mp4"
