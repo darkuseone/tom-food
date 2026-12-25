@@ -18,7 +18,7 @@ for kind, head in (('food', f'/* {num} — еда выпуска «{dish}»: ф�
                    ('wardrobe', f'/* {num} — костюмы выпуска «{dish}»: OUTFIT + COST6.<detail> + HAT6.<hat>, apron: 1. Сначала проверить готовые (docs/ref-costumes.md). Новый трофей-пятно на фартуке — обёртка costume5 (см. wardrobe_002.js). */\n(() => {{\n}})();\n')):
     f = LIB / f'{kind}_{num}.js'
     if not f.exists(): f.write_text(head)
-shared = ['props.js'] + sorted(p.name for p in LIB.glob('food_*.js')) + sorted(p.name for p in LIB.glob('wardrobe_*.js'))
+shared = ['props.js'] + sorted(p.name for p in LIB.glob('food_*.js')) + sorted(p.name for p in LIB.glob('wardrobe_*.js') if '_L' not in p.name)
 keys, scenes, n = {}, [], 0
 for s in names:
     if s == 'hook': k = ['h1', 'h2']
