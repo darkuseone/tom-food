@@ -1,2 +1,2 @@
-/* Заставка ≈ 6 с: рык → сразу фраза. Табличку и кольцо украсить под тему (образец — O в L01-coffee/w_e.js: signDeco, ringDeco). */
-lionShort({ /* ringDeco: (i, t) => {}, signDeco: t => {} */ });
+/* Заставка ≈ 6 с: рык → сразу фраза. Кольцо из крышек, на табличке — Пузырёк со стаканом. */
+lionShort({ ringDeco: (i, t) => { if (i % 2 === 0) capB(0, 0, 0.3, { star: 1, rot: t * 0.6 + i }); }, signDeco: t => { bubF(-225, -285, 0.42, t, { face: 'grin', wave: 1 }); } });
