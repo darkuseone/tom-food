@@ -117,13 +117,11 @@ function tom(o = {}) {
   // ---------------------------------------------------------------- хвост: пушистый, кольца, тёмный кончик
   const tw = Math.sin(t * 1.6 + 0.5) * 28 + (o.tailUp ? -60 : 0), tw2 = Math.sin(t * 1.6 + 1.7) * 20;
   const TL = spline([[-44, -120 + bob], [-110, -130 + bob], [-160 + tw * 0.2, -190 + bob], [-170 + tw * 0.6, -270 + bob], [-140 + tw + tw2 * 0.3, -330 + bob], [-104 + tw + tw2, -344 + bob]], false, 8);
-  if (typeof TOM2 !== 'undefined') TOM2.tail(TL, t, L); else {                 // lib/tom2.js — новый Том (с 053), старые выпуски его не подключают
   const tp = shape(tubeP(TL, 54, 26), { wash: TM.fur, washA: 0.98, w: 3, col: TM.line, key: 70 });
   ctx.save(); ctx.clip(tp.path); for (let k = 1; k < 7; k++) { const j = Math.floor(k * (TL.length - 1) / 7.2), p = TL[j]; const g = ctx.createRadialGradient(p[0], p[1], 2, p[0], p[1], 26); g.addColorStop(0, 'rgba(59,45,33,0.7)'); g.addColorStop(1, 'rgba(59,45,33,0)'); ctx.fillStyle = g; ctx.fillRect(p[0] - 30, p[1] - 30, 60, 60); } ctx.restore();
   fstr(tp.path, tp.bb, 120, -1.3, 16, TM.furL, 0.5, 71); fstr(tp.path, tp.bb, 70, -1.1, 14, TM.furD, 0.35, 72);
   for (let j = 3; j < TL.length - 1; j += 3) { const a = TL[j - 1], b = TL[j + 1], ang = Math.atan2(b[1] - a[1], b[0] - a[0]), w = lerp(27, 13, j / TL.length); for (const sd of [-1, 1]) lock(TL[j][0] - Math.sin(ang) * w * 0.7 * sd, TL[j][1] + Math.cos(ang) * w * 0.7 * sd, ang + sd * 2.0, 10 + (j % 2) * 4, 16, TM.fur, TM.line); }
   { const tip = TL[TL.length - 1], pr = TL[TL.length - 4], ang = Math.atan2(tip[1] - pr[1], tip[0] - pr[0]); lock(tip[0], tip[1], ang, 24, 18, TM.furD, TM.line); }
-  }
 
   // ---------------------------------------------------------------- дальняя рука
   const shF = [-64, -232 + bob], hf = o.handF || [-82 - sw * 16, -140 + bob];
@@ -138,7 +136,6 @@ function tom(o = {}) {
     if (!OF.pants) fstr(lp.path, lp.bb, 30, 1.5, 12, TM.furD, 0.5, 12 + k); else hatch(lp.path, lp.bb, { gap: 7, a: 0.25, col: '#000', ang: 1.3, key: 13 + k });
     const fx = dx + 4 + s_, fy = -10 - lift;
     if (OF.boots) { boot5(fx, fy, dx + s_ * 0.8, bob, OF, k); continue; }
-    if (typeof TOM2 !== 'undefined') { TOM2.foot(fx, fy, k, L); continue; }
     const fp = shape(fluff(ellPts(fx, fy, 30, 15, 0, 0, 18), 4, 20 + k), { wash: TM.furL, washA: 0.99, w: 2.8, col: TM.line, key: 22 + k });
     for (let q = -1; q <= 1; q++) line([[fx + q * 10, fy - 8], [fx + q * 11, fy + 8]], { w: 2, a: 0.7, pass2: false, smooth: false });
   }
@@ -148,10 +145,9 @@ function tom(o = {}) {
   const bp = shape(BD.concat([BD[0]]), { wash: OF.top, washA: 0.98, w: 3.6, col: TM.line, key: 31 });
   shadeG(bp.path, -L.side * 100, -160, L.side * 60, -160, OF.topD, 0.7);
   costume5(OF, bob, t, bp, L, o);
-  if (typeof TOM2 !== 'undefined') TOM2.body(bp, bob, L, OF);
   rimL(OF.long ? BD.filter(p => p[1] < -112 + bob) : BD, L.side, L.rim, 0.75, 3);
   // часы-машина времени на цепочке
-  if (!o.watchInHand && typeof TOM2 === 'undefined') { line([[-30, -176 + bob], [-10, -150 + bob], [14, -158 + bob]], { w: 2.4, col: TM.brass, pass2: false }); ell(16, -156 + bob, 10, 10, { wash: TM.brass, washA: 1, w: 2, col: TM.brassD }); }
+  if (!o.watchInHand) { line([[-30, -176 + bob], [-10, -150 + bob], [14, -158 + bob]], { w: 2.4, col: TM.brass, pass2: false }); ell(16, -156 + bob, 10, 10, { wash: TM.brass, washA: 1, w: 2, col: TM.brassD }); }
 
   // ---------------------------------------------------------------- голова
   const chin = E.chin ? -8 : 0, hx = (o.chatter ? Math.sin(t * 50) * 2.4 : 0) + sway * 0.4, hy = -372 + bob + chin + (o.nod ? Math.sin(t * 8) * 4 : 0);
@@ -1235,3 +1231,4 @@ function prop5(name, hn, t, ang) { push(hn[0], hn[1], 1, ang); PROPS[name](t); p
 
 // совместимость с мирами v3/v4
 const tubePts = tubeP, fstrokes = fstr, softShade = shadeG, rim = rimL;
+const TOM_WATCH = false;                                               // Том v4 (lib/tom4.js): цепочка часов — бренд ТОМ-ТУР, здесь не рисуем

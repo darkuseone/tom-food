@@ -15,10 +15,10 @@ if d.exists(): sys.exit(f'{d} уже есть')
 d.mkdir(parents=True); (d / 'voice').mkdir()
 num, LIB = ep[:3], ROOT / 'lib'
 for kind, head in (('food', f'/* {num} — еда выпуска «{dish}»: функции-детали блюда (рисунок по ref-api), реквизит Тома — Object.assign(PROPS, {{ имяP() {{…}} }}). Общее — food_001.js (egg, crumbs, bubbleTag, hat20, stache), food_002.js (sauceCup, envelope, frost…). */\n'),
-                   ('wardrobe', f'/* {num} — костюмы выпуска «{dish}»: OUTFIT + COST6.<detail> + HAT6.<hat>, apron: 1. Сначала проверить готовые (docs/ref-costumes.md). Трофей: (window.TROPHIES = window.TROPHIES || []).push(() => еда(0, 0, 0.16)) — фартук (lib/tom2.js) сам показывает 3 последних. */\n(() => {{\n}})();\n')):
+                   ('wardrobe', f'/* {num} — костюмы выпуска «{dish}»: OUTFIT + COST6.<detail> + HAT6.<hat>, apron: 1. Сначала проверить готовые (docs/ref-costumes.md). Трофей: (window.TROPHIES = window.TROPHIES || []).push(() => еда(0, 0, 0.16)) — фартук (lib/tom4.js) сам показывает 3 последних. */\n(() => {{\n}})();\n')):
     f = LIB / f'{kind}_{num}.js'
     if not f.exists(): f.write_text(head)
-shared = ['props.js'] + sorted(p.name for p in LIB.glob('food_*.js')) + sorted(p.name for p in LIB.glob('wardrobe_*.js') if '_L' not in p.name) + ['tom2.js']   # новый Том (26.12.2026) — после всех библиотек
+shared = ['props.js'] + sorted(p.name for p in LIB.glob('food_*.js')) + sorted(p.name for p in LIB.glob('wardrobe_*.js') if '_L' not in p.name) + ['tom4.js']   # новый Том (26.12.2026) — после всех библиотек
 keys, scenes, n = {}, [], 0
 for s in names:
     if s == 'hook': k = ['h1', 'h2']

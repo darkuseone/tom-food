@@ -1,7 +1,7 @@
 """Русский липсинк (владелец, 26.12.2026): точное время каждой буквы (ElevenLabs forced alignment) → формы рта → episodes/<эп>/lips/<k>.json.
 Rhubarb русского текста не знает и гадает по-английски — остаётся запасным, если API недоступен. Зовётся из prep_voice.py сам.
   python3 tools/lipsync.py <эп> [ключи...]          # папка вывода: LIPS_OUT=…
-Формы (VZ в lib/tom2.js): A м/б/п · G ф/в · D а/я · C э/е · B и/ы · E о/ё · F у/ю · H л · S с/з/т/д/н/ц/р · W ш/ж/щ/ч · X молчит. amp — сила: ударение × громкость."""
+Формы (VZ в lib/tom4.js): A м/б/п · G ф/в · D а/я · C э/е · B и/ы · E о/ё · F у/ю · H л · S с/з/т/д/н/ц/р · W ш/ж/щ/ч · X молчит. amp — сила: ударение × громкость."""
 import json, os, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
