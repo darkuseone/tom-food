@@ -17,7 +17,7 @@ def put(p, s):
 put(R / f'lib/long_{num}.js', f'/* {num} «{dish}» — персонажи и предметы длинного ролика. Готовое — long_L01.js (cupF, potF, goatF, shipF, houseF, circleF, scrollF, bubL …) и lib/people.js, если уже есть. */\n')
 put(R / f'lib/wardrobe_{num}.js', f'/* {num} «{dish}» — костюмы Тома. Образец — wardrobe_L01.js; готовые — docs/ref-costumes.md. */\n')
 lib = R / 'lib'; longs = sorted(p.name for p in lib.glob('long_L*.js')); ward = sorted(p.name for p in lib.glob('wardrobe_*.js'))
-worlds = ['props.js', *sorted(p.name for p in lib.glob('food_*.js')), *[w for w in ward if '_L' not in w], *(['people.js'] if (lib / 'people.js').exists() else []), 'long.js', *longs, *[w for w in ward if '_L' in w]]
+worlds = ['props.js', *sorted(p.name for p in lib.glob('food_*.js')), *[w for w in ward if '_L' not in w], *(['people.js'] if (lib / 'people.js').exists() else []), 'long.js', *longs, *[w for w in ward if '_L' in w], 'tom2.js']   # новый Том (26.12.2026) — после всех библиотек
 body = [n for n in names if n not in ('ident',)]
 json.dump({'num': num, 'city': dish, 'title': 'TODO', 'hook': 'TODO', 'long': True, 'size': [1920, 1080],
            'timeline': {'scene_gap': 0.3, 'line_gap': 0.22, 'tail': 1.2, 'tunnel': 1.4, 'pause': {'ident': 2.6, 'lion': 1.9}, 'beats': {}},
