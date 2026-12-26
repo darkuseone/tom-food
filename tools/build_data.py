@@ -74,7 +74,7 @@ def main(ep):
     for k, t0 in VO.items():
         lp = d / 'lips' / f'{k}.json'
         if lp.exists():
-            for m in json.load(open(lp))['mouthCues']: VIS.append([round(t0 + m['start'], 3), m['value']])
+            for m in json.load(open(lp))['mouthCues']: VIS.append([round(t0 + m['start'], 3), m['value']] + ([m['amp']] if 'amp' in m else []))
     VIS.sort()
     (d / 'data.js').write_text(f'const DUR={DUR};\nconst VO={json.dumps(VO)};\nconst VD={json.dumps({k: round(v, 3) for k, v in D.items()})};\n'
                                f'const SCN={json.dumps(SCN)};\nconst CAPS={json.dumps(CAPS, ensure_ascii=False)};\nconst VIS={json.dumps(VIS)};\n')

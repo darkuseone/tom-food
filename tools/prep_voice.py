@@ -1,7 +1,8 @@
-"""Подготовка реплик: чистка пауз + темп -> build/<эп>/vf/<k>.wav, липсинк Rhubarb -> episodes/<эп>/lips/<k>.json, длительности -> episodes/<эп>/durs.json.
+"""Подготовка реплик: чистка пауз + темп -> build/<эп>/vf/<k>.wav, липсинк (tools/lipsync.py) -> episodes/<эп>/lips/<k>.json, длительности -> episodes/<эп>/durs.json.
   python3 tools/prep_voice.py <эпизод> [ключи...]"""
 import json, subprocess, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import lipsync as LS
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.load(open(ROOT / 'tools/config.json'))['voice']
@@ -28,10 +29,10 @@ def main(ep, keys):
         w = vf / f'{k}.wav'
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-af', af, '-ar', '44100', '-ac', '1', str(w)], check=True)
         D[k] = round(dur(w), 6)
-        if RHUBARB.exists():
-            subprocess.run([str(RHUBARB), '-q', '-r', 'phonetic', '-f', 'json', '-o', str(lips / f'{k}.json'), str(w)], check=True)
-        else:
-            print('нет Rhubarb (tools/setup.sh) — липсинк пропущен')
+        try: LS.main(ep, [k])                                     # русский липсинк по буквам (26.12.2026); нет сети/ключа — Rhubarb
+        except Exception as e:
+            print('⚠ липсинк по буквам не вышел, грубый Rhubarb:', str(e)[:160])
+            if RHUBARB.exists(): subprocess.run([str(RHUBARB), '-q', '-r', 'phonetic', '-f', 'json', '-o', str(lips / f'{k}.json'), str(w)], check=True)
         print(k, D[k])
     json.dump({k: D[k] for k in L if k in D}, open(dp, 'w'))
 
